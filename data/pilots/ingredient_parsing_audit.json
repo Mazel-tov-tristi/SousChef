@@ -1,0 +1,195 @@
+{
+  "total_recipes": 10,
+  "total_lines": 134,
+  "parsed_count": 114,
+  "partial_count": 1,
+  "ambiguous_count": 8,
+  "unsupported_count": 11,
+  "invalid_count": 0,
+  "high_confidence_count": 114,
+  "medium_confidence_count": 12,
+  "low_confidence_count": 8,
+  "preparation_expressions_found": {
+    "chopped": 19,
+    "diced": 12,
+    "drained": 2,
+    "finely chopped": 8,
+    "peeled": 3,
+    "rinsed": 2,
+    "sliced": 2,
+    "softened": 3
+  },
+  "optional_expressions_found": {
+    "for serving": 1,
+    "optional": 4,
+    "to taste": 3
+  },
+  "unsupported_examples": [
+    {
+      "recipe_id": "RICARDO_0001",
+      "line_index": 5,
+      "original_text": "1 bag (250 g) sliced leeks ",
+      "warnings": [
+        "parenthetical_equivalent_ignored",
+        "unsupported_unit:bag"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0001",
+      "line_index": 6,
+      "original_text": "1 can (19 oz/540 ml) chickpeas, rinsed and drained",
+      "warnings": [
+        "parenthetical_equivalent_ignored",
+        "unsupported_unit:can"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0004",
+      "line_index": 8,
+      "original_text": "1\tcan (19 oz/540 ml) white beans, rinsed and drained ",
+      "warnings": [
+        "parenthetical_equivalent_ignored",
+        "unsupported_unit:can"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0004",
+      "line_index": 9,
+      "original_text": "1\tcan (14 oz/398 ml) diced tomatoes",
+      "warnings": [
+        "parenthetical_equivalent_ignored",
+        "unsupported_unit:can"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0005",
+      "line_index": 2,
+      "original_text": "5 cloves garlic, chopped",
+      "warnings": [
+        "unsupported_unit:cloves"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0005",
+      "line_index": 7,
+      "original_text": "1 bunch rapini, trimmed and cut into 1-inch (2.5-cm) lengths ",
+      "warnings": [
+        "unsupported_unit:bunch"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0006",
+      "line_index": 11,
+      "original_text": "1 can (14 oz/398 ml) diced plum tomatoes",
+      "warnings": [
+        "parenthetical_equivalent_ignored",
+        "unsupported_unit:can"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0006",
+      "line_index": 12,
+      "original_text": "1 can (14 oz/398 ml) coconut milk ",
+      "warnings": [
+        "parenthetical_equivalent_ignored",
+        "unsupported_unit:can"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0007",
+      "line_index": 11,
+      "original_text": "1 sprig fresh thyme",
+      "warnings": [
+        "unsupported_unit:sprig"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0009",
+      "line_index": 0,
+      "original_text": "1 package (250 g) cream cheese, softened",
+      "warnings": [
+        "parenthetical_equivalent_ignored",
+        "unsupported_unit:package"
+      ]
+    }
+  ],
+  "ambiguous_examples": [
+    {
+      "recipe_id": "RICARDO_0003",
+      "line_index": 5,
+      "original_text": "Salt and pepper",
+      "warnings": [
+        "missing_quantity"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0003",
+      "line_index": 13,
+      "original_text": "Salt and pepper",
+      "warnings": [
+        "missing_quantity"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0003",
+      "line_index": 14,
+      "original_text": "Fleur de sel",
+      "warnings": [
+        "missing_quantity"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0004",
+      "line_index": 15,
+      "original_text": "Slices of country bread (optional) ",
+      "warnings": [
+        "missing_quantity"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0006",
+      "line_index": 13,
+      "original_text": "Cilantro leaves, to taste",
+      "warnings": [
+        "missing_quantity"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0008",
+      "line_index": 7,
+      "original_text": "Salt and pepper",
+      "warnings": [
+        "missing_quantity"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0008",
+      "line_index": 12,
+      "original_text": "Salt and pepper",
+      "warnings": [
+        "missing_quantity"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0010",
+      "line_index": 14,
+      "original_text": "Salt and pepper    ",
+      "warnings": [
+        "missing_quantity"
+      ]
+    }
+  ],
+  "invariants": {
+    "status_sum_matches_total": true,
+    "exactly_10_recipes": true,
+    "exactly_134_lines": true,
+    "original_text_present": true,
+    "valid_statuses": true,
+    "count_units_canonical": true,
+    "mass_units_canonical": true,
+    "volume_units_canonical": true,
+    "source_lines_preserved": true,
+    "line_identifiers_preserved": true,
+    "all_passed": true
+  }
+}

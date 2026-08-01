@@ -1,0 +1,235 @@
+{
+  "recipe_id": "RICARDO_0009",
+  "ingredients": [
+    {
+      "recipe_id": "RICARDO_0009",
+      "line_index": 0,
+      "original_text": "1 package (250 g) cream cheese, softened",
+      "quantity_text": "1",
+      "quantity_min": 1,
+      "quantity_max": 1,
+      "unit_text": "package",
+      "unit_category": null,
+      "canonical_unit": null,
+      "normalized_quantity_min": null,
+      "normalized_quantity_max": null,
+      "ingredient_text": "cream cheese",
+      "preparation_text": "softened",
+      "optional": false,
+      "status": "UNSUPPORTED",
+      "confidence": "MEDIUM",
+      "warnings": [
+        "parenthetical_equivalent_ignored",
+        "unsupported_unit:package"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0009",
+      "line_index": 1,
+      "original_text": "1/3 cup (70 g) sugar",
+      "quantity_text": "1/3",
+      "quantity_min": 0.3333333333333333,
+      "quantity_max": 0.3333333333333333,
+      "unit_text": "cup",
+      "unit_category": "VOLUME",
+      "canonical_unit": "millilitre",
+      "normalized_quantity_min": 83.33333333333333,
+      "normalized_quantity_max": 83.33333333333333,
+      "ingredient_text": "sugar",
+      "preparation_text": null,
+      "optional": false,
+      "status": "PARSED",
+      "confidence": "HIGH",
+      "warnings": [
+        "parenthetical_equivalent_ignored"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0009",
+      "line_index": 2,
+      "original_text": "1 egg",
+      "quantity_text": "1",
+      "quantity_min": 1,
+      "quantity_max": 1,
+      "unit_text": null,
+      "unit_category": "COUNT",
+      "canonical_unit": "unit",
+      "normalized_quantity_min": 1,
+      "normalized_quantity_max": 1,
+      "ingredient_text": "egg",
+      "preparation_text": null,
+      "optional": false,
+      "status": "PARSED",
+      "confidence": "HIGH",
+      "warnings": []
+    },
+    {
+      "recipe_id": "RICARDO_0009",
+      "line_index": 3,
+      "original_text": "1/4 cup (60 ml) 35% cream",
+      "quantity_text": "1/4",
+      "quantity_min": 0.25,
+      "quantity_max": 0.25,
+      "unit_text": "cup",
+      "unit_category": "VOLUME",
+      "canonical_unit": "millilitre",
+      "normalized_quantity_min": 62.5,
+      "normalized_quantity_max": 62.5,
+      "ingredient_text": "35% cream",
+      "preparation_text": null,
+      "optional": false,
+      "status": "PARSED",
+      "confidence": "HIGH",
+      "warnings": [
+        "parenthetical_equivalent_ignored"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0009",
+      "line_index": 4,
+      "original_text": "1 teaspoon (5 ml) vanilla ",
+      "quantity_text": "1",
+      "quantity_min": 1,
+      "quantity_max": 1,
+      "unit_text": "teaspoon",
+      "unit_category": "VOLUME",
+      "canonical_unit": "millilitre",
+      "normalized_quantity_min": 5,
+      "normalized_quantity_max": 5,
+      "ingredient_text": "vanilla",
+      "preparation_text": null,
+      "optional": false,
+      "status": "PARSED",
+      "confidence": "HIGH",
+      "warnings": [
+        "parenthetical_equivalent_ignored"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0009",
+      "line_index": 5,
+      "original_text": "1/2 cup (70 g) graham cracker crumbs",
+      "quantity_text": "1/2",
+      "quantity_min": 0.5,
+      "quantity_max": 0.5,
+      "unit_text": "cup",
+      "unit_category": "VOLUME",
+      "canonical_unit": "millilitre",
+      "normalized_quantity_min": 125,
+      "normalized_quantity_max": 125,
+      "ingredient_text": "graham cracker crumbs",
+      "preparation_text": null,
+      "optional": false,
+      "status": "PARSED",
+      "confidence": "HIGH",
+      "warnings": [
+        "parenthetical_equivalent_ignored"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0009",
+      "line_index": 6,
+      "original_text": "1/4 cup (55 g) unsalted butter, softened",
+      "quantity_text": "1/4",
+      "quantity_min": 0.25,
+      "quantity_max": 0.25,
+      "unit_text": "cup",
+      "unit_category": "VOLUME",
+      "canonical_unit": "millilitre",
+      "normalized_quantity_min": 62.5,
+      "normalized_quantity_max": 62.5,
+      "ingredient_text": "unsalted butter",
+      "preparation_text": "softened",
+      "optional": false,
+      "status": "PARSED",
+      "confidence": "HIGH",
+      "warnings": [
+        "parenthetical_equivalent_ignored"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0009",
+      "line_index": 7,
+      "original_text": "1/4 cup (40 g) all-purpose flour",
+      "quantity_text": "1/4",
+      "quantity_min": 0.25,
+      "quantity_max": 0.25,
+      "unit_text": "cup",
+      "unit_category": "VOLUME",
+      "canonical_unit": "millilitre",
+      "normalized_quantity_min": 62.5,
+      "normalized_quantity_max": 62.5,
+      "ingredient_text": "all-purpose flour",
+      "preparation_text": null,
+      "optional": false,
+      "status": "PARSED",
+      "confidence": "HIGH",
+      "warnings": [
+        "parenthetical_equivalent_ignored"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0009",
+      "line_index": 8,
+      "original_text": "2 tablespoons (30 ml) brown sugar",
+      "quantity_text": "2",
+      "quantity_min": 2,
+      "quantity_max": 2,
+      "unit_text": "tablespoons",
+      "unit_category": "VOLUME",
+      "canonical_unit": "millilitre",
+      "normalized_quantity_min": 30,
+      "normalized_quantity_max": 30,
+      "ingredient_text": "brown sugar",
+      "preparation_text": null,
+      "optional": false,
+      "status": "PARSED",
+      "confidence": "HIGH",
+      "warnings": [
+        "parenthetical_equivalent_ignored"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0009",
+      "line_index": 9,
+      "original_text": "1 cup (140 g) diced strawberries",
+      "quantity_text": "1",
+      "quantity_min": 1,
+      "quantity_max": 1,
+      "unit_text": "cup",
+      "unit_category": "VOLUME",
+      "canonical_unit": "millilitre",
+      "normalized_quantity_min": 250,
+      "normalized_quantity_max": 250,
+      "ingredient_text": "diced strawberries",
+      "preparation_text": null,
+      "optional": false,
+      "status": "PARSED",
+      "confidence": "HIGH",
+      "warnings": [
+        "parenthetical_equivalent_ignored"
+      ]
+    },
+    {
+      "recipe_id": "RICARDO_0009",
+      "line_index": 10,
+      "original_text": "1 tablespoon (15 ml) sugar",
+      "quantity_text": "1",
+      "quantity_min": 1,
+      "quantity_max": 1,
+      "unit_text": "tablespoon",
+      "unit_category": "VOLUME",
+      "canonical_unit": "millilitre",
+      "normalized_quantity_min": 15,
+      "normalized_quantity_max": 15,
+      "ingredient_text": "sugar",
+      "preparation_text": null,
+      "optional": false,
+      "status": "PARSED",
+      "confidence": "HIGH",
+      "warnings": [
+        "parenthetical_equivalent_ignored"
+      ]
+    }
+  ]
+}

@@ -43,7 +43,7 @@ P0.4 Add SPEC.md - DONE
 
 P0.5 Add CLAUDE.md - DONE
 
-P0.6 Add DECISIONS.md
+P0.6 Add DECISIONS.md - DONE
 
 P0.7 Configure Git
 

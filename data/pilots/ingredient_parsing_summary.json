@@ -1,0 +1,144 @@
+{
+  "run_timestamp": "2026-08-01T23:23:00Z",
+  "recipe_file_count": 10,
+  "ingredient_line_count": 134,
+  "status_counts": {
+    "PARSED": 114,
+    "PARTIAL": 1,
+    "AMBIGUOUS": 8,
+    "UNSUPPORTED": 11,
+    "INVALID": 0
+  },
+  "confidence_distribution": {
+    "HIGH": 114,
+    "MEDIUM": 12,
+    "LOW": 8
+  },
+  "unsupported_expression_frequency": {
+    "bag": 1,
+    "bunch": 1,
+    "can": 5,
+    "cloves": 2,
+    "package": 1,
+    "sprig": 1
+  },
+  "ambiguous_expression_frequency": {
+    "missing_quantity": 8
+  },
+  "warning_frequency": {
+    "missing_quantity": 8,
+    "parenthetical_equivalent_ignored": 73,
+    "unparsed_parenthetical:15 m": 1,
+    "unsupported_unit:bag": 1,
+    "unsupported_unit:bunch": 1,
+    "unsupported_unit:can": 5,
+    "unsupported_unit:cloves": 2,
+    "unsupported_unit:package": 1,
+    "unsupported_unit:sprig": 1
+  },
+  "recipe_results": [
+    {
+      "recipe_id": "RICARDO_0001",
+      "source_file": "RICARDO_0001.json",
+      "output_file": "RICARDO_0001.json",
+      "ingredient_line_count": 13,
+      "status_counts": {
+        "PARSED": 11,
+        "UNSUPPORTED": 2
+      }
+    },
+    {
+      "recipe_id": "RICARDO_0002",
+      "source_file": "RICARDO_0002.json",
+      "output_file": "RICARDO_0002.json",
+      "ingredient_line_count": 11,
+      "status_counts": {
+        "PARSED": 10,
+        "PARTIAL": 1
+      }
+    },
+    {
+      "recipe_id": "RICARDO_0003",
+      "source_file": "RICARDO_0003.json",
+      "output_file": "RICARDO_0003.json",
+      "ingredient_line_count": 15,
+      "status_counts": {
+        "AMBIGUOUS": 3,
+        "PARSED": 12
+      }
+    },
+    {
+      "recipe_id": "RICARDO_0004",
+      "source_file": "RICARDO_0004.json",
+      "output_file": "RICARDO_0004.json",
+      "ingredient_line_count": 16,
+      "status_counts": {
+        "AMBIGUOUS": 1,
+        "PARSED": 13,
+        "UNSUPPORTED": 2
+      }
+    },
+    {
+      "recipe_id": "RICARDO_0005",
+      "source_file": "RICARDO_0005.json",
+      "output_file": "RICARDO_0005.json",
+      "ingredient_line_count": 9,
+      "status_counts": {
+        "PARSED": 7,
+        "UNSUPPORTED": 2
+      }
+    },
+    {
+      "recipe_id": "RICARDO_0006",
+      "source_file": "RICARDO_0006.json",
+      "output_file": "RICARDO_0006.json",
+      "ingredient_line_count": 14,
+      "status_counts": {
+        "AMBIGUOUS": 1,
+        "PARSED": 11,
+        "UNSUPPORTED": 2
+      }
+    },
+    {
+      "recipe_id": "RICARDO_0007",
+      "source_file": "RICARDO_0007.json",
+      "output_file": "RICARDO_0007.json",
+      "ingredient_line_count": 17,
+      "status_counts": {
+        "PARSED": 16,
+        "UNSUPPORTED": 1
+      }
+    },
+    {
+      "recipe_id": "RICARDO_0008",
+      "source_file": "RICARDO_0008.json",
+      "output_file": "RICARDO_0008.json",
+      "ingredient_line_count": 13,
+      "status_counts": {
+        "AMBIGUOUS": 2,
+        "PARSED": 11
+      }
+    },
+    {
+      "recipe_id": "RICARDO_0009",
+      "source_file": "RICARDO_0009.json",
+      "output_file": "RICARDO_0009.json",
+      "ingredient_line_count": 11,
+      "status_counts": {
+        "PARSED": 10,
+        "UNSUPPORTED": 1
+      }
+    },
+    {
+      "recipe_id": "RICARDO_0010",
+      "source_file": "RICARDO_0010.json",
+      "output_file": "RICARDO_0010.json",
+      "ingredient_line_count": 15,
+      "status_counts": {
+        "AMBIGUOUS": 1,
+        "PARSED": 13,
+        "UNSUPPORTED": 1
+      }
+    }
+  ]
+}
