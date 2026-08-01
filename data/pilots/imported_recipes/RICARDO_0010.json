@@ -1,0 +1,37 @@
+{
+  "recipe_id": "RICARDO_0010",
+  "source": "RICARDO",
+  "source_url": "https://www.ricardocuisine.com/en/recipes/4870-vegetarian-quinoa-curry",
+  "retrieved_at": "2026-08-01T23:23:00Z",
+  "name": "Vegetarian Quinoa Curry",
+  "description": "Vegetarian Quinoa Curry",
+  "recipe_yield": "4 serving(s)",
+  "prep_time": "PT20M",
+  "cook_time": "PT25M",
+  "total_time": "PT45M",
+  "recipe_category": "Main Dishes",
+  "recipe_cuisine": null,
+  "keywords": "vegetarian recipes, quinoa, quinoa recipes, quinoa curry, quinoa curry recipes, vegetarian quinoa curry recipes, vegetarian quinoa curry",
+  "ingredients": [
+    "1 onion, finely chopped",
+    "1 small jalapeño, seeded and finely chopped  ",
+    "3 tablespoons (45 ml) olive oil",
+    "1 1/4 cups (225 g) quinoa",
+    "1 1/4 cups (140 g) slivered almonds",
+    "2 cloves garlic, finely chopped  ",
+    "1 teaspoon curry powder",
+    "1 teaspoon garam masala",
+    "1/2 teaspoon ground cumin",
+    "2 1/2 cups (625 ml) chicken broth or vegetable broth",
+    "2 cups (300 g) butternut squash, peeled, seeded and diced",
+    "4 cups (1 litre) cauliflower, cut into small florets",
+    "1 red bell pepper, seeded and diced  ",
+    "1/4 cup (10 g) chopped fresh cilantro",
+    "Salt and pepper    "
+  ],
+  "aggregate_rating": 4,
+  "rating_count": 55,
+  "author": "Ricardocuisine",
+  "date_published": "2011-04-05T15:17:29-04:00",
+  "date_modified": null
+}

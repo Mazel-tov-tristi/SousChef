@@ -1,0 +1,61 @@
+{
+  "source_url": "https://www.ricardocuisine.com/en/recipes/3720-chicken-fried-rice",
+  "retrieval_date": "2026-08-01",
+  "recipe": {
+    "@context": "http://schema.org",
+    "@type": "Recipe",
+    "name": "Chicken Fried Rice",
+    "author": {
+      "@type": "Person",
+      "name": "Ricardocuisine"
+    },
+    "datePublished": "2009-11-23T00:00:00-05:00",
+    "prepTime": "PT20M",
+    "cookTime": "PT10M",
+    "totalTime": "PT30M",
+    "recipeYield": "6 serving(s)",
+    "description": "Chicken Fried Rice",
+    "recipeCategory": "Main Dishes",
+    "recipeIngredient": [
+      "2 eggs, lightly beaten (optional)",
+      "1 tbsp (15 m) toasted sesame oil (optional)",
+      "1 red bell pepper, seeded and diced",
+      "1 cup (100 g) snow peas, each cut into three pieces",
+      "4 green onions, thinly sliced (white and green parts separate)",
+      "2 tbsp (30 ml) peanut oil or canola oil",
+      "2 garlic cloves, finely chopped",
+      "1/2 tsp (2.5 ml) sambal oelek, or to taste",
+      "1 1/2 cups (300 g) long grain white rice, cooked (about 1.25 litres / 5 cups cooked rice)",
+      "2 cups (340 g) cooked chicken, diced",
+      "3 tbsp (45 ml) soy sauce, or to taste"
+    ],
+    "recipeInstructions": [
+      {
+        "@type": "HowToSection",
+        "name": "Chicken Fried Rice",
+        "itemListElement": [
+          {
+            "@type": "HowToStep",
+            "text": "In a wok over high heat, stir-fry the eggs in the sesame oil, stirring vigorously for about 30 seconds, until they are cooked. Set aside on a plate. (This step is optional)."
+          },
+          {
+            "@type": "HowToStep",
+            "text": "In the same wok, stir-fry the bell pepper, snow peas, and white part of the onions in the peanut oil until tender. Add the garlic and sambal oelek and cook for 1 minute. Add the rice, chicken, cooked eggs, and soy sauce. Heat though over high heat while stirring and adjust the seasoning. Sprinkle with the green part of the green onions."
+          }
+        ]
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": 5,
+      "ratingCount": 159,
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "nutrition": {
+      "@type": "NutritionInformation",
+      "calories": "320 calories"
+    },
+    "keywords": "rice, rice recipes, fried rice, fried rice recipes, weekday recipes, lunchbox recipes, chicken, chicken recipes, chicken fried rice, chicken fried rice recipes"
+  }
+}

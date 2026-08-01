@@ -1,0 +1,31 @@
+{
+  "recipe_id": "RICARDO_0005",
+  "source": "RICARDO",
+  "source_url": "https://www.ricardocuisine.com/en/recipes/595-orecchiette-with-sausage-and-rapini",
+  "retrieved_at": "2026-08-01T23:22:53Z",
+  "name": "Orecchiette with Sausage and Rapini",
+  "description": "Orecchiette with Sausage and Rapini",
+  "recipe_yield": "4 serving(s)",
+  "prep_time": "PT10M",
+  "cook_time": "PT20M",
+  "total_time": "PT30M",
+  "recipe_category": "Main Dishes",
+  "recipe_cuisine": null,
+  "keywords": "summer recipes, summer pasta recipes, easy psata recipes, sausage pasta recipes, rapini, orecchiette recipes, orecchiette",
+  "ingredients": [
+    "3/4 lb (375 g) orecchiette (small ear-shaped pasta)",
+    "3/4 lb (375 g) spicy Italian sausage meat (about 4 sausages)",
+    "5 cloves garlic, chopped",
+    "1/2 teaspoon (2.5 ml) hot pepper flakes",
+    "3 tablespoons (45 ml) olive oil",
+    "4 plum tomatoes, diced",
+    "1 cup (250 ml) red wine",
+    "1 bunch rapini, trimmed and cut into 1-inch (2.5-cm) lengths ",
+    "1 cup (250 ml) grated Parmigiano-Reggiano"
+  ],
+  "aggregate_rating": 4,
+  "rating_count": 25,
+  "author": "Ricardocuisine",
+  "date_published": "2008-11-20T00:00:00-05:00",
+  "date_modified": null
+}

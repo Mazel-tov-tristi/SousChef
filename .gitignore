@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Node.js
+node_modules/
+.next/
+
+# Local configuration and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+
+# Operating-system files
+.DS_Store
+Thumbs.db

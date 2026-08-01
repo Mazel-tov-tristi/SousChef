@@ -1,0 +1,33 @@
+{
+  "recipe_id": "RICARDO_0002",
+  "source": "RICARDO",
+  "source_url": "https://www.ricardocuisine.com/en/recipes/3720-chicken-fried-rice",
+  "retrieved_at": "2026-08-01T23:22:50Z",
+  "name": "Chicken Fried Rice",
+  "description": "Chicken Fried Rice",
+  "recipe_yield": "6 serving(s)",
+  "prep_time": "PT20M",
+  "cook_time": "PT10M",
+  "total_time": "PT30M",
+  "recipe_category": "Main Dishes",
+  "recipe_cuisine": null,
+  "keywords": "rice, rice recipes, fried rice, fried rice recipes, weekday recipes, lunchbox recipes, chicken, chicken recipes, chicken fried rice, chicken fried rice recipes",
+  "ingredients": [
+    "2 eggs, lightly beaten (optional)",
+    "1 tbsp (15 m) toasted sesame oil (optional)",
+    "1 red bell pepper, seeded and diced",
+    "1 cup (100 g) snow peas, each cut into three pieces",
+    "4 green onions, thinly sliced (white and green parts separate)",
+    "2 tbsp (30 ml) peanut oil or canola oil",
+    "2 garlic cloves, finely chopped",
+    "1/2 tsp (2.5 ml) sambal oelek, or to taste",
+    "1 1/2 cups (300 g) long grain white rice, cooked (about 1.25 litres / 5 cups cooked rice)",
+    "2 cups (340 g) cooked chicken, diced",
+    "3 tbsp (45 ml) soy sauce, or to taste"
+  ],
+  "aggregate_rating": 5,
+  "rating_count": 159,
+  "author": "Ricardocuisine",
+  "date_published": "2009-11-23T00:00:00-05:00",
+  "date_modified": null
+}

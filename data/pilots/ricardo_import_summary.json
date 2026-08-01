@@ -1,0 +1,40 @@
+{
+  "run_timestamp": "2026-08-01T23:23:00Z",
+  "total_requested": 10,
+  "total_successful": 10,
+  "total_failed": 0,
+  "successful_recipe_ids": [
+    "RICARDO_0001",
+    "RICARDO_0002",
+    "RICARDO_0003",
+    "RICARDO_0004",
+    "RICARDO_0005",
+    "RICARDO_0006",
+    "RICARDO_0007",
+    "RICARDO_0008",
+    "RICARDO_0009",
+    "RICARDO_0010"
+  ],
+  "failed_recipes": [],
+  "field_availability": {
+    "recipe_id": 10,
+    "source": 10,
+    "source_url": 10,
+    "retrieved_at": 10,
+    "name": 10,
+    "description": 10,
+    "recipe_yield": 10,
+    "prep_time": 10,
+    "cook_time": 10,
+    "total_time": 10,
+    "recipe_category": 10,
+    "recipe_cuisine": 0,
+    "keywords": 8,
+    "ingredients": 10,
+    "aggregate_rating": 9,
+    "rating_count": 9,
+    "author": 10,
+    "date_published": 10,
+    "date_modified": 0
+  }
+}
