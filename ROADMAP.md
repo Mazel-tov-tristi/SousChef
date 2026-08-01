@@ -59,7 +59,7 @@ P0.12 Normalize units — DONE
 
 P0.13 Normalize ingredients — DONE
 
-P0.14 Create canonical ingredient dictionary — TODO
+P0.14 Create canonical ingredient dictionary — DONE
 
 P0.15 Configure Maxi pilot — TODO
 
