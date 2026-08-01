@@ -45,7 +45,7 @@ P0.5 Add CLAUDE.md - DONE
 
 P0.6 Add DECISIONS.md - DONE
 
-P0.7 Configure Git
+P0.7 Select and define 20 canonical pilot ingredients - DONE
 
 P0.8 Configure CI
 

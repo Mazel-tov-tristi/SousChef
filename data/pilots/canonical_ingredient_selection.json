@@ -1,0 +1,46 @@
+{
+  "selection_version": "P0.7-1.0",
+  "selection_method": "Ranked all 108 distinct normalized ingredient_text candidates from 134 P0.6 records by line frequency, recipe frequency, clear grocery identity, expected Maxi/Super C availability, later product-match suitability, low ambiguity, and category representation. Composite and alternative-choice identities were excluded.",
+  "total_candidates_reviewed": 108,
+  "selected_ingredient_count": 20,
+  "selected_ingredients": [
+    {"canonical_id":"INGREDIENT_001","canonical_name_en":"olive oil","canonical_name_fr":"huile d'olive","category":"PANTRY","source_line_frequency":5,"recipe_frequency":5,"selection_reasons":["high line and recipe frequency","clear shelf-stable grocery identity","widely available"],"source_examples":["olive oil"]},
+    {"canonical_id":"INGREDIENT_002","canonical_name_en":"garlic","canonical_name_fr":"ail","category":"PRODUCE","source_line_frequency":6,"recipe_frequency":6,"selection_reasons":["highest eligible identity frequency","clear produce identity","widely available"],"source_examples":["garlic","garlic cloves"]},
+    {"canonical_id":"INGREDIENT_003","canonical_name_en":"bell pepper","canonical_name_fr":"poivron","category":"PRODUCE","source_line_frequency":5,"recipe_frequency":5,"selection_reasons":["high cross-recipe frequency","clear produce family","useful fresh-product coverage"],"source_examples":["red bell pepper","bell peppers, seeded and cut into cubes"]},
+    {"canonical_id":"INGREDIENT_004","canonical_name_en":"curry powder","canonical_name_fr":"poudre de cari","category":"SEASONING","source_line_frequency":3,"recipe_frequency":3,"selection_reasons":["repeated seasoning","clear packaged identity","widely available"],"source_examples":["curry powder"]},
+    {"canonical_id":"INGREDIENT_005","canonical_name_en":"onion","canonical_name_fr":"oignon","category":"PRODUCE","source_line_frequency":4,"recipe_frequency":4,"selection_reasons":["high cross-recipe frequency","clear common onion identity","widely available"],"source_examples":["onion","large onion"]},
+    {"canonical_id":"INGREDIENT_006","canonical_name_en":"tomato paste","canonical_name_fr":"pâte de tomates","category":"PANTRY","source_line_frequency":2,"recipe_frequency":2,"selection_reasons":["repeated pantry item","clear packaged identity","distinct from tomatoes"],"source_examples":["tomato paste"]},
+    {"canonical_id":"INGREDIENT_007","canonical_name_en":"cornstarch","canonical_name_fr":"fécule de maïs","category":"PANTRY","source_line_frequency":2,"recipe_frequency":2,"selection_reasons":["repeated pantry item","low ambiguity","widely available"],"source_examples":["cornstarch"]},
+    {"canonical_id":"INGREDIENT_008","canonical_name_en":"bay leaf","canonical_name_fr":"feuille de laurier","category":"SEASONING","source_line_frequency":2,"recipe_frequency":2,"selection_reasons":["repeated seasoning","clear identity","useful spice product coverage"],"source_examples":["bay leaf"]},
+    {"canonical_id":"INGREDIENT_009","canonical_name_en":"red wine","canonical_name_fr":"vin rouge","category":"PANTRY","source_line_frequency":2,"recipe_frequency":2,"selection_reasons":["repeated pantry ingredient","clear identity","distinct from vinegar"],"source_examples":["red wine"]},
+    {"canonical_id":"INGREDIENT_010","canonical_name_en":"vegetable oil","canonical_name_fr":"huile végétale","category":"PANTRY","source_line_frequency":2,"recipe_frequency":1,"selection_reasons":["repeated line frequency","clear cooking-oil identity","distinct from olive oil"],"source_examples":["vegetable oil"]},
+    {"canonical_id":"INGREDIENT_011","canonical_name_en":"garam masala","canonical_name_fr":"garam masala","category":"SEASONING","source_line_frequency":2,"recipe_frequency":2,"selection_reasons":["repeated cross-recipe seasoning","clear packaged identity","distinct from curry powder"],"source_examples":["garam masala"]},
+    {"canonical_id":"INGREDIENT_012","canonical_name_en":"butter","canonical_name_fr":"beurre","category":"DAIRY","source_line_frequency":3,"recipe_frequency":2,"selection_reasons":["repeated dairy item","clear grocery identity","adds dairy coverage"],"source_examples":["butter","unsalted butter"]},
+    {"canonical_id":"INGREDIENT_013","canonical_name_en":"sugar","canonical_name_fr":"sucre","category":"PANTRY","source_line_frequency":2,"recipe_frequency":1,"selection_reasons":["repeated staple","clear packaged identity","distinct from brown sugar"],"source_examples":["sugar"]},
+    {"canonical_id":"INGREDIENT_014","canonical_name_en":"carrot","canonical_name_fr":"carotte","category":"PRODUCE","source_line_frequency":3,"recipe_frequency":3,"selection_reasons":["repeated cross-recipe produce","clear identity","widely available"],"source_examples":["carrot","carrots"]},
+    {"canonical_id":"INGREDIENT_015","canonical_name_en":"cilantro","canonical_name_fr":"coriandre","category":"PRODUCE","source_line_frequency":2,"recipe_frequency":2,"selection_reasons":["cross-recipe fresh herb","clear identity on eligible aliases","adds herb produce coverage"],"source_examples":["Cilantro leaves","chopped fresh cilantro"]},
+    {"canonical_id":"INGREDIENT_016","canonical_name_en":"all-purpose flour","canonical_name_fr":"farine tout usage","category":"GRAIN","source_line_frequency":3,"recipe_frequency":3,"selection_reasons":["repeated cross-recipe staple","clear packaged identity","adds grain coverage"],"source_examples":["flour","all-purpose flour","unbleached all-purpose flour"]},
+    {"canonical_id":"INGREDIENT_017","canonical_name_en":"chicken broth","canonical_name_fr":"bouillon de poulet","category":"PANTRY","source_line_frequency":1,"recipe_frequency":1,"selection_reasons":["clear packaged identity","widely available","represents broth while avoiding choice lines"],"source_examples":["chicken broth"]},
+    {"canonical_id":"INGREDIENT_018","canonical_name_en":"egg","canonical_name_fr":"œuf","category":"PROTEIN","source_line_frequency":2,"recipe_frequency":2,"selection_reasons":["repeated cross-recipe protein","clear countable identity","widely available"],"source_examples":["egg","eggs, lightly beaten"]},
+    {"canonical_id":"INGREDIENT_019","canonical_name_en":"zucchini","canonical_name_fr":"courgette","category":"PRODUCE","source_line_frequency":2,"recipe_frequency":2,"selection_reasons":["repeated cross-recipe produce","clear identity","widely available"],"source_examples":["zucchini","large zucchini, cut into 1 cm (1/2-inch) half-slices"]},
+    {"canonical_id":"INGREDIENT_020","canonical_name_en":"chicken","canonical_name_fr":"poulet","category":"PROTEIN","source_line_frequency":2,"recipe_frequency":2,"selection_reasons":["repeated cross-recipe protein","important protein coverage","distinct from chicken broth"],"source_examples":["cooked chicken","skinless and boneless chicken breast halves, halved lengthwise"]}
+  ],
+  "excluded_candidates": [
+    {"candidate":"salt and pepper","frequency":5,"reason":"composite identity"},
+    {"candidate":"green onions","frequency":1,"reason":"distinct from common bulb onion and insufficient frequency"},
+    {"candidate":"peanut oil or canola oil","frequency":1,"reason":"alternative-choice composite"},
+    {"candidate":"vegetable or chicken broth","frequency":1,"reason":"alternative-choice composite"},
+    {"candidate":"chicken broth or vegetable broth","frequency":1,"reason":"alternative-choice composite"},
+    {"candidate":"haddock or redfish fillet","frequency":1,"reason":"alternative-choice protein"},
+    {"candidate":"Fleur de sel","frequency":1,"reason":"distinct specialty salt and low frequency"},
+    {"candidate":"water","frequency":1,"reason":"not normally a grocery product"},
+    {"candidate":"Slices of country bread","frequency":1,"reason":"serving-specific and low frequency"},
+    {"candidate":"cilantro, plus more","frequency":1,"reason":"malformed composite parser output; retained as unmatched"}
+  ],
+  "assumptions": [
+    "Expected Maxi and Super C availability is based on ordinary Canadian supermarket assortment; no store or price data was collected.",
+    "Colour and size variants were merged only where they preserve the same grocery identity.",
+    "P0.6 ingredient_text is authoritative input and preparation text is not stripped during P0.7 matching.",
+    "All 134 nonempty, non-INVALID pilot records contain an ingredient identity and are eligible, including serving-related grocery ingredients."
+  ]
+}

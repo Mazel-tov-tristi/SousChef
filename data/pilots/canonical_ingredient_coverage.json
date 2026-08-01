@@ -1,0 +1,536 @@
+{
+  "canonical_ingredient_count": 20,
+  "total_recipe_count": 10,
+  "total_ingredient_lines": 134,
+  "eligible_line_count": 134,
+  "matched_line_count": 55,
+  "unmatched_line_count": 79,
+  "ambiguous_line_count": 0,
+  "invalid_line_count": 0,
+  "matched_recipe_count": 10,
+  "line_coverage_percent": 41.04,
+  "eligible_coverage_percent": 41.04,
+  "canonical_frequency": [
+    {
+      "value": "INGREDIENT_002",
+      "count": 6
+    },
+    {
+      "value": "INGREDIENT_001",
+      "count": 5
+    },
+    {
+      "value": "INGREDIENT_003",
+      "count": 5
+    },
+    {
+      "value": "INGREDIENT_005",
+      "count": 4
+    },
+    {
+      "value": "INGREDIENT_004",
+      "count": 3
+    },
+    {
+      "value": "INGREDIENT_012",
+      "count": 3
+    },
+    {
+      "value": "INGREDIENT_014",
+      "count": 3
+    },
+    {
+      "value": "INGREDIENT_016",
+      "count": 3
+    },
+    {
+      "value": "INGREDIENT_006",
+      "count": 2
+    },
+    {
+      "value": "INGREDIENT_007",
+      "count": 2
+    },
+    {
+      "value": "INGREDIENT_008",
+      "count": 2
+    },
+    {
+      "value": "INGREDIENT_009",
+      "count": 2
+    },
+    {
+      "value": "INGREDIENT_010",
+      "count": 2
+    },
+    {
+      "value": "INGREDIENT_011",
+      "count": 2
+    },
+    {
+      "value": "INGREDIENT_013",
+      "count": 2
+    },
+    {
+      "value": "INGREDIENT_015",
+      "count": 2
+    },
+    {
+      "value": "INGREDIENT_018",
+      "count": 2
+    },
+    {
+      "value": "INGREDIENT_019",
+      "count": 2
+    },
+    {
+      "value": "INGREDIENT_020",
+      "count": 2
+    },
+    {
+      "value": "INGREDIENT_017",
+      "count": 1
+    }
+  ],
+  "category_frequency": [
+    {
+      "value": "PRODUCE",
+      "count": 22
+    },
+    {
+      "value": "PANTRY",
+      "count": 16
+    },
+    {
+      "value": "SEASONING",
+      "count": 7
+    },
+    {
+      "value": "PROTEIN",
+      "count": 4
+    },
+    {
+      "value": "DAIRY",
+      "count": 3
+    },
+    {
+      "value": "GRAIN",
+      "count": 3
+    }
+  ],
+  "unmatched_frequency": [
+    {
+      "value": "salt and pepper",
+      "count": 5
+    },
+    {
+      "value": "35% cream",
+      "count": 1
+    },
+    {
+      "value": "baby kale",
+      "count": 1
+    },
+    {
+      "value": "beef broth",
+      "count": 1
+    },
+    {
+      "value": "boneless beef blade roast, cubed (see note)",
+      "count": 1
+    },
+    {
+      "value": "brandy",
+      "count": 1
+    },
+    {
+      "value": "brown sugar",
+      "count": 1
+    },
+    {
+      "value": "butternut squash",
+      "count": 1
+    },
+    {
+      "value": "capers",
+      "count": 1
+    },
+    {
+      "value": "cauliflower, cut into small florets",
+      "count": 1
+    },
+    {
+      "value": "celery stalks",
+      "count": 1
+    },
+    {
+      "value": "cheese curds",
+      "count": 1
+    },
+    {
+      "value": "chicken broth or vegetable broth",
+      "count": 1
+    },
+    {
+      "value": "chickpeas",
+      "count": 1
+    },
+    {
+      "value": "chuck roast or boneless beef blade roast, cubed",
+      "count": 1
+    },
+    {
+      "value": "cilantro, plus more",
+      "count": 1
+    },
+    {
+      "value": "coconut milk",
+      "count": 1
+    },
+    {
+      "value": "couscous",
+      "count": 1
+    },
+    {
+      "value": "cream cheese",
+      "count": 1
+    },
+    {
+      "value": "diced plum tomatoes",
+      "count": 1
+    },
+    {
+      "value": "diced strawberries",
+      "count": 1
+    },
+    {
+      "value": "diced tomatoes",
+      "count": 1
+    },
+    {
+      "value": "firm tofu, patted dry and torn into pieces",
+      "count": 1
+    },
+    {
+      "value": "fleur de sel",
+      "count": 1
+    },
+    {
+      "value": "fresh ginger",
+      "count": 1
+    },
+    {
+      "value": "fresh parsley",
+      "count": 1
+    },
+    {
+      "value": "fresh thyme",
+      "count": 1
+    },
+    {
+      "value": "graham cracker crumbs",
+      "count": 1
+    },
+    {
+      "value": "grated parmigiano-reggiano",
+      "count": 1
+    },
+    {
+      "value": "green onions",
+      "count": 1
+    },
+    {
+      "value": "ground cinnamon",
+      "count": 1
+    },
+    {
+      "value": "ground cumin",
+      "count": 1
+    },
+    {
+      "value": "haddock or redfish fillet",
+      "count": 1
+    },
+    {
+      "value": "harissa",
+      "count": 1
+    },
+    {
+      "value": "hot pepper flakes",
+      "count": 1
+    },
+    {
+      "value": "lager",
+      "count": 1
+    },
+    {
+      "value": "leek",
+      "count": 1
+    },
+    {
+      "value": "lime, cut into wedges",
+      "count": 1
+    },
+    {
+      "value": "long grain white rice, cooked (about 1.25 litres / 5 cups cooked rice)",
+      "count": 1
+    },
+    {
+      "value": "low-sodium beef broth",
+      "count": 1
+    },
+    {
+      "value": "maple syrup",
+      "count": 1
+    },
+    {
+      "value": "mayonnaise",
+      "count": 1
+    },
+    {
+      "value": "orecchiette (small ear-shaped pasta)",
+      "count": 1
+    },
+    {
+      "value": "parsley",
+      "count": 1
+    },
+    {
+      "value": "parsnip",
+      "count": 1
+    },
+    {
+      "value": "peanut oil or canola oil",
+      "count": 1
+    },
+    {
+      "value": "pesto",
+      "count": 1
+    },
+    {
+      "value": "pitted prunes",
+      "count": 1
+    },
+    {
+      "value": "plum tomatoes",
+      "count": 1
+    },
+    {
+      "value": "quinoa",
+      "count": 1
+    },
+    {
+      "value": "rapini, trimmed and cut into 1-inch (2.5-cm) lengths",
+      "count": 1
+    },
+    {
+      "value": "salt",
+      "count": 1
+    },
+    {
+      "value": "salted pork",
+      "count": 1
+    },
+    {
+      "value": "sambal oelek",
+      "count": 1
+    },
+    {
+      "value": "shallot",
+      "count": 1
+    },
+    {
+      "value": "sliced leeks",
+      "count": 1
+    },
+    {
+      "value": "slices of country bread",
+      "count": 1
+    },
+    {
+      "value": "slivered almonds",
+      "count": 1
+    },
+    {
+      "value": "small jalapeño",
+      "count": 1
+    },
+    {
+      "value": "small pearl onions",
+      "count": 1
+    },
+    {
+      "value": "snow peas, each cut into three pieces",
+      "count": 1
+    },
+    {
+      "value": "sour cream",
+      "count": 1
+    },
+    {
+      "value": "soy sauce",
+      "count": 1
+    },
+    {
+      "value": "spicy italian sausage meat (about 4 sausages)",
+      "count": 1
+    },
+    {
+      "value": "sweet pickles",
+      "count": 1
+    },
+    {
+      "value": "sweet potato",
+      "count": 1
+    },
+    {
+      "value": "thyme sprig",
+      "count": 1
+    },
+    {
+      "value": "toasted sesame oil",
+      "count": 1
+    },
+    {
+      "value": "turmeric",
+      "count": 1
+    },
+    {
+      "value": "vanilla",
+      "count": 1
+    },
+    {
+      "value": "vegetable or chicken broth",
+      "count": 1
+    },
+    {
+      "value": "water",
+      "count": 1
+    },
+    {
+      "value": "white beans",
+      "count": 1
+    },
+    {
+      "value": "white button mushrooms, halved",
+      "count": 1
+    },
+    {
+      "value": "yukon gold or idaho potatoes, cut into matchsticks",
+      "count": 1
+    }
+  ],
+  "ambiguous_examples": [],
+  "unmatched_examples": [
+    {
+      "recipe_id": "RICARDO_0001",
+      "line_index": 0,
+      "ingredient_text": "boneless beef blade roast, cubed (see note)"
+    },
+    {
+      "recipe_id": "RICARDO_0001",
+      "line_index": 1,
+      "ingredient_text": "pitted prunes"
+    },
+    {
+      "recipe_id": "RICARDO_0001",
+      "line_index": 2,
+      "ingredient_text": "cilantro, plus more"
+    },
+    {
+      "recipe_id": "RICARDO_0001",
+      "line_index": 5,
+      "ingredient_text": "sliced leeks"
+    },
+    {
+      "recipe_id": "RICARDO_0001",
+      "line_index": 6,
+      "ingredient_text": "chickpeas"
+    },
+    {
+      "recipe_id": "RICARDO_0001",
+      "line_index": 7,
+      "ingredient_text": "beef broth"
+    },
+    {
+      "recipe_id": "RICARDO_0001",
+      "line_index": 10,
+      "ingredient_text": "ground cinnamon"
+    },
+    {
+      "recipe_id": "RICARDO_0001",
+      "line_index": 11,
+      "ingredient_text": "harissa"
+    },
+    {
+      "recipe_id": "RICARDO_0002",
+      "line_index": 1,
+      "ingredient_text": "toasted sesame oil"
+    },
+    {
+      "recipe_id": "RICARDO_0002",
+      "line_index": 3,
+      "ingredient_text": "snow peas, each cut into three pieces"
+    },
+    {
+      "recipe_id": "RICARDO_0002",
+      "line_index": 4,
+      "ingredient_text": "green onions"
+    },
+    {
+      "recipe_id": "RICARDO_0002",
+      "line_index": 5,
+      "ingredient_text": "peanut oil or canola oil"
+    },
+    {
+      "recipe_id": "RICARDO_0002",
+      "line_index": 7,
+      "ingredient_text": "sambal oelek"
+    },
+    {
+      "recipe_id": "RICARDO_0002",
+      "line_index": 8,
+      "ingredient_text": "long grain white rice, cooked (about 1.25 litres / 5 cups cooked rice)"
+    },
+    {
+      "recipe_id": "RICARDO_0002",
+      "line_index": 10,
+      "ingredient_text": "soy sauce"
+    },
+    {
+      "recipe_id": "RICARDO_0003",
+      "line_index": 0,
+      "ingredient_text": "mayonnaise"
+    },
+    {
+      "recipe_id": "RICARDO_0003",
+      "line_index": 1,
+      "ingredient_text": "sour cream"
+    },
+    {
+      "recipe_id": "RICARDO_0003",
+      "line_index": 2,
+      "ingredient_text": "sweet pickles"
+    },
+    {
+      "recipe_id": "RICARDO_0003",
+      "line_index": 3,
+      "ingredient_text": "capers"
+    },
+    {
+      "recipe_id": "RICARDO_0003",
+      "line_index": 4,
+      "ingredient_text": "shallot"
+    }
+  ],
+  "invariants": {
+    "status_sum_equals_eligible_lines": true,
+    "exactly_20_canonical_ingredients": true,
+    "all_matched_ids_exist": true,
+    "exactly_10_recipes": true,
+    "all_134_records_represented": true,
+    "identifiers_unique": true,
+    "aliases_collision_free": true,
+    "deterministic_order": true
+  }
+}
