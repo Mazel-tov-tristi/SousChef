@@ -33,51 +33,56 @@ Recipe → Ingredients → Products → Prices → Grocery List → Optimizer
 
 ### Tasks
 
-P0.1 Create repository â€” DONE
+P0.1 Create repository — DONE
 
-P0.2 Create the pilot recipe dataset - DONE
+P0.2 Create the pilot recipe dataset — DONE
 
-P0.3 Add VISION.md - DONE
+P0.3 Add VISION.md — DONE
 
-P0.4 Add SPEC.md - DONE
+P0.4 Add SPEC.md — DONE
 
-P0.5 Add CLAUDE.md - DONE
+P0.5 Add CLAUDE.md — DONE
 
-P0.6 Add DECISIONS.md - DONE
+P0.6 Add DECISIONS.md — DONE
 
-P0.7 Select and define 20 canonical pilot ingredients - DONE
+P0.7 Configure Git — DONE
 
-P0.8 Configure CI
+P0.8 Configure CI — TODO
 
-P0.9 Select 10 Ricardo recipes
+P0.9 Select 10 Ricardo recipes — DONE
 
-P0.10 Inspect structured recipe data
+P0.10 Inspect structured recipe data — DONE
 
-P0.11 Build recipe importer
+P0.11 Build recipe importer — DONE
 
-P0.12 Normalize units
+P0.12 Normalize units — DONE
 
-P0.13 Normalize ingredients
+P0.13 Normalize ingredients — DONE
 
-P0.14 Create canonical ingredient dictionary
+P0.14 Create canonical ingredient dictionary — TODO
 
-P0.15 Configure Maxi pilot
+P0.15 Configure Maxi pilot — TODO
 
-P0.16 Configure Super C pilot
+P0.16 Configure Super C pilot — TODO
 
-P0.17 Import 20 Maxi prices
+P0.17 Import 20 Maxi prices — TODO
 
-P0.18 Import 20 Super C prices
+P0.18 Import 20 Super C prices — TODO
 
-P0.19 Match ingredients to products
+P0.19 Match ingredients to products — TODO
 
-P0.20 Compute recipe cost
+P0.20 Compute recipe cost — TODO
 
-P0.21 Merge shopping list
+P0.21 Merge shopping list — TODO
 
-P0.22 First OR-Tools prototype
+P0.22 First OR-Tools prototype — TODO
 
-P0.23 Manual validation
+P0.23 Manual validation — TODO
+
+Reconciliation note: Earlier implementation prompts used temporary task
+numbers. The statuses above map completed repository work to the official
+ROADMAP_v3 numbering; historical commits and implementation filenames remain
+unchanged.
 
 Go / No-Go Review
 
