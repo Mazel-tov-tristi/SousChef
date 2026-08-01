@@ -1,0 +1,133 @@
+{
+  "total_recipe_files": 10,
+  "total_ingredient_lines": 134,
+  "supported_measurements": 88,
+  "unsupported_measurements": 4,
+  "ambiguous_measurements": 42,
+  "supported_unit_frequency": {
+    "cup": 17,
+    "cups": 17,
+    "g": 26,
+    "kg": 1,
+    "lb": 7,
+    "litre": 2,
+    "litres": 1,
+    "ml": 39,
+    "oz": 7,
+    "tablespoon": 1,
+    "tablespoons": 4,
+    "tbsp": 20,
+    "teaspoon": 6,
+    "teaspoons": 1,
+    "tsp": 6
+  },
+  "unsupported_unit_frequency": {
+    "bunch": 1,
+    "cloves": 2,
+    "sprig": 1
+  },
+  "examples": {
+    "supported": [
+      {
+        "recipe_file": "RICARDO_0001.json",
+        "ingredient_line": "1 1/2 (675 g) boneless beef blade roast, cubed (see note)"
+      },
+      {
+        "recipe_file": "RICARDO_0001.json",
+        "ingredient_line": "3/4 cup (150 g) pitted prunes"
+      },
+      {
+        "recipe_file": "RICARDO_0001.json",
+        "ingredient_line": "1/4 cup (10 g) cilantro, finely chopped, plus more for serving "
+      },
+      {
+        "recipe_file": "RICARDO_0001.json",
+        "ingredient_line": "1 bag (250 g) sliced leeks "
+      },
+      {
+        "recipe_file": "RICARDO_0001.json",
+        "ingredient_line": "1 can (19 oz/540 ml) chickpeas, rinsed and drained"
+      },
+      {
+        "recipe_file": "RICARDO_0001.json",
+        "ingredient_line": "2 cups (500 ml) beef broth"
+      },
+      {
+        "recipe_file": "RICARDO_0001.json",
+        "ingredient_line": "1/4 cup (60 ml) tomato paste"
+      },
+      {
+        "recipe_file": "RICARDO_0001.json",
+        "ingredient_line": "2 tbsp curry powder "
+      },
+      {
+        "recipe_file": "RICARDO_0001.json",
+        "ingredient_line": "1 tsp ground cinnamon "
+      },
+      {
+        "recipe_file": "RICARDO_0001.json",
+        "ingredient_line": "1 tsp (5 ml) harissa"
+      }
+    ],
+    "unsupported": [
+      {
+        "recipe_file": "RICARDO_0005.json",
+        "ingredient_line": "5 cloves garlic, chopped"
+      },
+      {
+        "recipe_file": "RICARDO_0005.json",
+        "ingredient_line": "1 bunch rapini, trimmed and cut into 1-inch (2.5-cm) lengths "
+      },
+      {
+        "recipe_file": "RICARDO_0007.json",
+        "ingredient_line": "1 sprig fresh thyme"
+      },
+      {
+        "recipe_file": "RICARDO_0010.json",
+        "ingredient_line": "2 cloves garlic, finely chopped  "
+      }
+    ],
+    "ambiguous": [
+      {
+        "recipe_file": "RICARDO_0001.json",
+        "ingredient_line": "3 carrots, cut into 3/4-inch (2 cm) pieces "
+      },
+      {
+        "recipe_file": "RICARDO_0001.json",
+        "ingredient_line": "1 red bell pepper, seeded and diced "
+      },
+      {
+        "recipe_file": "RICARDO_0001.json",
+        "ingredient_line": "2 zucchini, diced "
+      },
+      {
+        "recipe_file": "RICARDO_0002.json",
+        "ingredient_line": "2 eggs, lightly beaten (optional)"
+      },
+      {
+        "recipe_file": "RICARDO_0002.json",
+        "ingredient_line": "1 red bell pepper, seeded and diced"
+      },
+      {
+        "recipe_file": "RICARDO_0002.json",
+        "ingredient_line": "4 green onions, thinly sliced (white and green parts separate)"
+      },
+      {
+        "recipe_file": "RICARDO_0002.json",
+        "ingredient_line": "2 garlic cloves, finely chopped"
+      },
+      {
+        "recipe_file": "RICARDO_0003.json",
+        "ingredient_line": "1/2 shallot, finely chopped"
+      },
+      {
+        "recipe_file": "RICARDO_0003.json",
+        "ingredient_line": "Salt and pepper"
+      },
+      {
+        "recipe_file": "RICARDO_0003.json",
+        "ingredient_line": "4-6 Yukon Gold or Idaho potatoes, cut into matchsticks"
+      }
+    ]
+  }
+}

@@ -41,7 +41,7 @@ P0.3 Add VISION.md - DONE
 
 P0.4 Add SPEC.md - DONE
 
-P0.5 Add CLAUDE.md
+P0.5 Add CLAUDE.md - DONE
 
 P0.6 Add DECISIONS.md
 
