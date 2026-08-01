@@ -39,7 +39,7 @@ P0.2 Create the pilot recipe dataset - DONE
 
 P0.3 Add VISION.md - DONE
 
-P0.4 Add SPEC.md
+P0.4 Add SPEC.md - DONE
 
 P0.5 Add CLAUDE.md
 
