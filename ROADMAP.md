@@ -8,8 +8,8 @@ Goal: demonstrate `select recipes → obtain ingredient requirements → match i
 
 Critical path: **minimum acquisition → minimal persistence → matching and pricing → meal-plan service → minimal API → minimal frontend → end-to-end validation**. Docker is not on this path. Structured logging gates repeated or production-like live acquisition, not fixture-only work.
 
-- PT1 Complete Ricardo acquisition proof — TODO — PROTOTYPE_BLOCKER
-  - Reuses DONE P2.1–P2.4: contracts, generic extractor, Ricardo adapter, and reviewed offline fixture corpus. PT1 completes the remaining P2.5 audit proof without duplicating that work.
+- PT1 Complete Ricardo acquisition proof — DONE
+  - Reuses DONE P2.1–P2.4: contracts, generic extractor, Ricardo adapter, and reviewed offline fixture corpus. PT1 completed the remaining offline orchestration proof without duplicating that work; live freshness evidence remains deferred because `LIVE_NETWORK_ACQUISITION = NOT_APPROVED`.
 - PT2 Build minimum viable Maxi catalogue and prices — TODO — PROTOTYPE_BLOCKER
   - Reuses DONE Epic 0 Maxi configuration, 20-price pilot, matching, costing, and shopping-list evidence; replaces broad P2.6–P2.8 scope with the smallest credible offline catalogue.
 - PT3 Decide whether optional Super C comparison is needed — TODO — PROTOTYPE_REQUIRED
