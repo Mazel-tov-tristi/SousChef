@@ -14,8 +14,8 @@ Critical path: **minimum acquisition → minimal persistence → matching and pr
   - Reuses DONE Epic 0 Maxi configuration, 20-price pilot, matching, costing, and shopping-list evidence. PT2 projects the existing Maxi pilot into an offline prototype catalogue with integer-cent prices, package/provenance context, explicit recipe blockers, and a deterministic credibility audit. Maxi alone is not credible enough to skip PT3 because there are no complete Maxi recipe costs.
 - PT3 Decide whether optional Super C comparison is needed — DONE
   - PT2 did not meet the deterministic Maxi-alone credibility test, so PT3 keeps a minimum fixture-backed Super C comparison. It reuses DONE P0.16/P0.18 evidence, declares no cheaper retailer because both retailers still have zero complete recipe costs, and defers broader retailer comparison to POST_PROTOTYPE.
-- PT4 Add shared bounded HTTP policy and structured logging — TODO — PROTOTYPE_REQUIRED
-  - Absorbs P1.5 and the bounded subset of P2.12. Required before repeated or production-like live acquisition; fixture-only tasks may proceed first.
+- PT4 Add shared bounded HTTP policy and structured logging — DONE
+  - Absorbs P1.5 and the bounded subset of P2.12. Added deterministic policy contracts for live approval, timeout, retry, rate, and cache behavior; unapproved live acquisition is denied before adapter execution. Added structured JSON logging helpers with recursive redaction and acquisition/app context builders.
 - PT5 Build offline end-to-end acquisition command — TODO — PROTOTYPE_REQUIRED
   - Offline, deterministic composition of proven recipe and retailer acquisition paths; no fixture refresh.
 - PT6 Persist the minimum domain model — TODO — PROTOTYPE_REQUIRED
@@ -35,7 +35,7 @@ Preserved foundation work:
 - P1.3 Alembic — DONE
 - P1.4 Minimal Docker environment — BLOCKED — PROTOTYPE_REQUIRED
   - Compose exists, but real lifecycle verification remains blocked because Docker is unavailable. It does not block a local prototype.
-- P1.5 Structured logging — TODO — PROTOTYPE_REQUIRED (delivered by PT4)
+- P1.5 Structured logging — DONE (delivered by PT4)
 
 ## POST_PROTOTYPE
 

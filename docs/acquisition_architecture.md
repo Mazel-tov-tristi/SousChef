@@ -73,6 +73,8 @@ Raw content hashing uses exact bytes, or UTF-8 for text, with SHA-256. Canonical
 
 ## Test and live policy
 
-CI and the complete pytest suite use fixture-mode contracts and make no external requests. Any future live check must be separately invoked, bounded, identifiable, compliant, and must never make a stable test depend on source availability. HTTP transport, timeouts, user-agent details, decoding, retries, rate limiting, caching, and operational logging are deferred to P2.12 or the source-adapter task that first needs their non-retry portions.
+CI and the complete pytest suite use fixture-mode contracts and make no external requests. Any future live check must be separately invoked, bounded, identifiable, compliant, and must never make a stable test depend on source availability. HTTP transport, user-agent details, and response decoding remain deferred until an approved live acquisition task needs them.
+
+PT4 adds the shared non-transport policy and logging contracts. `BoundedHttpPolicy` caps timeout, retries, backoff, rate, allowed methods, retryable statuses, and cache mode. `AdapterRegistry` denies unapproved live requests before adapter execution. `app.structured_logging` provides canonical JSON event formatting and redacted application/acquisition log contexts. These contracts perform no public HTTP requests and do not refresh fixtures.
 
 Epic 0 importers and retailer evidence remain valid pilot proof and are neither deleted nor rewritten. Their JSON-LD discovery, source-text preservation, Decimal pricing, source URLs, and observation metadata informed these reusable contracts. Later tasks may adapt proven logic behind these interfaces, but `app.acquisition` has no direct coupling to pilot output paths. Generic structured-data extraction is P2.2; Ricardo, Maxi, and Super C adapters follow in their own tasks. Database persistence is deferred to Epic 3.

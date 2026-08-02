@@ -17,6 +17,11 @@ from app.acquisition.models import (
     AcquisitionStatus,
     SnapshotReference,
 )
+from app.acquisition.policy import (
+    DEFAULT_ACQUISITION_POLICY,
+    BoundedHttpPolicy,
+    enforce_acquisition_policy,
+)
 
 
 @runtime_checkable
@@ -49,10 +54,16 @@ class SnapshotStore(Protocol):
 class AdapterRegistry:
     """Map explicit source-name/source-type pairs to provided adapters."""
 
-    def __init__(self, adapters: Iterable[AcquisitionAdapter] = ()) -> None:
+    def __init__(
+        self,
+        adapters: Iterable[AcquisitionAdapter] = (),
+        *,
+        policy: BoundedHttpPolicy = DEFAULT_ACQUISITION_POLICY,
+    ) -> None:
         self._adapters: dict[
             tuple[str, AcquisitionSourceType], AcquisitionAdapter
         ] = {}
+        self._policy = policy
         for adapter in adapters:
             self.register(adapter)
 
@@ -64,6 +75,10 @@ class AdapterRegistry:
             self._adapters[key] = adapter
 
     async def acquire(self, request: AcquisitionRequest) -> AcquisitionResult:
+        policy_result = enforce_acquisition_policy(request, self._policy)
+        if policy_result is not None:
+            return policy_result
+
         adapter = self._adapters.get((request.source_name.casefold(), request.source_type))
         if adapter is not None:
             return await adapter.acquire(request)

@@ -19,6 +19,12 @@ from app.acquisition.models import (
     SnapshotReference,
     StorePayload,
 )
+from app.acquisition.policy import (
+    DEFAULT_ACQUISITION_POLICY,
+    AcquisitionCacheMode,
+    BoundedHttpPolicy,
+    enforce_acquisition_policy,
+)
 from app.acquisition.protocols import (
     AcquisitionAdapter,
     AdapterRegistry,
@@ -41,6 +47,7 @@ from app.acquisition.serialization import (
 
 __all__ = [
     "AcquisitionAdapter",
+    "AcquisitionCacheMode",
     "AcquisitionError",
     "AcquisitionErrorCode",
     "AcquisitionErrorStage",
@@ -49,7 +56,9 @@ __all__ = [
     "AcquisitionSourceType",
     "AcquisitionStatus",
     "AdapterRegistry",
+    "BoundedHttpPolicy",
     "Currency",
+    "DEFAULT_ACQUISITION_POLICY",
     "ExecutionMode",
     "PriceObservationPayload",
     "ProductPayload",
@@ -63,6 +72,7 @@ __all__ = [
     "StorePayload",
     "canonical_json",
     "canonical_payload_hash",
+    "enforce_acquisition_policy",
     "extract_recipe_structured_data",
     "extract_recipe_structured_data_from_file",
     "json_structure_hash",

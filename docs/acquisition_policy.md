@@ -27,6 +27,27 @@ This policy applies to every SousChef fixture, live check, adapter, and future s
 
 Fixtures must be manually reviewed, minimal, deterministic, free of credentials and personal data, and never automatically refreshed during tests. A failure never triggers fallback from fixture to live acquisition or from live acquisition to fabricated evidence.
 
+## Bounded HTTP and live approval contract
+
+`app.acquisition.policy.BoundedHttpPolicy` is the shared contract for future live HTTP acquisition. Its default state is `LIVE_NETWORK_ACQUISITION_NOT_APPROVED`: live requests are denied with a controlled `BLOCKED_BY_SOURCE` result before adapter transport work can run. Fixture-mode requests are not denied by the policy.
+
+The contract bounds future live behavior deterministically:
+
+- timeout: positive and at most 30 seconds;
+- retries: zero to three attempts, with deterministic exponential backoff;
+- request rate: positive and at most 120 requests per minute;
+- methods: GET only for the prototype boundary;
+- retry statuses: transient statuses only, with permanent HTTP 4xx failures excluded except 429;
+- cache mode: disabled by default, with an explicit TTL required for read-only or read-write cache modes.
+
+Policy tests use local fakes only. They do not probe public URLs and do not refresh fixtures.
+
+## Structured logging contract
+
+`app.structured_logging` emits machine-readable JSON events with stable `schema_version`, `level`, `event`, `component`, `context`, and optional UTC `timestamp` fields. Acquisition log contexts include request/result identity, source, mode, status, hashes, warning/error summaries, and provenance references. They deliberately omit raw response bodies and payload contents such as recipe ingredient text.
+
+Log context redaction removes secret, authorization, cookie, token, raw/body/html, and payload fields recursively. Suspicious inline credential values are replaced with `[REDACTED]`. Logs must not expose cookies, authorization headers, full bodies, raw HTML, payload bodies, absolute local paths, or stack traces.
+
 ## Recipe content
 
 SousChef may retain recipe titles, source URLs, ingredient lines, yield, and basic metadata needed for functionality. It does not store full instructions unless they are explicitly licensed or demonstrably necessary and permitted. Recipe images are not downloaded by default; an image URL may be retained as source metadata when useful. Source content must not be republished as if SousChef authored it.

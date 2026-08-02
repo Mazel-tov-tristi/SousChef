@@ -16,7 +16,7 @@
 
 ## Current task
 
-PT4
+PT5
 
 ## Completed
 
@@ -27,6 +27,7 @@ PT4
 - PT1 DONE in implementation commit `Complete offline Ricardo acquisition proof`: offline Ricardo orchestration audit over all 12 reviewed fixtures.
 - PT2 DONE in implementation commit `Build minimum viable Maxi prototype catalogue`: offline Maxi prototype catalogue and credibility audit.
 - PT3 DONE in implementation commit `Decide prototype retailer comparison scope`: deterministic offline decision kept the minimum Super C comparison because Maxi alone was not credible for the prototype scope.
+- PT4 DONE in implementation commit `Add bounded acquisition policy and structured logging`: shared bounded policy and structured logging contracts.
 - Epic 0 P0.1–P0.23 remain DONE and reusable by the prototype.
 
 ## Human approvals
@@ -45,8 +46,8 @@ LIVE_NETWORK_ACQUISITION = NOT_APPROVED
 
 ## Last verified commit
 
-This implementation commit: `Decide prototype retailer comparison scope`
+This implementation commit: `Add bounded acquisition policy and structured logging`
 
 ## Last outcome
 
-PT3 decided the prototype retailer comparison scope without live network access or fixture refresh. Evidence: `scripts/tests/test_prototype_retailer_comparison.py` 10 passed; `scripts/build_prototype_retailer_comparison.py`, `scripts/audit_maxi_pilot_prices.py`, `scripts/audit_super_c_pilot_prices.py`, `scripts/audit_ingredient_product_mappings.py`, `scripts/audit_pilot_recipe_costs.py`, and `scripts/audit_pilot_shopping_lists.py` passed. The PT3 audit records `BUILD_MINIMUM_SUPER_C_COMPARISON`, 20 committed Super C products/prices, 19 shared canonical ingredients, one Maxi recipe and six Super C recipes with costed lines, no retailer winner, no application behavior change, and broader comparison deferred to POST_PROTOTYPE. Full suite, compile check, and `git diff --check` passed. PT4 is the next eligible task.
+PT4 added shared bounded HTTP policy contracts and structured JSON logging without live network access or fixture refresh. Evidence: `scripts/tests/test_acquisition_policy_logging.py` 10 passed; focused adjacent acquisition tests passed with 61 total tests across PT4 policy/logging, architecture, Ricardo adapter, and Ricardo audit tests; `scripts/audit_ricardo_acquisition.py` passed with 12/12 fixtures and `network_policy=LIVE_NETWORK_ACQUISITION_NOT_APPROVED`; full suite passed with 554 passed and 2 skipped. Compile check and `git diff --check` passed. PT5 is the next eligible task.
