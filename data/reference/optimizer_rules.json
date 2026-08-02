@@ -1,0 +1,48 @@
+{
+  "rules_version": "P0.22-1.0",
+  "solver": {
+    "name": "OR-Tools CP-SAT",
+    "random_seed": 220,
+    "num_search_workers": 1
+  },
+  "money_scale": 100,
+  "normal_purchase_blocker_penalty_cad": "10.00",
+  "objective_modes": {
+    "CHEAPEST": "minimize total optimization cost, then stable recipe-ID rank",
+    "LOWEST_UNCERTAINTY": "lexicographically minimize normal-purchase blockers, uncertainty penalty, known purchase cost, then recipe ID",
+    "BALANCED": "minimize 50 * normalized optimization cost + 30 * normal-purchase blockers + 20 * category concentration, then recipe ID"
+  },
+  "balanced_default_weights": {
+    "normalized_optimization_cost": 50,
+    "normal_purchase_blocker_count": 30,
+    "category_concentration": 20
+  },
+  "normalized_cost_scale": 1000,
+  "category_concentration_definition": "sum(max(selected_count_in_category - 1, 0))",
+  "controlled_unselected_reasons": [
+    "HIGHER_OPTIMIZATION_COST",
+    "HIGHER_NORMAL_PURCHASE_UNCERTAINTY",
+    "BUDGET_LIMIT",
+    "BLOCKER_LIMIT",
+    "CATEGORY_CONCENTRATION",
+    "EXCLUDED",
+    "STABLE_TIE_BREAKER",
+    "NOT_SELECTED_BY_OBJECTIVE"
+  ],
+  "protected_source_sha256": {
+    "data/reference/pantry_policy.json": "c8616a0e74c49ab88f5f08b436bfdbad5c5ceae1150e97c9099c6afbe90b8925",
+    "data/reference/canonical_ingredients.json": "bee4b22a7f853ad2045f36b609eb572b5af0fa9396c4c99741d1b74701ba81cd",
+    "data/pilots/maxi_recipe_costs.json": "123690c5093eeec40a6963ee3d3eac0d0f030a1e5751ec96f3efab7cbc03e3cc",
+    "data/pilots/super_c_recipe_costs.json": "d339b866f029e053d6276c9ae1801d9bd608b85b088c123b9d9f197191c13bdc",
+    "data/pilots/recipe_cost_summary.json": "236bab64f54df7a1d004f8533339ef16f63108794e80ba31542a3e4768131f50",
+    "data/pilots/recipe_cost_audit.json": "ef479f1eb37b3c06eb02249782e6fb2d787bdb176167674bf23fe95799c46ef1",
+    "data/pilots/maxi_merged_shopping_lists.json": "047b13e7014290c6a6b0c7e4ca301f2e3b93411cb2bcc62569fb33b955bdb6be",
+    "data/pilots/super_c_merged_shopping_lists.json": "5d902b3964a27b1e64e25da1ab4716869e5523a2529030873ccc92eb706ca7e0",
+    "data/pilots/merged_shopping_list_summary.json": "6f32677190dc5cef6c880b2a66c7f3dd88ade0e347a72acfd1bc16ef970ba308",
+    "data/pilots/merged_shopping_list_audit.json": "4f61ac6706f0bcb248d2cecb073b206b5eb72edf24fcfc07d124eaff3a9c76f4",
+    "data/products/maxi_pilot_products.json": "f8eba53b656c248aedf16980fdffc35f4eba11f4df47fa5fb20c523d8bc8462e",
+    "data/products/super_c_pilot_products.json": "5d3acd9969d9344d87cb022425479c1eb1c825d3d171f345fe97d45cb0b3398a",
+    "data/prices/maxi_pilot_prices.json": "b3b599d5d2d86c1d0ba502f362ede537cef0ad28ab7eb762702c5bcb9c46beb9",
+    "data/prices/super_c_pilot_prices.json": "4859429310c8caa7bf41a179349ef513c9d905f9d67b76d20e639bda001d1c54"
+  }
+}

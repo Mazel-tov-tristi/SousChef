@@ -77,7 +77,7 @@ P0.21 Merge shopping list — DONE
 
 Maintenance note: P0.20 and P0.21 generated outputs were revised to apply the pantry-purchasing policy while both tasks remain DONE.
 
-P0.22 First OR-Tools prototype — TODO
+P0.22 First OR-Tools prototype — DONE
 
 P0.23 Manual validation — TODO
 

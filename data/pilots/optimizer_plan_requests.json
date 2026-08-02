@@ -1,0 +1,50 @@
+{
+  "request_version": "P0.22-1.0",
+  "candidate_source": "data/pilots/super_c_recipe_costs.json",
+  "retailer_selection_method": "Choose the retailer with more recipes having known normal-purchase cost contributions, then fewer unresolved normal-purchase blockers. Pantry-check counts are ignored.",
+  "retailer_selection_evidence": {
+    "RETAILER_MAXI": {"recipes_with_known_cost": 1, "normal_purchase_blocker_count": 98},
+    "RETAILER_SUPER_C": {"recipes_with_known_cost": 6, "normal_purchase_blocker_count": 93}
+  },
+  "requests": [
+    {
+      "plan_id": "PLAN_CHEAPEST",
+      "objective_mode": "CHEAPEST",
+      "retailer_id": "RETAILER_SUPER_C",
+      "store_id": "STORE_SUPER_C_001",
+      "recipe_count": 3,
+      "maximum_optimization_budget": "400.00",
+      "maximum_normal_purchase_blocker_count": 40,
+      "minimum_costed_recipe_count": 2,
+      "excluded_recipe_ids": [],
+      "normal_purchase_blocker_penalty_cad": "10.00",
+      "objective_weights": {"normalized_optimization_cost": 50, "normal_purchase_blocker_count": 30, "category_concentration": 20}
+    },
+    {
+      "plan_id": "PLAN_LOWEST_UNCERTAINTY",
+      "objective_mode": "LOWEST_UNCERTAINTY",
+      "retailer_id": "RETAILER_SUPER_C",
+      "store_id": "STORE_SUPER_C_001",
+      "recipe_count": 3,
+      "maximum_optimization_budget": "400.00",
+      "maximum_normal_purchase_blocker_count": 40,
+      "minimum_costed_recipe_count": 2,
+      "excluded_recipe_ids": [],
+      "normal_purchase_blocker_penalty_cad": "10.00",
+      "objective_weights": {"normalized_optimization_cost": 50, "normal_purchase_blocker_count": 30, "category_concentration": 20}
+    },
+    {
+      "plan_id": "PLAN_BALANCED",
+      "objective_mode": "BALANCED",
+      "retailer_id": "RETAILER_SUPER_C",
+      "store_id": "STORE_SUPER_C_001",
+      "recipe_count": 3,
+      "maximum_optimization_budget": "400.00",
+      "maximum_normal_purchase_blocker_count": 40,
+      "minimum_costed_recipe_count": 2,
+      "excluded_recipe_ids": [],
+      "normal_purchase_blocker_penalty_cad": "10.00",
+      "objective_weights": {"normalized_optimization_cost": 50, "normal_purchase_blocker_count": 30, "category_concentration": 20}
+    }
+  ]
+}

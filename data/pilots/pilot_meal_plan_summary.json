@@ -1,0 +1,116 @@
+{
+  "summary_version": "P0.22-1.0",
+  "solver_name": "OR-Tools CP-SAT",
+  "solver_version": "9.14.6206",
+  "candidate_recipe_count": 10,
+  "plan_request_count": 3,
+  "optimal_plan_count": 3,
+  "feasible_plan_count": 0,
+  "infeasible_plan_count": 0,
+  "selected_retailer_id": "RETAILER_SUPER_C",
+  "retailer_selection_method": "Choose the retailer with more recipes having known normal-purchase cost contributions, then fewer unresolved normal-purchase blockers. Pantry-check counts are ignored.",
+  "retailer_selection_evidence": {
+    "RETAILER_MAXI": {
+      "recipes_with_known_cost": 1,
+      "normal_purchase_blocker_count": 98
+    },
+    "RETAILER_SUPER_C": {
+      "recipes_with_known_cost": 6,
+      "normal_purchase_blocker_count": 93
+    }
+  },
+  "normal_purchase_blocker_penalty_cad": "10.00",
+  "plans": [
+    {
+      "plan_id": "PLAN_CHEAPEST",
+      "objective_mode": "CHEAPEST",
+      "status": "OPTIMAL",
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0006",
+        "RICARDO_0009"
+      ],
+      "known_purchase_cost": "16.15",
+      "normal_purchase_blocker_count": 19,
+      "uncertainty_penalty": "190.00",
+      "optimization_cost": "206.15",
+      "automatic_pantry_check_count": 7,
+      "conditional_pantry_check_count": 2,
+      "age_restricted_ingredient_count": 0,
+      "objective_value": "20615"
+    },
+    {
+      "plan_id": "PLAN_LOWEST_UNCERTAINTY",
+      "objective_mode": "LOWEST_UNCERTAINTY",
+      "status": "OPTIMAL",
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0006",
+        "RICARDO_0009"
+      ],
+      "known_purchase_cost": "16.15",
+      "normal_purchase_blocker_count": 19,
+      "uncertainty_penalty": "190.00",
+      "optimization_cost": "206.15",
+      "automatic_pantry_check_count": 7,
+      "conditional_pantry_check_count": 2,
+      "age_restricted_ingredient_count": 0,
+      "objective_value": "3211263777"
+    },
+    {
+      "plan_id": "PLAN_BALANCED",
+      "objective_mode": "BALANCED",
+      "status": "OPTIMAL",
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0006",
+        "RICARDO_0009"
+      ],
+      "known_purchase_cost": "16.15",
+      "normal_purchase_blocker_count": 19,
+      "uncertainty_penalty": "190.00",
+      "optimization_cost": "206.15",
+      "automatic_pantry_check_count": 7,
+      "conditional_pantry_check_count": 2,
+      "age_restricted_ingredient_count": 0,
+      "objective_value": "79940"
+    }
+  ],
+  "recipe_selection_frequency": {
+    "RICARDO_0002": 3,
+    "RICARDO_0006": 3,
+    "RICARDO_0009": 3
+  },
+  "pantry_check_frequency": {
+    "INGREDIENT_006": 3,
+    "INGREDIENT_007": 3,
+    "INGREDIENT_010": 3,
+    "INGREDIENT_011": 3,
+    "INGREDIENT_012": 3,
+    "INGREDIENT_013": 3,
+    "INGREDIENT_016": 3
+  },
+  "objective_comparison": {
+    "PLAN_CHEAPEST": {
+      "formula": "TOTAL_OPTIMIZATION_COST",
+      "objective_value": "20615"
+    },
+    "PLAN_LOWEST_UNCERTAINTY": {
+      "formula": "LEXICOGRAPHIC_NORMAL_PURCHASE_UNCERTAINTY",
+      "objective_value": "3211263777"
+    },
+    "PLAN_BALANCED": {
+      "formula": "BALANCED_WEIGHTED_COST_BLOCKERS_CATEGORY_CONCENTRATION",
+      "objective_value": "79940"
+    }
+  },
+  "warnings": [
+    "Optimization costs include uncertainty penalties and are not checkout totals."
+  ],
+  "assumptions": [
+    "Super C is selected using only known normal-purchase coverage and unresolved normal-purchase blockers.",
+    "A missing known cost has a 0.00 known component only because no safe amount is known; blockers make optimization cost positive.",
+    "Automatic and unknown conditional pantry checks add neither base cost nor uncertainty penalty and remain visible.",
+    "Recipe category is copied only from imported recipe_category metadata."
+  ]
+}

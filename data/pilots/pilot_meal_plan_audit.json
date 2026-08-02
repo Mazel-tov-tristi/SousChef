@@ -1,0 +1,223 @@
+{
+  "audit_version": "P0.22-1.0",
+  "solver_name": "OR-Tools CP-SAT",
+  "solver_version": "9.14.6206",
+  "candidate_recipe_count": 10,
+  "plan_count": 3,
+  "optimal_count": 3,
+  "feasible_count": 0,
+  "infeasible_count": 0,
+  "recipes_per_plan": {
+    "PLAN_CHEAPEST": 3,
+    "PLAN_LOWEST_UNCERTAINTY": 3,
+    "PLAN_BALANCED": 3
+  },
+  "distinct_recipe_count_per_plan": {
+    "PLAN_CHEAPEST": 3,
+    "PLAN_LOWEST_UNCERTAINTY": 3,
+    "PLAN_BALANCED": 3
+  },
+  "known_purchase_cost_by_plan": {
+    "PLAN_CHEAPEST": "16.15",
+    "PLAN_LOWEST_UNCERTAINTY": "16.15",
+    "PLAN_BALANCED": "16.15"
+  },
+  "normal_purchase_blocker_count_by_plan": {
+    "PLAN_CHEAPEST": 19,
+    "PLAN_LOWEST_UNCERTAINTY": 19,
+    "PLAN_BALANCED": 19
+  },
+  "uncertainty_penalty_by_plan": {
+    "PLAN_CHEAPEST": "190.00",
+    "PLAN_LOWEST_UNCERTAINTY": "190.00",
+    "PLAN_BALANCED": "190.00"
+  },
+  "optimization_cost_by_plan": {
+    "PLAN_CHEAPEST": "206.15",
+    "PLAN_LOWEST_UNCERTAINTY": "206.15",
+    "PLAN_BALANCED": "206.15"
+  },
+  "automatic_pantry_check_count_by_plan": {
+    "PLAN_CHEAPEST": 7,
+    "PLAN_LOWEST_UNCERTAINTY": 7,
+    "PLAN_BALANCED": 7
+  },
+  "conditional_pantry_check_count_by_plan": {
+    "PLAN_CHEAPEST": 2,
+    "PLAN_LOWEST_UNCERTAINTY": 2,
+    "PLAN_BALANCED": 2
+  },
+  "age_restricted_count_by_plan": {
+    "PLAN_CHEAPEST": 0,
+    "PLAN_LOWEST_UNCERTAINTY": 0,
+    "PLAN_BALANCED": 0
+  },
+  "pantry_check_frequency": {
+    "INGREDIENT_006": 3,
+    "INGREDIENT_007": 3,
+    "INGREDIENT_010": 3,
+    "INGREDIENT_011": 3,
+    "INGREDIENT_012": 3,
+    "INGREDIENT_013": 3,
+    "INGREDIENT_016": 3
+  },
+  "selected_recipe_frequency": {
+    "RICARDO_0002": 3,
+    "RICARDO_0006": 3,
+    "RICARDO_0009": 3
+  },
+  "objective_mode_differences": {
+    "CHEAPEST": {
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0006",
+        "RICARDO_0009"
+      ],
+      "objective_formula": "TOTAL_OPTIMIZATION_COST",
+      "objective_value": "20615"
+    },
+    "LOWEST_UNCERTAINTY": {
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0006",
+        "RICARDO_0009"
+      ],
+      "objective_formula": "LEXICOGRAPHIC_NORMAL_PURCHASE_UNCERTAINTY",
+      "objective_value": "3211263777"
+    },
+    "BALANCED": {
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0006",
+        "RICARDO_0009"
+      ],
+      "objective_formula": "BALANCED_WEIGHTED_COST_BLOCKERS_CATEGORY_CONCENTRATION",
+      "objective_value": "79940"
+    }
+  },
+  "constraint_validation": {
+    "PLAN_CHEAPEST": {
+      "request_valid": true,
+      "exact_recipe_count": true,
+      "unique_recipe_ids": true,
+      "candidate_membership": true,
+      "retailer_store_scope": true,
+      "excluded_recipes_absent": true,
+      "budget_satisfied": true,
+      "normal_purchase_blocker_cap_satisfied": true,
+      "minimum_costed_recipes_satisfied": true,
+      "hard_constraints_relaxed": false
+    },
+    "PLAN_LOWEST_UNCERTAINTY": {
+      "request_valid": true,
+      "exact_recipe_count": true,
+      "unique_recipe_ids": true,
+      "candidate_membership": true,
+      "retailer_store_scope": true,
+      "excluded_recipes_absent": true,
+      "budget_satisfied": true,
+      "normal_purchase_blocker_cap_satisfied": true,
+      "minimum_costed_recipes_satisfied": true,
+      "hard_constraints_relaxed": false
+    },
+    "PLAN_BALANCED": {
+      "request_valid": true,
+      "exact_recipe_count": true,
+      "unique_recipe_ids": true,
+      "candidate_membership": true,
+      "retailer_store_scope": true,
+      "excluded_recipes_absent": true,
+      "budget_satisfied": true,
+      "normal_purchase_blocker_cap_satisfied": true,
+      "minimum_costed_recipes_satisfied": true,
+      "hard_constraints_relaxed": false
+    }
+  },
+  "test_only_infeasible_result": {
+    "plan_id": "AUDIT_INFEASIBLE",
+    "objective_mode": "CHEAPEST",
+    "status": "INFEASIBLE",
+    "retailer_id": "RETAILER_SUPER_C",
+    "store_id": "STORE_SUPER_C_001",
+    "selected_recipe_ids": [],
+    "known_purchase_cost": null,
+    "normal_purchase_blocker_count": null,
+    "uncertainty_penalty": null,
+    "optimization_cost": null,
+    "costed_recipe_count": null,
+    "automatic_pantry_check_count": 0,
+    "conditional_pantry_check_count": 0,
+    "age_restricted_ingredient_count": 0,
+    "automatic_pantry_checks": [],
+    "conditional_pantry_checks": [],
+    "age_restricted_items": [],
+    "objective_value": null,
+    "constraint_results": {
+      "request_valid": true,
+      "exact_recipe_count": false,
+      "unique_recipe_ids": false,
+      "candidate_membership": false,
+      "retailer_store_scope": false,
+      "excluded_recipes_absent": false,
+      "budget_satisfied": false,
+      "normal_purchase_blocker_cap_satisfied": false,
+      "minimum_costed_recipes_satisfied": false,
+      "hard_constraints_relaxed": false
+    },
+    "selection_explanations": [],
+    "unselected_recipe_reasons": [],
+    "warnings": [
+      "MAXIMUM_OPTIMIZATION_BUDGET_BELOW_MINIMUM_SELECTION",
+      "NORMAL_PURCHASE_BLOCKER_CAP_BELOW_MINIMUM_SELECTION"
+    ]
+  },
+  "protected_source_sha256": {
+    "data/reference/pantry_policy.json": "c8616a0e74c49ab88f5f08b436bfdbad5c5ceae1150e97c9099c6afbe90b8925",
+    "data/reference/canonical_ingredients.json": "bee4b22a7f853ad2045f36b609eb572b5af0fa9396c4c99741d1b74701ba81cd",
+    "data/pilots/maxi_recipe_costs.json": "123690c5093eeec40a6963ee3d3eac0d0f030a1e5751ec96f3efab7cbc03e3cc",
+    "data/pilots/super_c_recipe_costs.json": "d339b866f029e053d6276c9ae1801d9bd608b85b088c123b9d9f197191c13bdc",
+    "data/pilots/recipe_cost_summary.json": "236bab64f54df7a1d004f8533339ef16f63108794e80ba31542a3e4768131f50",
+    "data/pilots/recipe_cost_audit.json": "ef479f1eb37b3c06eb02249782e6fb2d787bdb176167674bf23fe95799c46ef1",
+    "data/pilots/maxi_merged_shopping_lists.json": "047b13e7014290c6a6b0c7e4ca301f2e3b93411cb2bcc62569fb33b955bdb6be",
+    "data/pilots/super_c_merged_shopping_lists.json": "5d902b3964a27b1e64e25da1ab4716869e5523a2529030873ccc92eb706ca7e0",
+    "data/pilots/merged_shopping_list_summary.json": "6f32677190dc5cef6c880b2a66c7f3dd88ade0e347a72acfd1bc16ef970ba308",
+    "data/pilots/merged_shopping_list_audit.json": "4f61ac6706f0bcb248d2cecb073b206b5eb72edf24fcfc07d124eaff3a9c76f4",
+    "data/products/maxi_pilot_products.json": "f8eba53b656c248aedf16980fdffc35f4eba11f4df47fa5fb20c523d8bc8462e",
+    "data/products/super_c_pilot_products.json": "5d3acd9969d9344d87cb022425479c1eb1c825d3d171f345fe97d45cb0b3398a",
+    "data/prices/maxi_pilot_prices.json": "b3b599d5d2d86c1d0ba502f362ede537cef0ad28ab7eb762702c5bcb9c46beb9",
+    "data/prices/super_c_pilot_prices.json": "4859429310c8caa7bf41a179349ef513c9d905f9d67b76d20e639bda001d1c54"
+  },
+  "invariants": {
+    "exactly_10_candidate_recipes": true,
+    "exactly_3_production_requests": true,
+    "exactly_3_production_results": true,
+    "successful_plans_select_exactly_3": true,
+    "recipe_ids_unique_within_plan": true,
+    "every_selected_recipe_exists": true,
+    "known_cost_matches_selected_contributions": true,
+    "normal_blockers_match_selected_contributions": true,
+    "pantry_checks_excluded_from_blockers": true,
+    "pantry_checks_excluded_from_penalties": true,
+    "penalty_matches_normal_blockers": true,
+    "optimization_cost_equals_known_plus_penalty": true,
+    "unknown_cost_never_treated_as_zero": true,
+    "pantry_monetary_values_null": true,
+    "automatic_pantry_items_visible": true,
+    "conditional_pantry_items_visible_unknown": true,
+    "red_wine_normal_and_age_restricted": true,
+    "missing_wine_price_explicit_blocker": true,
+    "budget_constraints_satisfied": true,
+    "blocker_constraints_satisfied": true,
+    "minimum_costed_recipe_constraint_satisfied": true,
+    "objective_formulas_match_configuration": true,
+    "stable_tie_breaking_applied": true,
+    "hard_constraints_never_relaxed": true,
+    "test_only_infeasible_remains_infeasible": true,
+    "repeated_solving_identical": true,
+    "generated_json_byte_identical": true,
+    "p020_p021_outputs_unchanged": true,
+    "product_price_canonical_pantry_files_unchanged": true,
+    "solver_statuses_valid": true
+  },
+  "all_invariants_pass": true
+}

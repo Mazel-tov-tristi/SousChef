@@ -1,0 +1,1110 @@
+{
+  "plan_version": "P0.22-1.0",
+  "candidate_recipe_count": 10,
+  "plans": [
+    {
+      "plan_id": "PLAN_CHEAPEST",
+      "objective_mode": "CHEAPEST",
+      "status": "OPTIMAL",
+      "retailer_id": "RETAILER_SUPER_C",
+      "store_id": "STORE_SUPER_C_001",
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0006",
+        "RICARDO_0009"
+      ],
+      "known_purchase_cost": "16.15",
+      "normal_purchase_blocker_count": 19,
+      "uncertainty_penalty": "190.00",
+      "optimization_cost": "206.15",
+      "costed_recipe_count": 3,
+      "automatic_pantry_check_count": 7,
+      "conditional_pantry_check_count": 2,
+      "age_restricted_ingredient_count": 0,
+      "automatic_pantry_checks": [
+        {
+          "canonical_id": "INGREDIENT_007",
+          "canonical_name_en": "cornstarch",
+          "canonical_name_fr": "fécule de maïs",
+          "required_quantity": "45",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0006",
+              "line_index": 1,
+              "original_text": "3 tbsp cornstarch ",
+              "quantity": "45",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0006"
+          ],
+          "source_line_indexes": [
+            1
+          ],
+          "purchasing_policy": "AUTOMATIC_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify that enough of this pantry staple is available.",
+          "warnings": []
+        },
+        {
+          "canonical_id": "INGREDIENT_010",
+          "canonical_name_en": "vegetable oil",
+          "canonical_name_fr": "huile végétale",
+          "required_quantity": "60",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0006",
+              "line_index": 2,
+              "original_text": "2 tbsp (30 ml) vegetable oil",
+              "quantity": "30",
+              "unit": "ml"
+            },
+            {
+              "recipe_id": "RICARDO_0006",
+              "line_index": 7,
+              "original_text": "2 tbsp (30 ml) vegetable oil",
+              "quantity": "30",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0006"
+          ],
+          "source_line_indexes": [
+            2,
+            7
+          ],
+          "purchasing_policy": "AUTOMATIC_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify that enough of this pantry staple is available.",
+          "warnings": []
+        },
+        {
+          "canonical_id": "INGREDIENT_011",
+          "canonical_name_en": "garam masala",
+          "canonical_name_fr": "garam masala",
+          "required_quantity": "10",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0006",
+              "line_index": 8,
+              "original_text": "2 tsp garam masala",
+              "quantity": "10",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0006"
+          ],
+          "source_line_indexes": [
+            8
+          ],
+          "purchasing_policy": "AUTOMATIC_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify that enough of this pantry staple is available.",
+          "warnings": []
+        },
+        {
+          "canonical_id": "INGREDIENT_013",
+          "canonical_name_en": "sugar",
+          "canonical_name_fr": "sucre",
+          "required_quantity": "98.33333333333333",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0009",
+              "line_index": 1,
+              "original_text": "1/3 cup (70 g) sugar",
+              "quantity": "83.33333333333333",
+              "unit": "ml"
+            },
+            {
+              "recipe_id": "RICARDO_0009",
+              "line_index": 10,
+              "original_text": "1 tablespoon (15 ml) sugar",
+              "quantity": "15",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0009"
+          ],
+          "source_line_indexes": [
+            1,
+            10
+          ],
+          "purchasing_policy": "AUTOMATIC_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify that enough of this pantry staple is available.",
+          "warnings": []
+        },
+        {
+          "canonical_id": "INGREDIENT_016",
+          "canonical_name_en": "all-purpose flour",
+          "canonical_name_fr": "farine tout usage",
+          "required_quantity": "62.5",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0009",
+              "line_index": 7,
+              "original_text": "1/4 cup (40 g) all-purpose flour",
+              "quantity": "62.5",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0009"
+          ],
+          "source_line_indexes": [
+            7
+          ],
+          "purchasing_policy": "AUTOMATIC_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify that enough of this pantry staple is available.",
+          "warnings": []
+        }
+      ],
+      "conditional_pantry_checks": [
+        {
+          "canonical_id": "INGREDIENT_006",
+          "canonical_name_en": "tomato paste",
+          "canonical_name_fr": "pâte de tomates",
+          "required_quantity": "45",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0006",
+              "line_index": 10,
+              "original_text": "3 tbsp (45 ml) tomato paste",
+              "quantity": "45",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0006"
+          ],
+          "source_line_indexes": [
+            10
+          ],
+          "purchasing_policy": "CONDITIONAL_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify the available quantity. Add this item to the purchase list if stock is insufficient.",
+          "warnings": []
+        },
+        {
+          "canonical_id": "INGREDIENT_012",
+          "canonical_name_en": "butter",
+          "canonical_name_fr": "beurre",
+          "required_quantity": "62.5",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0009",
+              "line_index": 6,
+              "original_text": "1/4 cup (55 g) unsalted butter, softened",
+              "quantity": "62.5",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0009"
+          ],
+          "source_line_indexes": [
+            6
+          ],
+          "purchasing_policy": "CONDITIONAL_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify the available quantity. Add this item to the purchase list if stock is insufficient.",
+          "warnings": []
+        }
+      ],
+      "age_restricted_items": [],
+      "objective_value": "20615",
+      "objective_formula": "TOTAL_OPTIMIZATION_COST",
+      "constraint_results": {
+        "request_valid": true,
+        "exact_recipe_count": true,
+        "unique_recipe_ids": true,
+        "candidate_membership": true,
+        "retailer_store_scope": true,
+        "excluded_recipes_absent": true,
+        "budget_satisfied": true,
+        "normal_purchase_blocker_cap_satisfied": true,
+        "minimum_costed_recipes_satisfied": true,
+        "hard_constraints_relaxed": false
+      },
+      "selection_explanations": [
+        {
+          "recipe_id": "RICARDO_0002",
+          "known_purchase_cost_contribution": "5.99",
+          "normal_purchase_blocker_count": 6,
+          "uncertainty_penalty_contribution": "60.00",
+          "automatic_pantry_checks": [],
+          "conditional_pantry_checks": [],
+          "age_restricted_requirements": [],
+          "recipe_category": "Main Dishes",
+          "objective_contribution": "TOTAL_OPTIMIZATION_COST",
+          "selection_reason": "MINIMIZES_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0006",
+          "known_purchase_cost_contribution": "5.99",
+          "normal_purchase_blocker_count": 7,
+          "uncertainty_penalty_contribution": "70.00",
+          "automatic_pantry_checks": [
+            "INGREDIENT_007",
+            "INGREDIENT_010",
+            "INGREDIENT_010",
+            "INGREDIENT_011"
+          ],
+          "conditional_pantry_checks": [
+            "INGREDIENT_006"
+          ],
+          "age_restricted_requirements": [],
+          "recipe_category": "Main Dishes",
+          "objective_contribution": "TOTAL_OPTIMIZATION_COST",
+          "selection_reason": "MINIMIZES_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0009",
+          "known_purchase_cost_contribution": "4.17",
+          "normal_purchase_blocker_count": 6,
+          "uncertainty_penalty_contribution": "60.00",
+          "automatic_pantry_checks": [
+            "INGREDIENT_013",
+            "INGREDIENT_016",
+            "INGREDIENT_013"
+          ],
+          "conditional_pantry_checks": [
+            "INGREDIENT_012"
+          ],
+          "age_restricted_requirements": [],
+          "recipe_category": "Desserts",
+          "objective_contribution": "TOTAL_OPTIMIZATION_COST",
+          "selection_reason": "MINIMIZES_OPTIMIZATION_COST"
+        }
+      ],
+      "unselected_recipe_reasons": [
+        {
+          "recipe_id": "RICARDO_0001",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0003",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0004",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0005",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0007",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0008",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0010",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        }
+      ],
+      "warnings": [
+        "Optimization cost includes uncertainty penalties and is not a checkout total.",
+        "Pantry state is unknown; pantry checks are not described as available or free."
+      ],
+      "solver_configuration": {
+        "random_seed": 220,
+        "num_search_workers": 1
+      }
+    },
+    {
+      "plan_id": "PLAN_LOWEST_UNCERTAINTY",
+      "objective_mode": "LOWEST_UNCERTAINTY",
+      "status": "OPTIMAL",
+      "retailer_id": "RETAILER_SUPER_C",
+      "store_id": "STORE_SUPER_C_001",
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0006",
+        "RICARDO_0009"
+      ],
+      "known_purchase_cost": "16.15",
+      "normal_purchase_blocker_count": 19,
+      "uncertainty_penalty": "190.00",
+      "optimization_cost": "206.15",
+      "costed_recipe_count": 3,
+      "automatic_pantry_check_count": 7,
+      "conditional_pantry_check_count": 2,
+      "age_restricted_ingredient_count": 0,
+      "automatic_pantry_checks": [
+        {
+          "canonical_id": "INGREDIENT_007",
+          "canonical_name_en": "cornstarch",
+          "canonical_name_fr": "fécule de maïs",
+          "required_quantity": "45",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0006",
+              "line_index": 1,
+              "original_text": "3 tbsp cornstarch ",
+              "quantity": "45",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0006"
+          ],
+          "source_line_indexes": [
+            1
+          ],
+          "purchasing_policy": "AUTOMATIC_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify that enough of this pantry staple is available.",
+          "warnings": []
+        },
+        {
+          "canonical_id": "INGREDIENT_010",
+          "canonical_name_en": "vegetable oil",
+          "canonical_name_fr": "huile végétale",
+          "required_quantity": "60",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0006",
+              "line_index": 2,
+              "original_text": "2 tbsp (30 ml) vegetable oil",
+              "quantity": "30",
+              "unit": "ml"
+            },
+            {
+              "recipe_id": "RICARDO_0006",
+              "line_index": 7,
+              "original_text": "2 tbsp (30 ml) vegetable oil",
+              "quantity": "30",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0006"
+          ],
+          "source_line_indexes": [
+            2,
+            7
+          ],
+          "purchasing_policy": "AUTOMATIC_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify that enough of this pantry staple is available.",
+          "warnings": []
+        },
+        {
+          "canonical_id": "INGREDIENT_011",
+          "canonical_name_en": "garam masala",
+          "canonical_name_fr": "garam masala",
+          "required_quantity": "10",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0006",
+              "line_index": 8,
+              "original_text": "2 tsp garam masala",
+              "quantity": "10",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0006"
+          ],
+          "source_line_indexes": [
+            8
+          ],
+          "purchasing_policy": "AUTOMATIC_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify that enough of this pantry staple is available.",
+          "warnings": []
+        },
+        {
+          "canonical_id": "INGREDIENT_013",
+          "canonical_name_en": "sugar",
+          "canonical_name_fr": "sucre",
+          "required_quantity": "98.33333333333333",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0009",
+              "line_index": 1,
+              "original_text": "1/3 cup (70 g) sugar",
+              "quantity": "83.33333333333333",
+              "unit": "ml"
+            },
+            {
+              "recipe_id": "RICARDO_0009",
+              "line_index": 10,
+              "original_text": "1 tablespoon (15 ml) sugar",
+              "quantity": "15",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0009"
+          ],
+          "source_line_indexes": [
+            1,
+            10
+          ],
+          "purchasing_policy": "AUTOMATIC_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify that enough of this pantry staple is available.",
+          "warnings": []
+        },
+        {
+          "canonical_id": "INGREDIENT_016",
+          "canonical_name_en": "all-purpose flour",
+          "canonical_name_fr": "farine tout usage",
+          "required_quantity": "62.5",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0009",
+              "line_index": 7,
+              "original_text": "1/4 cup (40 g) all-purpose flour",
+              "quantity": "62.5",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0009"
+          ],
+          "source_line_indexes": [
+            7
+          ],
+          "purchasing_policy": "AUTOMATIC_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify that enough of this pantry staple is available.",
+          "warnings": []
+        }
+      ],
+      "conditional_pantry_checks": [
+        {
+          "canonical_id": "INGREDIENT_006",
+          "canonical_name_en": "tomato paste",
+          "canonical_name_fr": "pâte de tomates",
+          "required_quantity": "45",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0006",
+              "line_index": 10,
+              "original_text": "3 tbsp (45 ml) tomato paste",
+              "quantity": "45",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0006"
+          ],
+          "source_line_indexes": [
+            10
+          ],
+          "purchasing_policy": "CONDITIONAL_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify the available quantity. Add this item to the purchase list if stock is insufficient.",
+          "warnings": []
+        },
+        {
+          "canonical_id": "INGREDIENT_012",
+          "canonical_name_en": "butter",
+          "canonical_name_fr": "beurre",
+          "required_quantity": "62.5",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0009",
+              "line_index": 6,
+              "original_text": "1/4 cup (55 g) unsalted butter, softened",
+              "quantity": "62.5",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0009"
+          ],
+          "source_line_indexes": [
+            6
+          ],
+          "purchasing_policy": "CONDITIONAL_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify the available quantity. Add this item to the purchase list if stock is insufficient.",
+          "warnings": []
+        }
+      ],
+      "age_restricted_items": [],
+      "objective_value": "3211263777",
+      "objective_formula": "LEXICOGRAPHIC_NORMAL_PURCHASE_UNCERTAINTY",
+      "constraint_results": {
+        "request_valid": true,
+        "exact_recipe_count": true,
+        "unique_recipe_ids": true,
+        "candidate_membership": true,
+        "retailer_store_scope": true,
+        "excluded_recipes_absent": true,
+        "budget_satisfied": true,
+        "normal_purchase_blocker_cap_satisfied": true,
+        "minimum_costed_recipes_satisfied": true,
+        "hard_constraints_relaxed": false
+      },
+      "selection_explanations": [
+        {
+          "recipe_id": "RICARDO_0002",
+          "known_purchase_cost_contribution": "5.99",
+          "normal_purchase_blocker_count": 6,
+          "uncertainty_penalty_contribution": "60.00",
+          "automatic_pantry_checks": [],
+          "conditional_pantry_checks": [],
+          "age_restricted_requirements": [],
+          "recipe_category": "Main Dishes",
+          "objective_contribution": "LEXICOGRAPHIC_NORMAL_PURCHASE_UNCERTAINTY",
+          "selection_reason": "MINIMIZES_NORMAL_PURCHASE_UNCERTAINTY"
+        },
+        {
+          "recipe_id": "RICARDO_0006",
+          "known_purchase_cost_contribution": "5.99",
+          "normal_purchase_blocker_count": 7,
+          "uncertainty_penalty_contribution": "70.00",
+          "automatic_pantry_checks": [
+            "INGREDIENT_007",
+            "INGREDIENT_010",
+            "INGREDIENT_010",
+            "INGREDIENT_011"
+          ],
+          "conditional_pantry_checks": [
+            "INGREDIENT_006"
+          ],
+          "age_restricted_requirements": [],
+          "recipe_category": "Main Dishes",
+          "objective_contribution": "LEXICOGRAPHIC_NORMAL_PURCHASE_UNCERTAINTY",
+          "selection_reason": "MINIMIZES_NORMAL_PURCHASE_UNCERTAINTY"
+        },
+        {
+          "recipe_id": "RICARDO_0009",
+          "known_purchase_cost_contribution": "4.17",
+          "normal_purchase_blocker_count": 6,
+          "uncertainty_penalty_contribution": "60.00",
+          "automatic_pantry_checks": [
+            "INGREDIENT_013",
+            "INGREDIENT_016",
+            "INGREDIENT_013"
+          ],
+          "conditional_pantry_checks": [
+            "INGREDIENT_012"
+          ],
+          "age_restricted_requirements": [],
+          "recipe_category": "Desserts",
+          "objective_contribution": "LEXICOGRAPHIC_NORMAL_PURCHASE_UNCERTAINTY",
+          "selection_reason": "MINIMIZES_NORMAL_PURCHASE_UNCERTAINTY"
+        }
+      ],
+      "unselected_recipe_reasons": [
+        {
+          "recipe_id": "RICARDO_0001",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0003",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0004",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0005",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0007",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0008",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0010",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        }
+      ],
+      "warnings": [
+        "Optimization cost includes uncertainty penalties and is not a checkout total.",
+        "Pantry state is unknown; pantry checks are not described as available or free."
+      ],
+      "solver_configuration": {
+        "random_seed": 220,
+        "num_search_workers": 1
+      }
+    },
+    {
+      "plan_id": "PLAN_BALANCED",
+      "objective_mode": "BALANCED",
+      "status": "OPTIMAL",
+      "retailer_id": "RETAILER_SUPER_C",
+      "store_id": "STORE_SUPER_C_001",
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0006",
+        "RICARDO_0009"
+      ],
+      "known_purchase_cost": "16.15",
+      "normal_purchase_blocker_count": 19,
+      "uncertainty_penalty": "190.00",
+      "optimization_cost": "206.15",
+      "costed_recipe_count": 3,
+      "automatic_pantry_check_count": 7,
+      "conditional_pantry_check_count": 2,
+      "age_restricted_ingredient_count": 0,
+      "automatic_pantry_checks": [
+        {
+          "canonical_id": "INGREDIENT_007",
+          "canonical_name_en": "cornstarch",
+          "canonical_name_fr": "fécule de maïs",
+          "required_quantity": "45",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0006",
+              "line_index": 1,
+              "original_text": "3 tbsp cornstarch ",
+              "quantity": "45",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0006"
+          ],
+          "source_line_indexes": [
+            1
+          ],
+          "purchasing_policy": "AUTOMATIC_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify that enough of this pantry staple is available.",
+          "warnings": []
+        },
+        {
+          "canonical_id": "INGREDIENT_010",
+          "canonical_name_en": "vegetable oil",
+          "canonical_name_fr": "huile végétale",
+          "required_quantity": "60",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0006",
+              "line_index": 2,
+              "original_text": "2 tbsp (30 ml) vegetable oil",
+              "quantity": "30",
+              "unit": "ml"
+            },
+            {
+              "recipe_id": "RICARDO_0006",
+              "line_index": 7,
+              "original_text": "2 tbsp (30 ml) vegetable oil",
+              "quantity": "30",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0006"
+          ],
+          "source_line_indexes": [
+            2,
+            7
+          ],
+          "purchasing_policy": "AUTOMATIC_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify that enough of this pantry staple is available.",
+          "warnings": []
+        },
+        {
+          "canonical_id": "INGREDIENT_011",
+          "canonical_name_en": "garam masala",
+          "canonical_name_fr": "garam masala",
+          "required_quantity": "10",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0006",
+              "line_index": 8,
+              "original_text": "2 tsp garam masala",
+              "quantity": "10",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0006"
+          ],
+          "source_line_indexes": [
+            8
+          ],
+          "purchasing_policy": "AUTOMATIC_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify that enough of this pantry staple is available.",
+          "warnings": []
+        },
+        {
+          "canonical_id": "INGREDIENT_013",
+          "canonical_name_en": "sugar",
+          "canonical_name_fr": "sucre",
+          "required_quantity": "98.33333333333333",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0009",
+              "line_index": 1,
+              "original_text": "1/3 cup (70 g) sugar",
+              "quantity": "83.33333333333333",
+              "unit": "ml"
+            },
+            {
+              "recipe_id": "RICARDO_0009",
+              "line_index": 10,
+              "original_text": "1 tablespoon (15 ml) sugar",
+              "quantity": "15",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0009"
+          ],
+          "source_line_indexes": [
+            1,
+            10
+          ],
+          "purchasing_policy": "AUTOMATIC_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify that enough of this pantry staple is available.",
+          "warnings": []
+        },
+        {
+          "canonical_id": "INGREDIENT_016",
+          "canonical_name_en": "all-purpose flour",
+          "canonical_name_fr": "farine tout usage",
+          "required_quantity": "62.5",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0009",
+              "line_index": 7,
+              "original_text": "1/4 cup (40 g) all-purpose flour",
+              "quantity": "62.5",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0009"
+          ],
+          "source_line_indexes": [
+            7
+          ],
+          "purchasing_policy": "AUTOMATIC_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify that enough of this pantry staple is available.",
+          "warnings": []
+        }
+      ],
+      "conditional_pantry_checks": [
+        {
+          "canonical_id": "INGREDIENT_006",
+          "canonical_name_en": "tomato paste",
+          "canonical_name_fr": "pâte de tomates",
+          "required_quantity": "45",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0006",
+              "line_index": 10,
+              "original_text": "3 tbsp (45 ml) tomato paste",
+              "quantity": "45",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0006"
+          ],
+          "source_line_indexes": [
+            10
+          ],
+          "purchasing_policy": "CONDITIONAL_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify the available quantity. Add this item to the purchase list if stock is insufficient.",
+          "warnings": []
+        },
+        {
+          "canonical_id": "INGREDIENT_012",
+          "canonical_name_en": "butter",
+          "canonical_name_fr": "beurre",
+          "required_quantity": "62.5",
+          "required_unit": "ml",
+          "source_requirements": [
+            {
+              "recipe_id": "RICARDO_0009",
+              "line_index": 6,
+              "original_text": "1/4 cup (55 g) unsalted butter, softened",
+              "quantity": "62.5",
+              "unit": "ml"
+            }
+          ],
+          "source_recipe_ids": [
+            "RICARDO_0009"
+          ],
+          "source_line_indexes": [
+            6
+          ],
+          "purchasing_policy": "CONDITIONAL_PANTRY_CHECK",
+          "pantry_state": "PANTRY_STATE_UNKNOWN",
+          "pantry_check_required": true,
+          "included_in_base_cost": false,
+          "consumed_cost": null,
+          "purchase_cost": null,
+          "package_count": null,
+          "leftover_quantity": null,
+          "message": "Verify the available quantity. Add this item to the purchase list if stock is insufficient.",
+          "warnings": []
+        }
+      ],
+      "age_restricted_items": [],
+      "objective_value": "79940",
+      "objective_formula": "BALANCED_WEIGHTED_COST_BLOCKERS_CATEGORY_CONCENTRATION",
+      "constraint_results": {
+        "request_valid": true,
+        "exact_recipe_count": true,
+        "unique_recipe_ids": true,
+        "candidate_membership": true,
+        "retailer_store_scope": true,
+        "excluded_recipes_absent": true,
+        "budget_satisfied": true,
+        "normal_purchase_blocker_cap_satisfied": true,
+        "minimum_costed_recipes_satisfied": true,
+        "hard_constraints_relaxed": false
+      },
+      "selection_explanations": [
+        {
+          "recipe_id": "RICARDO_0002",
+          "known_purchase_cost_contribution": "5.99",
+          "normal_purchase_blocker_count": 6,
+          "uncertainty_penalty_contribution": "60.00",
+          "automatic_pantry_checks": [],
+          "conditional_pantry_checks": [],
+          "age_restricted_requirements": [],
+          "recipe_category": "Main Dishes",
+          "objective_contribution": "BALANCED_WEIGHTED_COST_BLOCKERS_CATEGORY_CONCENTRATION",
+          "selection_reason": "MINIMIZES_DOCUMENTED_BALANCED_SCORE"
+        },
+        {
+          "recipe_id": "RICARDO_0006",
+          "known_purchase_cost_contribution": "5.99",
+          "normal_purchase_blocker_count": 7,
+          "uncertainty_penalty_contribution": "70.00",
+          "automatic_pantry_checks": [
+            "INGREDIENT_007",
+            "INGREDIENT_010",
+            "INGREDIENT_010",
+            "INGREDIENT_011"
+          ],
+          "conditional_pantry_checks": [
+            "INGREDIENT_006"
+          ],
+          "age_restricted_requirements": [],
+          "recipe_category": "Main Dishes",
+          "objective_contribution": "BALANCED_WEIGHTED_COST_BLOCKERS_CATEGORY_CONCENTRATION",
+          "selection_reason": "MINIMIZES_DOCUMENTED_BALANCED_SCORE"
+        },
+        {
+          "recipe_id": "RICARDO_0009",
+          "known_purchase_cost_contribution": "4.17",
+          "normal_purchase_blocker_count": 6,
+          "uncertainty_penalty_contribution": "60.00",
+          "automatic_pantry_checks": [
+            "INGREDIENT_013",
+            "INGREDIENT_016",
+            "INGREDIENT_013"
+          ],
+          "conditional_pantry_checks": [
+            "INGREDIENT_012"
+          ],
+          "age_restricted_requirements": [],
+          "recipe_category": "Desserts",
+          "objective_contribution": "BALANCED_WEIGHTED_COST_BLOCKERS_CATEGORY_CONCENTRATION",
+          "selection_reason": "MINIMIZES_DOCUMENTED_BALANCED_SCORE"
+        }
+      ],
+      "unselected_recipe_reasons": [
+        {
+          "recipe_id": "RICARDO_0001",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0003",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0004",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0005",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0007",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0008",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        },
+        {
+          "recipe_id": "RICARDO_0010",
+          "reason": "HIGHER_OPTIMIZATION_COST"
+        }
+      ],
+      "warnings": [
+        "Optimization cost includes uncertainty penalties and is not a checkout total.",
+        "Pantry state is unknown; pantry checks are not described as available or free."
+      ],
+      "solver_configuration": {
+        "random_seed": 220,
+        "num_search_workers": 1
+      }
+    }
+  ]
+}
