@@ -50,7 +50,8 @@ P0.7 Configure Git — DONE
 P0.8 Configure CI — DONE
 
 CI note: P0.8 provides the minimal pilot verification baseline. Production
-workflow expansion remains TODO under P1.10 GitHub Actions.
+workflow expansion remains TODO under P12.1 Expanded GitHub Actions (formerly
+P1.10).
 
 P0.9 Select 10 Ricardo recipes — DONE
 
@@ -115,206 +116,337 @@ P1.4 Minimal Docker environment — TODO
 
 P1.5 Structured logging — TODO
 
-Milestone: Minimal backend capable of running data acquisition jobs and storing
+Milestone: Minimal backend capable of running data-acquisition jobs and storing
 results.
 
 ------------------------------------------------------------------------
 
-# Epic 2 --- Database
+# Epic 2 --- Live Data Acquisition Validation
 
 Tasks
 
-P2.1 Users
+P2.1 Define acquisition architecture — TODO
 
-P2.2 Preferences
+P2.2 Build generic recipe structured-data extractor — TODO
 
-P2.3 Recipes
+P2.3 Build Ricardo recipe adapter — TODO
 
-P2.4 Ingredients
+P2.4 Add recipe extraction fixtures — TODO
 
-P2.5 Recipe Ingredients
+P2.5 Audit recipe acquisition — TODO
 
-P2.6 Stores
+P2.6 Build Maxi store and catalogue adapter — TODO
 
-P2.7 Products
+P2.7 Build Maxi product and price acquisition — TODO
 
-P2.8 Prices
+P2.8 Add Maxi fixtures and audits — TODO
 
-P2.9 Pantry
+P2.9 Build Super C store and catalogue adapter — TODO
 
-P2.10 Weekly Plans
+P2.10 Build Super C product and price acquisition — TODO
 
-P2.11 Guest Events
+P2.11 Add Super C fixtures and audits — TODO
 
-P2.12 Nutrition Targets
+P2.12 Add HTTP request policy, rate limiting, retries, and caching — TODO
 
-Milestone: Complete domain model.
+P2.13 Add source snapshots and structural change detection — TODO
+
+P2.14 Add end-to-end acquisition command — TODO
+
+P2.15 Perform manual acquisition validation — TODO
+
+Milestone: Recipes, products, and prices can be collected reproducibly from
+supported public sources.
+
+Acquisition principles:
+
+-   Use public pages and structured data only.
+-   Respect site terms, robots rules where applicable, and reasonable request
+    rates.
+-   Do not bypass authentication, age gates, CAPTCHAs, or anti-bot controls.
+-   Do not fabricate missing data.
+-   Prefer JSON-LD Recipe extraction when available.
+-   Use source-specific adapters only when generic extraction is insufficient.
+-   Preserve raw source snapshots for debugging and change detection.
+-   Tests should prefer committed fixtures over live network calls.
+-   Live checks must be bounded and explicitly separated from deterministic
+    tests.
+-   Unsupported pages must return an explicit unsupported or extraction-failed
+    status.
 
 ------------------------------------------------------------------------
 
-# Epic 3 --- Recipe Engine
+# Epic 3 --- Data Normalization and Persistence
 
 Tasks
 
-Import
+P3.1 Users — TODO
 
-Scaling
+P3.2 Preferences — TODO
 
-Difficulty
+P3.3 Recipes — TODO
 
-Protein classification
+P3.4 Ingredients — TODO
 
-Cuisine tags
+P3.5 Recipe Ingredients — TODO
 
-Bayesian rating
+P3.6 Stores — TODO
 
-Recipe validation
+P3.7 Products — TODO
 
-Milestone: Reliable recipe catalog.
+P3.8 Prices — TODO
+
+P3.9 Pantry — TODO
+
+P3.10 Weekly Plans — TODO
+
+P3.11 Guest Events — TODO
+
+P3.12 Nutrition Targets — TODO
+
+P3.13 Import acquisition data into PostgreSQL — TODO
+
+P3.14 Data integrity and persistence audits — TODO
+
+Milestone: Complete domain model populated from validated acquisition data.
+
+Task-level specifications will define exact schemas, constraints, migrations,
+and relationships; this roadmap does not invent them.
 
 ------------------------------------------------------------------------
 
-# Epic 4 --- Grocery Pricing
+# Epic 4 --- Recipe Engine
 
 Tasks
 
-Price ingestion
+P4.1 Import normalized recipes — TODO
 
-Promotion handling
+P4.2 Recipe scaling — TODO
 
-Historical prices
+P4.3 Difficulty classification — TODO
 
-Confidence scoring
+P4.4 Protein classification — TODO
 
-Product matching
+P4.5 Cuisine tags — TODO
 
-Package sizing
+P4.6 Bayesian rating — TODO
 
-Milestone: Reliable pricing engine.
+P4.7 Recipe validation — TODO
+
+Milestone: Reliable normalized recipe catalog.
 
 ------------------------------------------------------------------------
 
-# Epic 5 --- Shopping Engine
+# Epic 5 --- Grocery Pricing
 
 Tasks
 
-Ingredient aggregation
+P5.1 Price ingestion into the domain model — TODO
 
-Pantry deduction
+P5.2 Promotion handling — TODO
 
-Package calculation
+P5.3 Historical price observations — TODO
 
-Store grouping
+P5.4 Price confidence scoring — TODO
 
-Shopping list export
+P5.5 Product matching — TODO
 
-Cost recalculation
+P5.6 Package sizing and unit-price calculation — TODO
 
-Milestone: Complete grocery list generation.
+P5.7 Variable-weight handling — TODO
+
+Milestone: Reliable and explainable pricing engine.
 
 ------------------------------------------------------------------------
 
-# Epic 6 --- Optimization
+# Epic 6 --- Shopping Engine
 
 Tasks
 
-Budget constraint
+P6.1 Ingredient aggregation — TODO
 
-Maximum stores
+P6.2 Pantry deduction — TODO
 
-Guest events
+P6.3 Package calculation — TODO
 
-Leftover constraints
+P6.4 Store grouping — TODO
 
-Protein frequencies
+P6.5 Shopping-list export — TODO
 
-Nutrition constraints
+P6.6 Cost recalculation — TODO
 
-Carbon score
+P6.7 Regulated-item handling — TODO
 
-Objective weights
+Milestone: Complete grocery-list generation.
 
-Three alternative plans
+------------------------------------------------------------------------
 
-Explainability
+# Epic 7 --- Optimization
+
+Tasks
+
+P7.1 Budget constraint — TODO
+
+P7.2 Maximum stores — TODO
+
+P7.3 Guest events — TODO
+
+P7.4 Leftover constraints — TODO
+
+P7.5 Protein frequencies — TODO
+
+P7.6 Nutrition constraints — TODO
+
+P7.7 Carbon score — TODO
+
+P7.8 Objective weights — TODO
+
+P7.9 Three alternative plans — TODO
+
+P7.10 Explainability — TODO
 
 Milestone: Production optimization engine.
 
 ------------------------------------------------------------------------
 
-# Epic 7 --- User Experience
+# Epic 8 --- Planning API
 
 Tasks
 
-Profile
+P8.1 Recipe API — TODO
 
-Weekly planner
+P8.2 Store API — TODO
 
-Constraint editor
+P8.3 Product API — TODO
 
-Compare plans
+P8.4 Price API — TODO
 
-Shopping list
+P8.5 Pantry API — TODO
 
-Plan explanation
+P8.6 Weekly-plan API — TODO
 
-History
+P8.7 Shopping-list API — TODO
 
-Dashboard
+P8.8 Optimizer integration — TODO
 
-Milestone: Complete MVP interface.
+P8.9 Acquisition-job API — TODO
+
+P8.10 API authorization boundaries — TODO
+
+Milestone: Complete backend workflow available through versioned APIs.
+
+The authorization-boundary task reserves integration points for later
+authentication work; it does not implement authentication in this epic.
 
 ------------------------------------------------------------------------
 
-# Epic 8 --- Intelligence
+# Epic 9 --- User Application
 
 Tasks
 
-Feedback
+P9.1 Next.js foundation — TODO
 
-Personalization
+P9.2 TypeScript configuration — TODO
 
-Recommendation ranking
+P9.3 Tailwind design system — TODO
 
-Recipe learning
+P9.4 Authentication — TODO
+
+P9.5 User onboarding — TODO
+
+P9.6 Profile and preferences — TODO
+
+P9.7 Pantry interface — TODO
+
+P9.8 Weekly planner — TODO
+
+P9.9 Constraint editor — TODO
+
+P9.10 Compare plans — TODO
+
+P9.11 Shopping-list interface — TODO
+
+P9.12 Price and uncertainty presentation — TODO
+
+P9.13 Plan explanation — TODO
+
+P9.14 History and dashboard — TODO
+
+P9.15 End-to-end user validation — TODO
+
+Milestone: Functional user-facing SousChef application.
+
+------------------------------------------------------------------------
+
+# Epic 10 --- Intelligence
+
+Tasks
+
+P10.1 Feedback capture — TODO
+
+P10.2 Personalization — TODO
+
+P10.3 Recommendation ranking — TODO
+
+P10.4 Recipe preference learning — TODO
 
 Milestone: Adaptive recommendations.
 
 ------------------------------------------------------------------------
 
-# Epic 9 --- Delivery
+# Epic 11 --- External Integrations
 
 Tasks
 
-Retail cart export
+P11.1 Retail cart export — TODO
 
-Delivery adapters
+P11.2 Delivery adapters — TODO
 
-Future integrations
+P11.3 Future retailer integrations — TODO
 
 Milestone: External integrations ready.
 
 ------------------------------------------------------------------------
 
-# Epic 10 --- Production
+# Epic 12 --- Production
 
 Tasks
 
-Monitoring
+P12.1 Expanded GitHub Actions — TODO
 
-Performance
+P12.2 Scheduled acquisition jobs — TODO
 
-Security
+P12.3 Monitoring and alerts — TODO
 
-Backups
+P12.4 Performance testing — TODO
 
-Beta program
+P12.5 Security review — TODO
 
-Documentation
+P12.6 Backups and recovery — TODO
 
-Release candidate
+P12.7 Deployment configuration — TODO
+
+P12.8 Beta program — TODO
+
+P12.9 Production documentation — TODO
+
+P12.10 Release candidate — TODO
 
 Milestone: Public MVP release.
+
+------------------------------------------------------------------------
+
+## Dependencies
+
+-   P1.3 depends on P1.2.
+-   P1.4 depends on P1.1 and P1.2.
+-   P1.5 depends on P1.1.
+-   Epic 2 begins after P1.3, P1.4, and P1.5 are DONE.
+-   Epic 3 begins only after P2.15 manual acquisition validation reaches GO or
+    CONDITIONAL_GO.
+-   Planning and pricing engines must use persisted normalized data, not direct
+    scraping inside request handlers.
+-   The user application begins only after the required planning APIs exist.
 
 ------------------------------------------------------------------------
 
@@ -333,3 +465,6 @@ Every task must include:
 -   Status
 
 No task is considered DONE until all acceptance criteria and tests pass.
+
+Roadmap task titles define scope and ordering; implementation details are
+supplied through task-specific specifications before work begins.
