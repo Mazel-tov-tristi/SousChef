@@ -256,6 +256,7 @@ class RicardoRecipeAdapter:
                 request_id,
                 AcquisitionStatus.INVALID_RESPONSE,
                 content_hash,
+                fixture_reference,
                 "fixture structured data could not be decoded",
                 AcquisitionErrorCode.DECODE_FAILED,
                 AcquisitionErrorStage.DECODE,
@@ -266,6 +267,7 @@ class RicardoRecipeAdapter:
                 request_id,
                 AcquisitionStatus.EXTRACTION_FAILED,
                 content_hash,
+                fixture_reference,
                 generic.errors[0].message
                 if generic.errors
                 else "required Recipe fields could not be extracted",
@@ -278,6 +280,7 @@ class RicardoRecipeAdapter:
             request_id,
             AcquisitionStatus.UNSUPPORTED,
             content_hash,
+            fixture_reference,
             "supported Ricardo recipe evidence was not found",
             AcquisitionErrorCode.STRUCTURED_DATA_NOT_FOUND,
             AcquisitionErrorStage.STRUCTURED_DATA_DISCOVERY,
@@ -352,6 +355,7 @@ class RicardoRecipeAdapter:
                 request_id,
                 AcquisitionStatus.EXTRACTION_FAILED,
                 content_hash,
+                fixture_reference,
                 "Recipe title is missing",
                 AcquisitionErrorCode.EXTRACTION_FAILED,
                 AcquisitionErrorStage.EXTRACTION,
@@ -363,6 +367,7 @@ class RicardoRecipeAdapter:
                 request_id,
                 AcquisitionStatus.EXTRACTION_FAILED,
                 content_hash,
+                fixture_reference,
                 "recipeIngredient must contain at least one string",
                 AcquisitionErrorCode.EXTRACTION_FAILED,
                 AcquisitionErrorStage.EXTRACTION,
@@ -453,6 +458,7 @@ class RicardoRecipeAdapter:
         request_id: str,
         status: AcquisitionStatus,
         content_hash: str,
+        fixture_reference: str,
         message: str,
         code: AcquisitionErrorCode,
         stage: AcquisitionErrorStage,
@@ -467,8 +473,18 @@ class RicardoRecipeAdapter:
             execution_mode=request.execution_mode,
             status=status,
             content_hash=content_hash,
+            raw_snapshot_reference=fixture_reference,
             warnings=warnings,
             errors=(_error(code, stage, message),),
+            provenance=Provenance(
+                source_name=self.source_name,
+                source_url=request.source_url,
+                source_type=AcquisitionSourceType.RECIPE,
+                adapter_name=ADAPTER_NAME,
+                adapter_version=self.adapter_version,
+                content_hash=content_hash,
+                fixture_or_snapshot_reference=fixture_reference,
+            ),
         )
 
     def _request_error(

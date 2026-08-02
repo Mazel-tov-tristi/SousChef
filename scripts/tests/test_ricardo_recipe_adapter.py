@@ -27,7 +27,7 @@ FIXTURE_ROOT = "scripts/tests/fixtures/acquisition/recipes/ricardo"
 
 
 def request_for(
-    fixture: str = "valid_jsonld.html",
+    fixture: str = "ricardo_valid_jsonld.html",
     *,
     source_url: str = "https://www.ricardocuisine.com/en/recipes/100-valid-jsonld",
     source_name: str = "ricardo",
@@ -113,7 +113,7 @@ async def test_unrelated_host_and_valid_hosts_are_classified() -> None:
     english = await acquire(request_for())
     french = await acquire(
         request_for(
-            "fallback_recipe.html",
+            "ricardo_html_fallback.html",
             source_url="https://www.ricardocuisine.com/fr/recettes/105-fallback",
         )
     )
@@ -138,7 +138,7 @@ async def test_generic_extractor_is_called_before_fallback(monkeypatch: pytest.M
     )
     result = await acquire(
         request_for(
-            "fallback_recipe.html",
+            "ricardo_html_fallback.html",
             source_url="https://www.ricardocuisine.com/fr/recettes/105-fallback",
         )
     )
@@ -174,13 +174,13 @@ async def test_optional_metadata_and_language_are_preserved() -> None:
 async def test_canonical_url_uses_metadata_fallback_and_cannot_escape_host() -> None:
     fallback = await acquire(
         request_for(
-            "canonical_fallback.html",
+            "ricardo_canonical_metadata.html",
             source_url="https://www.ricardocuisine.com/fr/recettes/104-request",
         )
     )
     escaping = await acquire(
         request_for(
-            "escaping_canonical.html",
+            "ricardo_invalid_canonical.html",
             source_url="https://www.ricardocuisine.com/en/recipes/109-request",
         )
     )
@@ -197,19 +197,19 @@ async def test_source_recipe_id_precedence_and_determinism() -> None:
     explicit = await acquire(request_for())
     by_url_one = await acquire(
         request_for(
-            "canonical_fallback.html",
+            "ricardo_canonical_metadata.html",
             source_url="https://www.ricardocuisine.com/fr/recettes/104-request",
         )
     )
     by_url_two = await acquire(
         request_for(
-            "canonical_fallback.html",
+            "ricardo_canonical_metadata.html",
             source_url="https://www.ricardocuisine.com/fr/recettes/104-request",
         )
     )
     fallback_id = await acquire(
         request_for(
-            "fallback_recipe.html",
+            "ricardo_html_fallback.html",
             source_url="https://www.ricardocuisine.com/fr/recettes/105-fallback",
         )
     )
@@ -224,9 +224,9 @@ async def test_source_recipe_id_precedence_and_determinism() -> None:
 
 @pytest.mark.anyio
 async def test_graph_multiple_objects_and_malformed_unrelated_jsonld_are_supported() -> None:
-    graph = await acquire(request_for("graph_recipe.json"))
-    multiple = await acquire(request_for("multiple_objects.json"))
-    malformed = await acquire(request_for("malformed_plus_valid.html"))
+    graph = await acquire(request_for("ricardo_graph_recipe.json"))
+    multiple = await acquire(request_for("ricardo_multiple_candidates.json"))
+    malformed = await acquire(request_for("ricardo_malformed_plus_valid.html"))
     assert graph.payload is not None
     assert graph.payload.title == "Ricardo Graph Recipe"
     assert multiple.payload is not None
@@ -238,10 +238,10 @@ async def test_graph_multiple_objects_and_malformed_unrelated_jsonld_are_support
 
 @pytest.mark.anyio
 async def test_missing_required_fields_no_evidence_and_malformed_fixture_are_controlled() -> None:
-    missing_title = await acquire(request_for("missing_title.json"))
-    missing_ingredients = await acquire(request_for("missing_ingredients.json"))
-    unsupported = await acquire(request_for("unsupported.html"))
-    malformed = await acquire(request_for("malformed_fixture.txt"))
+    missing_title = await acquire(request_for("ricardo_missing_title.json"))
+    missing_ingredients = await acquire(request_for("ricardo_missing_ingredients.json"))
+    unsupported = await acquire(request_for("ricardo_no_recipe_evidence.html"))
+    malformed = await acquire(request_for("ricardo_malformed_jsonld.json"))
     assert missing_title.status is AcquisitionStatus.EXTRACTION_FAILED
     assert missing_ingredients.status is AcquisitionStatus.EXTRACTION_FAILED
     assert unsupported.status is AcquisitionStatus.UNSUPPORTED
@@ -252,13 +252,13 @@ async def test_missing_required_fields_no_evidence_and_malformed_fixture_are_con
 async def test_warnings_and_serialized_output_are_deterministic() -> None:
     first = await acquire(
         request_for(
-            "escaping_canonical.html",
+            "ricardo_invalid_canonical.html",
             source_url="https://www.ricardocuisine.com/en/recipes/109-request",
         )
     )
     second = await acquire(
         request_for(
-            "escaping_canonical.html",
+            "ricardo_invalid_canonical.html",
             source_url="https://www.ricardocuisine.com/en/recipes/109-request",
         )
     )
@@ -273,7 +273,7 @@ async def test_provenance_is_complete_relative_and_sanitized() -> None:
     assert result.provenance.source_name == "ricardo"
     assert result.provenance.adapter_name == "ricardo_recipe"
     assert result.provenance.adapter_version == "1"
-    assert result.provenance.fixture_or_snapshot_reference == f"{FIXTURE_ROOT}/valid_jsonld.html"
+    assert result.provenance.fixture_or_snapshot_reference == f"{FIXTURE_ROOT}/ricardo_valid_jsonld.html"
     assert "C:" not in canonical_json(result)
 
 
@@ -303,7 +303,7 @@ def test_import_performs_no_network_access(monkeypatch: pytest.MonkeyPatch) -> N
     importlib.reload(module)
 
 
-def test_no_http_client_retailer_logic_or_p2_4_implementation_exists() -> None:
+def test_no_http_client_retailer_logic_or_p2_5_implementation_exists() -> None:
     source = (ROOT / "app" / "acquisition" / "ricardo.py").read_text(encoding="utf-8")
     lowered = source.casefold()
     assert "requests" not in lowered
@@ -311,4 +311,4 @@ def test_no_http_client_retailer_logic_or_p2_4_implementation_exists() -> None:
     assert "urlopen" not in lowered
     assert "maxi" not in lowered
     assert "super_c" not in lowered
-    assert not (ROOT / "plan" / "epic2" / "P2.4.md").exists()
+    assert not (ROOT / "plan" / "epic2" / "P2.5.md").exists()

@@ -153,7 +153,12 @@ generic structured-data extractor first, preserves reviewed recipe source
 evidence, rejects LIVE mode without network access, and keeps P2.4 fixture audit
 work deferred.
 
-P2.4 Add recipe extraction fixtures — TODO
+P2.4 Add recipe extraction fixtures — DONE
+
+Fixture note: P2.4 provides the reviewed offline Ricardo fixture corpus,
+deterministic manifest, corpus tests, audit script, and maintenance
+documentation. The corpus uses committed local evidence only and does not add
+live acquisition or P2.5 audit orchestration.
 
 P2.5 Audit recipe acquisition — TODO
 
