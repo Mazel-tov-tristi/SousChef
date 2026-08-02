@@ -2,27 +2,27 @@
 
 ## Current eligible task
 
-None. P2.2 is DONE; this Ralph run must stop before selecting or starting P2.3.
+P2.3 Build Ricardo recipe source adapter
 
 ## Completed by Ralph
 
-P2.1 Define acquisition architecture verified as DONE at commit `29525ca` (`Record P2.1 Ralph verification`).
+P2.1 Define acquisition architecture verified as DONE; implementation commit `eb93699` (`Define live data acquisition architecture`).
 
-P2.2 Build generic recipe structured-data extractor verified as DONE at commit `f971b19` (`Build generic recipe structured-data extractor`).
+P2.2 Build generic recipe structured-data extractor completed at verified implementation commit `f971b19377b09096a501acfa40da15c4baccceb3` (`Build generic recipe structured-data extractor`).
 
 ## Blocked tasks
 
-None recorded for this run. P2.3 remains TODO for a future Ralph run and was not started.
+P2.4 and later depend on P2.3.
 
 ## Human approvals
 
 LIVE_NETWORK_ACQUISITION = NOT_APPROVED
 
-## Last verified commit
+## Preparation baseline
 
-f971b19377b09096a501acfa40da15c4baccceb3
+Exact pre-preparation HEAD: `03590bd16e7565a86486ef45e33d43226f4b3064`.
 
-## Last test result
+## Last completed-task verification
 
 2026-08-02 verification for P2.2 completed without live network acquisition.
 
@@ -40,13 +40,13 @@ f971b19377b09096a501acfa40da15c4baccceb3
 - `C:\Users\trist\AppData\Local\Programs\Python\Python312\python.exe scripts/audit_pilot_meal_plans.py`: PASS
 - `C:\Program Files\Git\cmd\git.exe diff --check`: PASS with CRLF conversion warnings only
 
-Outcome: DONE. The implementation commit is `f971b19377b09096a501acfa40da15c4baccceb3`. No live HTTP, browser automation, fixture refresh, Ricardo request, Maxi request, Super C request, cookie, token, authentication, CAPTCHA, anti-bot, or age-gate interaction occurred. P2.3 remains TODO and no next-task changes were made.
+Outcome: P2.2 DONE. The implementation commit is `f971b19377b09096a501acfa40da15c4baccceb3`. No live HTTP, browser automation, fixture refresh, Ricardo request, Maxi request, Super C request, cookie, token, authentication, CAPTCHA, anti-bot, or age-gate interaction occurred.
 
 ## Lessons and guardrails
 
 - Execute one official roadmap task per Ralph run.
-- P2.2 is fixture-only.
-- No HTTP client is permitted.
-- JSON-LD Recipe is the only extraction target.
-- Ralph must stop before P2.3.
-- Generic extraction is standard-library only and must not add source-specific adapter logic.
+- P2.3 is fixture-only.
+- The generic P2.2 extractor must run before Ricardo-specific fallback.
+- LIVE mode must make zero network requests.
+- Ralph must stop before P2.4.
+- Use the explicit Windows Git executable path.
