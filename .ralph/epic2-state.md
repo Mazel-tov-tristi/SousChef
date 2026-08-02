@@ -2,7 +2,7 @@
 
 ## Current eligible task
 
-STOP after P2.3. P2.4 Add recipe extraction fixtures is next in roadmap order but was not started.
+P2.4 Build reviewed Ricardo acquisition fixtures
 
 ## Completed by Ralph
 
@@ -14,7 +14,7 @@ P2.3 Build Ricardo recipe source adapter completed at verified implementation co
 
 ## Blocked tasks
 
-None for Epic 2 after P2.3 verification. P2.4 and later remain unstarted.
+P2.5 and later depend on P2.4.
 
 ## Human approvals
 
@@ -22,7 +22,7 @@ LIVE_NETWORK_ACQUISITION = NOT_APPROVED
 
 ## Preparation baseline
 
-Exact pre-preparation HEAD: `03590bd16e7565a86486ef45e33d43226f4b3064`.
+Exact pre-preparation HEAD: `06ddf5bb158e4d9ecb202513e31fd605f254afe2`.
 
 ## Last completed-task verification
 
@@ -48,8 +48,9 @@ Outcome: P2.3 DONE. The implementation commit is `4b802848dd19b1ef9edfee3a87d9cc
 ## Lessons and guardrails
 
 - Execute one official roadmap task per Ralph run.
-- P2.4 is next but must not start in this Ralph run.
-- P2.3 is fixture-only.
-- The generic P2.2 extractor must run before Ricardo-specific fallback.
-- LIVE mode must make zero network requests.
+- P2.4 validates fixture quality, provenance, hashes, and expected outcomes.
+- No fixture may be refreshed from the network.
+- Fictional fixtures must never be represented as captured public data.
+- Reduced reviewed evidence must remain minimal and copyright-conscious.
+- Ralph must stop before P2.5.
 - Use the explicit Windows Git executable path.
