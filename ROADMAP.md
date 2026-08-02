@@ -110,7 +110,11 @@ P1.2 PostgreSQL — DONE
 Verification note: Real PostgreSQL 18.4 connectivity, async connection and
 session execution, readiness, failure handling, and resource disposal passed.
 
-P1.3 Alembic — TODO
+P1.3 Alembic — DONE
+
+Verification note: Async Alembic migration infrastructure and one empty baseline
+revision were verified through upgrade, downgrade, and re-upgrade against real
+PostgreSQL 18.4 without creating domain tables.
 
 P1.4 Minimal Docker environment — TODO
 

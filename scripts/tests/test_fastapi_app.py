@@ -52,7 +52,14 @@ def test_application_import_and_factory() -> None:
 
 
 def test_settings_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
-    for field in ("APP_NAME", "ENVIRONMENT", "DEBUG", "API_PREFIX", "API_VERSION"):
+    for field in (
+        "APP_NAME",
+        "ENVIRONMENT",
+        "DEBUG",
+        "API_PREFIX",
+        "API_VERSION",
+        "DATABASE_URL",
+    ):
         monkeypatch.delenv(f"SOUSCHEF_{field}", raising=False)
     settings = Settings(_env_file=None)
     assert settings.model_dump() == {

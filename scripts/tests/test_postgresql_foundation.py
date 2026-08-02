@@ -57,7 +57,10 @@ def test_invalid_database_urls_are_rejected(url: str) -> None:
         Settings(database_url=url, _env_file=None)
 
 
-def test_production_rejects_development_database_default() -> None:
+def test_production_rejects_development_database_default(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("SOUSCHEF_DATABASE_URL", raising=False)
     with pytest.raises(ValidationError, match="nondefault database_url"):
         Settings(environment="production", _env_file=None)
     assert Settings(

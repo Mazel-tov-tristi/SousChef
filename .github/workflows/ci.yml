@@ -47,6 +47,7 @@ jobs:
       - name: Install test dependencies
         run: >-
           python -m pip install
+          "alembic>=1.18,<2"
           "fastapi>=0.139,<0.140"
           "httpx>=0.28,<1"
           "ortools==9.14.6206"
@@ -59,10 +60,23 @@ jobs:
       - name: Show installed versions
         run: |
           python --version
+          python -c "import alembic; print(f'Alembic {alembic.__version__}')"
           python -c "import ortools; print(f'OR-Tools {ortools.__version__}')"
 
       - name: Compile Python modules
-        run: python -m compileall -q app scripts
+        run: python -m compileall -q app scripts alembic
+
+      - name: Verify Alembic migration lifecycle
+        run: |
+          python -m alembic heads
+          python -m alembic history
+          python -m alembic upgrade head
+          python -m alembic current
+          python -m alembic downgrade base
+          python -m alembic upgrade head
+
+      - name: Verify real Alembic integration
+        run: python -m pytest scripts/tests/test_alembic_foundation.py -m postgresql -rs -vv
 
       - name: Verify real PostgreSQL integration
         run: python -m pytest scripts/tests/test_postgresql_foundation.py -m postgresql -rs
