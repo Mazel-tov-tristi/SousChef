@@ -61,7 +61,7 @@ P0.13 Normalize ingredients — DONE
 
 P0.14 Create canonical ingredient dictionary — DONE
 
-P0.15 Configure Maxi pilot — TODO
+P0.15 Configure Maxi pilot — DONE
 
 P0.16 Configure Super C pilot — TODO
 

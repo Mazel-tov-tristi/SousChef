@@ -1,0 +1,14 @@
+{
+  "reference_version": "P0.15-1.0",
+  "retailers": [
+    {
+      "retailer_id": "RETAILER_MAXI",
+      "retailer_name": "Maxi",
+      "country": "CA",
+      "default_currency": "CAD",
+      "default_language": "fr-CA",
+      "website_domain": "maxi.ca",
+      "enabled": true
+    }
+  ]
+}

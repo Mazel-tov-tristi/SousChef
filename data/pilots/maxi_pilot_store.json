@@ -1,0 +1,28 @@
+{
+  "pilot_version": "P0.15-1.0",
+  "stores": [
+    {
+      "store_id": "STORE_MAXI_001",
+      "retailer_id": "RETAILER_MAXI",
+      "retailer_name": "Maxi",
+      "store_name": "Maxi Montréal Masson",
+      "address": {
+        "street": "2535, rue Masson",
+        "city": "Montréal",
+        "province": "QC",
+        "postal_code": "H1Y 1V7",
+        "country": "CA"
+      },
+      "timezone": "America/Montreal",
+      "currency": "CAD",
+      "language": "fr-CA",
+      "enabled": true,
+      "pilot": true,
+      "data_source": "manual",
+      "external_store_id": null,
+      "notes": [
+        "Selected as a reasonable Montréal-region pilot location because the repository did not identify a store."
+      ]
+    }
+  ]
+}
