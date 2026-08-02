@@ -1,0 +1,42 @@
+{
+  "audit_version": "PT2-1.0",
+  "retailer_id": "RETAILER_MAXI",
+  "store_id": "STORE_MAXI_001",
+  "product_count": 20,
+  "price_observation_count": 20,
+  "prototype_subset_recipe_ids": [
+    "RICARDO_0009"
+  ],
+  "maxi_alone_credible_for_pt3_skip": false,
+  "credibility_decision": "Maxi alone is not credible enough to skip PT3; keep the Super C comparison decision eligible.",
+  "full_recipe_assessment": {
+    "recipe_count": 10,
+    "complete_recipe_count": 0,
+    "partial_recipe_count": 1,
+    "blocked_recipe_count": 9,
+    "purchasable_normal_purchase_line_count": 1,
+    "blocker_frequency": {
+      "INCOMPATIBLE_UNIT": 19,
+      "MISSING_QUANTITY": 2,
+      "NO_CANONICAL_MATCH": 73,
+      "NO_PRODUCT_MATCH": 2,
+      "VARIABLE_WEIGHT": 2
+    }
+  },
+  "invariants": {
+    "reuses_exactly_20_p0_products": true,
+    "reuses_exactly_20_p0_price_observations": true,
+    "every_catalogue_product_has_mapping": true,
+    "prices_are_integer_cents": true,
+    "optional_money_fields_are_null_or_integer_cents": true,
+    "package_context_present": true,
+    "provenance_present": true,
+    "variable_weight_kept_as_blocker": true,
+    "prototype_subset_documented": true,
+    "prototype_subset_blockers_explicit": true,
+    "credibility_decision_is_deterministic": true,
+    "maxi_not_credible_without_complete_recipe": true,
+    "fixture_only_no_live_acquisition": true
+  },
+  "all_invariants_pass": true
+}

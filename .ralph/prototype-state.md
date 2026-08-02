@@ -16,7 +16,7 @@
 
 ## Current task
 
-PT2
+PT3
 
 ## Completed
 
@@ -25,6 +25,7 @@ PT2
 - P2.3 DONE at `4b802848dd19b1ef9edfee3a87d9cc4e8ea16835`: Ricardo adapter.
 - P2.4 DONE at `a158e0ab4f7b3c05bebc8ab77fd93a9acc1707e1`: reviewed Ricardo fixture corpus.
 - PT1 DONE in implementation commit `Complete offline Ricardo acquisition proof`: offline Ricardo orchestration audit over all 12 reviewed fixtures.
+- PT2 DONE in implementation commit `Build minimum viable Maxi prototype catalogue`: offline Maxi prototype catalogue and credibility audit.
 - Epic 0 P0.1–P0.23 remain DONE and reusable by the prototype.
 
 ## Human approvals
@@ -43,8 +44,8 @@ LIVE_NETWORK_ACQUISITION = NOT_APPROVED
 
 ## Last verified commit
 
-This implementation commit: `Complete offline Ricardo acquisition proof`
+This implementation commit: `Build minimum viable Maxi prototype catalogue`
 
 ## Last outcome
 
-PT1 completed the remaining offline Ricardo acquisition proof without live network access. Evidence: `scripts/tests/test_ricardo_acquisition_audit.py` 9 passed; `scripts/audit_ricardo_acquisition.py` passed all 12 reviewed fixture rows with evidence hash `a30f5535dc06b4da640c49bfa89311d0a71223b795935fc4b15baf6520462a2a`; existing Ricardo adapter/corpus/extractor/acquisition tests and full suite passed; compile check and `git diff --check` passed. PT2 is the next eligible task.
+PT2 built the offline Maxi prototype catalogue without live network access or fixture refresh. Evidence: `scripts/tests/test_maxi_prototype_catalogue.py` 11 passed; `scripts/audit_maxi_pilot_prices.py`, `scripts/audit_ingredient_product_mappings.py`, `scripts/audit_pilot_recipe_costs.py`, `scripts/audit_pilot_shopping_lists.py`, and `scripts/build_maxi_prototype_catalogue.py` passed. The PT2 audit records 20 reused Maxi products/prices, integer-cent price projection, explicit blockers for prototype subset `RICARDO_0009`, and `maxi_alone_credible_for_pt3_skip = false` because there are zero complete Maxi recipe costs. Full suite, compile check, and `git diff --check` passed. PT3 is the next eligible task.
