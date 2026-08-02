@@ -1,0 +1,35 @@
+name: souschef
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-souschef}
+      POSTGRES_USER: ${POSTGRES_USER:-souschef}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-souschef}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      SOUSCHEF_ENVIRONMENT: ${SOUSCHEF_ENVIRONMENT:-development}
+      SOUSCHEF_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-souschef}:${POSTGRES_PASSWORD:-souschef}@postgres:5432/${POSTGRES_DB:-souschef}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8000}:8000"
+
+volumes:
+  postgres_data:

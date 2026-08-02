@@ -116,7 +116,12 @@ Verification note: Async Alembic migration infrastructure and one empty baseline
 revision were verified through upgrade, downgrade, and re-upgrade against real
 PostgreSQL 18.4 without creating domain tables.
 
-P1.4 Minimal Docker environment — TODO
+P1.4 Minimal Docker environment — BLOCKED
+
+Implementation note: The local Compose configuration connects FastAPI,
+PostgreSQL, and Alembic, but real lifecycle verification is blocked because
+Docker is not installed on the verification machine. P1.4 must not be marked
+DONE until build, health, migration, persistence, and clean-volume checks pass.
 
 P1.5 Structured logging — TODO
 
