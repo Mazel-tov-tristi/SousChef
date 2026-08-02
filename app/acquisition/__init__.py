@@ -26,6 +26,7 @@ from app.acquisition.protocols import (
     RetailerSourceAdapter,
     SnapshotStore,
 )
+from app.acquisition.ricardo import RicardoRecipeAdapter
 from app.acquisition.recipe_structured_data import (
     extract_recipe_structured_data,
     extract_recipe_structured_data_from_file,
@@ -56,6 +57,7 @@ __all__ = [
     "RecipePayload",
     "RecipeSourceAdapter",
     "RetailerSourceAdapter",
+    "RicardoRecipeAdapter",
     "SnapshotReference",
     "SnapshotStore",
     "StorePayload",

@@ -1,0 +1,21 @@
+[
+  {
+    "@type": "Recipe",
+    "@id": "ricardo-sparse-102",
+    "url": "https://www.ricardocuisine.com/en/recipes/102-sparse",
+    "name": "Sparse Ricardo Recipe",
+    "recipeIngredient": ["1 cup water"]
+  },
+  {
+    "@type": "Recipe",
+    "@id": "ricardo-complete-103",
+    "url": "https://www.ricardocuisine.com/en/recipes/103-complete",
+    "name": "Complete Ricardo Recipe",
+    "recipeIngredient": ["1 cup beans"],
+    "recipeYield": "2 servings",
+    "prepTime": "PT5M",
+    "cookTime": "PT20M",
+    "recipeCategory": "Main",
+    "inLanguage": "en-CA"
+  }
+]

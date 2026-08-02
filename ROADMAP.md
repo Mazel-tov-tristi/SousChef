@@ -146,7 +146,12 @@ Extractor note: Generic fixture-only schema.org Recipe JSON-LD extraction now
 supports HTML, raw JSON-LD objects and arrays, @graph containers, deterministic
 candidate selection, stable IDs, controlled statuses, and no-network execution.
 
-P2.3 Build Ricardo recipe adapter — TODO
+P2.3 Build Ricardo recipe adapter — DONE
+
+Adapter note: P2.3 adds a fixture-only Ricardo recipe adapter that uses the
+generic structured-data extractor first, preserves reviewed recipe source
+evidence, rejects LIVE mode without network access, and keeps P2.4 fixture audit
+work deferred.
 
 P2.4 Add recipe extraction fixtures — TODO
 

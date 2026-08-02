@@ -269,6 +269,6 @@ def test_application_and_acquisition_imports_perform_no_network_access(monkeypat
     importlib.reload(app.main)
 
 
-def test_no_source_specific_adapter_modules_exist_yet() -> None:
+def test_no_retailer_source_specific_adapter_modules_exist_yet() -> None:
     module_names = {path.stem.casefold() for path in (ROOT / "app" / "acquisition").glob("*.py")}
-    assert not ({"ricardo", "maxi", "super_c"} & module_names)
+    assert not ({"maxi", "super_c"} & module_names)
