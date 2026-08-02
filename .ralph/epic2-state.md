@@ -2,15 +2,15 @@
 
 ## Current eligible task
 
-P2.1 Define acquisition architecture
+P2.2 Build generic recipe structured-data extractor
 
 ## Completed by Ralph
 
-P2.1 Define acquisition architecture verified as DONE.
+P2.1 Define acquisition architecture verified as DONE at commit `29525ca` (`Record P2.1 Ralph verification`).
 
 ## Blocked tasks
 
-P2.2 and later depend on P2.1.
+P2.3 and later depend on P2.2.
 
 ## Human approvals
 
@@ -18,7 +18,7 @@ LIVE_NETWORK_ACQUISITION = NOT_APPROVED
 
 ## Last verified commit
 
-eb93699c7b8936cd7328b6d595a593bf4df7a723
+29525cacafd0ed336cf9cd29593363b8ab6a1b0a
 
 ## Last test result
 
@@ -42,7 +42,7 @@ Outcome: DONE. Implementation already existed in history at the verified commit,
 ## Lessons and guardrails
 
 - Execute one official roadmap task per Ralph run.
-- Do not begin P2.2.
-- Do not make live HTTP requests.
-- Use fixtures and local deterministic tests only.
-- Stop after P2.1 is DONE or BLOCKED.
+- P2.2 is fixture-only.
+- No HTTP client is permitted.
+- JSON-LD Recipe is the only extraction target.
+- Ralph must stop before P2.3.
