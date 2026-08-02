@@ -1,0 +1,61 @@
+{
+  "audit_version": "PT5-1.0",
+  "pipeline_version": "PT5-1.0",
+  "network_policy": "LIVE_NETWORK_ACQUISITION_NOT_APPROVED_FIXTURE_ONLY",
+  "summary": {
+    "acquisition_record_count": 94,
+    "status_counts": {
+      "EXTRACTION_FAILED": 2,
+      "INVALID_RESPONSE": 1,
+      "INVALID_SOURCE": 1,
+      "SUCCESS": 89,
+      "UNSUPPORTED": 1
+    },
+    "source_type_counts": {
+      "RECIPE": 12,
+      "RETAILER_PRICE": 40,
+      "RETAILER_PRODUCT": 40,
+      "RETAILER_STORE": 2
+    },
+    "recipe_acquisition_fixture_count": 12,
+    "persistable_recipe_count": 7,
+    "retailer_count": 2,
+    "store_count": 2,
+    "product_count": 40,
+    "price_observation_count": 40,
+    "retailers_included": [
+      "RETAILER_MAXI",
+      "RETAILER_SUPER_C"
+    ],
+    "live_network_requested": false,
+    "writes_source_evidence": false
+  },
+  "source_inputs": {
+    "data/pilots/maxi_ingredient_product_mappings.json": "30c5a7723687fc88984ebf41d07b2060c812c8e6e79fae6a52b9a8571861803f",
+    "data/pilots/maxi_pilot_store.json": "8aa4744a64c6d4db9e4a15ddd5ca5ff0c05bcea77205754a18a8d68b88721b21",
+    "data/pilots/prototype_retailer_comparison.json": "f7c4faeb64895a7cca7ef3004471c1c9da46e59ed3f11810651d6f750148f98e",
+    "data/pilots/super_c_ingredient_product_mappings.json": "26bff69ef23bd3e63c3060bdc48cb559744368ac07007ca314336f2e507066ab",
+    "data/pilots/super_c_pilot_store.json": "165dc10f55d36e6785786576d9c438655bdfbb17ad0bf97ee519a2ff87e700f6",
+    "data/prices/maxi_pilot_prices.json": "b3b599d5d2d86c1d0ba502f362ede537cef0ad28ab7eb762702c5bcb9c46beb9",
+    "data/prices/super_c_pilot_prices.json": "4859429310c8caa7bf41a179349ef513c9d905f9d67b76d20e639bda001d1c54",
+    "data/products/maxi_pilot_products.json": "f8eba53b656c248aedf16980fdffc35f4eba11f4df47fa5fb20c523d8bc8462e",
+    "data/products/super_c_pilot_products.json": "5d3acd9969d9344d87cb022425479c1eb1c825d3d171f345fe97d45cb0b3398a",
+    "data/reference/stores.json": "4efd1f5765ab66b26b4e84109ec002cc94044984f70b779c50036eef2d598f41",
+    "scripts/tests/fixtures/acquisition/recipes/ricardo/manifest.json": "1b291190063554483ac8434a89d0b21a9679525b6f64593635135f8509926981"
+  },
+  "invariants": {
+    "fixture_only_no_live_acquisition": true,
+    "live_policy_is_not_approved": true,
+    "source_hashes_are_stable_inputs": true,
+    "records_are_uniquely_identified": true,
+    "all_source_references_are_repository_relative": true,
+    "ricardo_manifest_processed_end_to_end": true,
+    "both_pt3_retailers_included": true,
+    "retailer_products_and_prices_complete": true,
+    "non_success_acquisition_records_remain_explicit": true,
+    "blockers_are_reported": true,
+    "integer_cent_prices_for_pt6": true,
+    "evidence_hash_matches_payload": true
+  },
+  "all_invariants_pass": true
+}

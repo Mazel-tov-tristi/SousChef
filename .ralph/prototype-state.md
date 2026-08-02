@@ -16,7 +16,7 @@
 
 ## Current task
 
-PT5
+PT6
 
 ## Completed
 
@@ -28,6 +28,7 @@ PT5
 - PT2 DONE in implementation commit `Build minimum viable Maxi prototype catalogue`: offline Maxi prototype catalogue and credibility audit.
 - PT3 DONE in implementation commit `Decide prototype retailer comparison scope`: deterministic offline decision kept the minimum Super C comparison because Maxi alone was not credible for the prototype scope.
 - PT4 DONE in implementation commit `Add bounded acquisition policy and structured logging`: shared bounded policy and structured logging contracts.
+- PT5 DONE in implementation commit `Build offline acquisition pipeline command`: deterministic offline acquisition records and audit for PT6 persistence input.
 - Epic 0 P0.1–P0.23 remain DONE and reusable by the prototype.
 
 ## Human approvals
@@ -46,8 +47,8 @@ LIVE_NETWORK_ACQUISITION = NOT_APPROVED
 
 ## Last verified commit
 
-This implementation commit: `Add bounded acquisition policy and structured logging`
+This implementation commit: `Build offline acquisition pipeline command`
 
 ## Last outcome
 
-PT4 added shared bounded HTTP policy contracts and structured JSON logging without live network access or fixture refresh. Evidence: `scripts/tests/test_acquisition_policy_logging.py` 10 passed; focused adjacent acquisition tests passed with 61 total tests across PT4 policy/logging, architecture, Ricardo adapter, and Ricardo audit tests; `scripts/audit_ricardo_acquisition.py` passed with 12/12 fixtures and `network_policy=LIVE_NETWORK_ACQUISITION_NOT_APPROVED`; full suite passed with 554 passed and 2 skipped. Compile check and `git diff --check` passed. PT5 is the next eligible task.
+PT5 built a fixture-only offline acquisition pipeline that composes 12 Ricardo fixture acquisitions with Maxi and Super C retailer/store/product/price fixture projections into 94 acquisition records, 7 persistable recipes, 2 stores, 40 products, and 40 price observations. Live mode is denied with `BLOCKED_BY_SOURCE`; output evidence remains repository-relative and source fixtures are not mutated. Evidence: `scripts/tests/test_offline_acquisition_pipeline.py` 11 passed; `scripts/build_offline_acquisition_pipeline.py --mode fixture --check` passed with all invariants; `scripts/audit_ricardo_acquisition.py` passed with 12/12 fixtures and `network_policy=LIVE_NETWORK_ACQUISITION_NOT_APPROVED`; full suite passed; compile check and `git diff --check` passed. PT6 is the next eligible task.

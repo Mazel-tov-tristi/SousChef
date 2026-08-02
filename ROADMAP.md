@@ -16,8 +16,8 @@ Critical path: **minimum acquisition → minimal persistence → matching and pr
   - PT2 did not meet the deterministic Maxi-alone credibility test, so PT3 keeps a minimum fixture-backed Super C comparison. It reuses DONE P0.16/P0.18 evidence, declares no cheaper retailer because both retailers still have zero complete recipe costs, and defers broader retailer comparison to POST_PROTOTYPE.
 - PT4 Add shared bounded HTTP policy and structured logging — DONE
   - Absorbs P1.5 and the bounded subset of P2.12. Added deterministic policy contracts for live approval, timeout, retry, rate, and cache behavior; unapproved live acquisition is denied before adapter execution. Added structured JSON logging helpers with recursive redaction and acquisition/app context builders.
-- PT5 Build offline end-to-end acquisition command — TODO — PROTOTYPE_REQUIRED
-  - Offline, deterministic composition of proven recipe and retailer acquisition paths; no fixture refresh.
+- PT5 Build offline end-to-end acquisition command — DONE
+  - Composes reviewed Ricardo recipe fixtures with committed Maxi and Super C retailer/store/product/price fixtures into deterministic offline acquisition records for PT6. Live mode is denied under `LIVE_NETWORK_ACQUISITION = NOT_APPROVED`; unsupported and uncostable records remain explicit blockers.
 - PT6 Persist the minimum domain model — TODO — PROTOTYPE_REQUIRED
   - Only `Recipe`, `RecipeIngredient`, `CanonicalIngredient`, `Retailer`, `Store`, `Product`, `IngredientProductMatch`, and `PriceObservation`.
 - PT7 Build ingredient-product matching and pricing pipeline — TODO — PROTOTYPE_REQUIRED
