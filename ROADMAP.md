@@ -134,7 +134,11 @@ results.
 
 Tasks
 
-P2.1 Define acquisition architecture — TODO
+P2.1 Define acquisition architecture — DONE
+
+Architecture note: Typed contracts, fixture/live boundaries, provenance,
+deterministic hashing, snapshot metadata, and compliance rules now define the
+foundation for later source adapters.
 
 P2.2 Build generic recipe structured-data extractor — TODO
 
@@ -450,7 +454,12 @@ Milestone: Public MVP release.
 -   P1.3 depends on P1.2.
 -   P1.4 depends on P1.1 and P1.2.
 -   P1.5 depends on P1.1.
--   Epic 2 begins after P1.3, P1.4, and P1.5 are DONE.
+-   Epic 2 may begin after P1.3 is DONE.
+-   P1.4 Docker is recommended for reproducible local operation but does not
+    block fixture-based acquisition development.
+-   P1.5 structured logging must be completed no later than P2.12, before
+    production-like request retries, rate limiting, caching, and scheduled
+    acquisition behavior.
 -   Epic 3 begins only after P2.15 manual acquisition validation reaches GO or
     CONDITIONAL_GO.
 -   Planning and pricing engines must use persisted normalized data, not direct

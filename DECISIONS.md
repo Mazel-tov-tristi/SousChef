@@ -13,3 +13,13 @@ Red wine remains a normal costed recipe ingredient and is marked age restricted.
 ## Acquisition-first roadmap priority
 
 Live acquisition validation is prioritized before the complete domain model and user-facing application because source reliability is the primary unresolved product risk.
+
+## Explicit acquisition adapters and evidence boundaries
+
+SousChef uses explicit source adapters behind typed acquisition contracts.
+Generic structured-data extraction is attempted before source-specific recipe
+logic when appropriate.
+
+Fixture-based deterministic tests are the default. Live acquisition is bounded,
+explicit, and separated from CI-stable tests. Adapters return controlled failure
+statuses rather than inventing data or bypassing source controls.
