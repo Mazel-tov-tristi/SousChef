@@ -3,7 +3,7 @@ name = "souschef"
 version = "0.0.0"
 description = "Weekly meal-planning and grocery-optimization project"
 requires-python = ">=3.12"
-dependencies = ["ortools==9.14.6206"]
+dependencies = []
 
 [project.optional-dependencies]
 test = ["pytest>=8,<9"]
