@@ -65,7 +65,7 @@ P0.15 Configure Maxi pilot — DONE
 
 P0.16 Configure Super C pilot — DONE
 
-P0.17 Import 20 Maxi prices — TODO
+P0.17 Import 20 Maxi prices — DONE
 
 P0.18 Import 20 Super C prices — TODO
 

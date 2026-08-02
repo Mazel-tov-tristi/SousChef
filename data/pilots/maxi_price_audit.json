@@ -1,0 +1,151 @@
+{
+  "audit_version": "P0.17-1.0",
+  "observed_at": "2026-08-01T12:00:00-04:00",
+  "point_in_time_notice": "Prices are point-in-time public observations and are not permanent or guaranteed.",
+  "store_id": "STORE_MAXI_001",
+  "retailer_id": "RETAILER_MAXI",
+  "product_count": 20,
+  "price_observation_count": 20,
+  "canonical_ingredient_count": 19,
+  "canonical_ingredients_covered": [
+    {
+      "canonical_id": "INGREDIENT_001",
+      "canonical_name_en": "olive oil"
+    },
+    {
+      "canonical_id": "INGREDIENT_002",
+      "canonical_name_en": "garlic"
+    },
+    {
+      "canonical_id": "INGREDIENT_003",
+      "canonical_name_en": "bell pepper"
+    },
+    {
+      "canonical_id": "INGREDIENT_004",
+      "canonical_name_en": "curry powder"
+    },
+    {
+      "canonical_id": "INGREDIENT_005",
+      "canonical_name_en": "onion"
+    },
+    {
+      "canonical_id": "INGREDIENT_006",
+      "canonical_name_en": "tomato paste"
+    },
+    {
+      "canonical_id": "INGREDIENT_007",
+      "canonical_name_en": "cornstarch"
+    },
+    {
+      "canonical_id": "INGREDIENT_008",
+      "canonical_name_en": "bay leaf"
+    },
+    {
+      "canonical_id": "INGREDIENT_010",
+      "canonical_name_en": "vegetable oil"
+    },
+    {
+      "canonical_id": "INGREDIENT_011",
+      "canonical_name_en": "garam masala"
+    },
+    {
+      "canonical_id": "INGREDIENT_012",
+      "canonical_name_en": "butter"
+    },
+    {
+      "canonical_id": "INGREDIENT_013",
+      "canonical_name_en": "sugar"
+    },
+    {
+      "canonical_id": "INGREDIENT_014",
+      "canonical_name_en": "carrot"
+    },
+    {
+      "canonical_id": "INGREDIENT_015",
+      "canonical_name_en": "cilantro"
+    },
+    {
+      "canonical_id": "INGREDIENT_016",
+      "canonical_name_en": "all-purpose flour"
+    },
+    {
+      "canonical_id": "INGREDIENT_017",
+      "canonical_name_en": "chicken broth"
+    },
+    {
+      "canonical_id": "INGREDIENT_018",
+      "canonical_name_en": "egg"
+    },
+    {
+      "canonical_id": "INGREDIENT_019",
+      "canonical_name_en": "zucchini"
+    },
+    {
+      "canonical_id": "INGREDIENT_020",
+      "canonical_name_en": "chicken"
+    }
+  ],
+  "category_frequency": {
+    "DAIRY": 1,
+    "GRAIN": 1,
+    "PANTRY": 6,
+    "PRODUCE": 6,
+    "PROTEIN": 3,
+    "SEASONING": 3
+  },
+  "package_unit_frequency": {
+    "g": 6,
+    "kg": 6,
+    "l": 2,
+    "ml": 2,
+    "null": 1,
+    "unit": 3
+  },
+  "promotion_count": 2,
+  "regular_price_available_count": 2,
+  "unit_price_available_count": 19,
+  "missing_retailer_product_id_count": 20,
+  "missing_optional_field_frequency": {
+    "retailer_product_id": 20,
+    "image_url": 20,
+    "regular_price": 18,
+    "promotion_description": 18,
+    "member_price": 20,
+    "valid_from": 20,
+    "valid_until": 20,
+    "unit_price": 1
+  },
+  "confidence_frequency": {
+    "HIGH": 19,
+    "MEDIUM": 1
+  },
+  "excluded_items": [
+    {
+      "canonical_id": "INGREDIENT_009",
+      "canonical_name_en": "red wine",
+      "reason": "Age-restricted alcohol is prohibited from this pilot."
+    }
+  ],
+  "invariants": {
+    "exactly_20_selected_products": true,
+    "exactly_20_product_records": true,
+    "exactly_20_price_observations": true,
+    "unique_pilot_product_ids": true,
+    "unique_price_observation_ids": true,
+    "every_price_references_product": true,
+    "every_product_references_canonical": true,
+    "all_store_references_correct": true,
+    "all_retailer_references_correct": true,
+    "all_currencies_cad": true,
+    "all_current_prices_positive": true,
+    "no_age_restricted_product": true,
+    "no_downloaded_images": true,
+    "all_public_source_urls": true,
+    "package_normalization_consistent": true,
+    "unit_price_calculations_consistent": true,
+    "output_ordering_deterministic": true,
+    "repeated_generation_byte_identical": true,
+    "super_c_files_unchanged": true,
+    "canonical_ingredient_files_unchanged": true
+  }
+}

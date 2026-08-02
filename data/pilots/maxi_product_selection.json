@@ -1,0 +1,281 @@
+{
+  "selection_version": "P0.17-1.0",
+  "store_id": "STORE_MAXI_001",
+  "retailer_id": "RETAILER_MAXI",
+  "selected_at": "2026-08-01T12:00:00-04:00",
+  "selection_method": "Manual review of visibly rendered official Maxi public search and category results; maximize canonical coverage while requiring a positive visible price and excluding restricted products.",
+  "selected_product_count": 20,
+  "canonical_ingredients_covered": [
+    {
+      "canonical_id": "INGREDIENT_001",
+      "canonical_name_en": "olive oil"
+    },
+    {
+      "canonical_id": "INGREDIENT_002",
+      "canonical_name_en": "garlic"
+    },
+    {
+      "canonical_id": "INGREDIENT_003",
+      "canonical_name_en": "bell pepper"
+    },
+    {
+      "canonical_id": "INGREDIENT_004",
+      "canonical_name_en": "curry powder"
+    },
+    {
+      "canonical_id": "INGREDIENT_005",
+      "canonical_name_en": "onion"
+    },
+    {
+      "canonical_id": "INGREDIENT_006",
+      "canonical_name_en": "tomato paste"
+    },
+    {
+      "canonical_id": "INGREDIENT_007",
+      "canonical_name_en": "cornstarch"
+    },
+    {
+      "canonical_id": "INGREDIENT_008",
+      "canonical_name_en": "bay leaf"
+    },
+    {
+      "canonical_id": "INGREDIENT_010",
+      "canonical_name_en": "vegetable oil"
+    },
+    {
+      "canonical_id": "INGREDIENT_011",
+      "canonical_name_en": "garam masala"
+    },
+    {
+      "canonical_id": "INGREDIENT_012",
+      "canonical_name_en": "butter"
+    },
+    {
+      "canonical_id": "INGREDIENT_013",
+      "canonical_name_en": "sugar"
+    },
+    {
+      "canonical_id": "INGREDIENT_014",
+      "canonical_name_en": "carrot"
+    },
+    {
+      "canonical_id": "INGREDIENT_015",
+      "canonical_name_en": "cilantro"
+    },
+    {
+      "canonical_id": "INGREDIENT_016",
+      "canonical_name_en": "all-purpose flour"
+    },
+    {
+      "canonical_id": "INGREDIENT_017",
+      "canonical_name_en": "chicken broth"
+    },
+    {
+      "canonical_id": "INGREDIENT_018",
+      "canonical_name_en": "egg"
+    },
+    {
+      "canonical_id": "INGREDIENT_019",
+      "canonical_name_en": "zucchini"
+    },
+    {
+      "canonical_id": "INGREDIENT_020",
+      "canonical_name_en": "chicken"
+    }
+  ],
+  "excluded_canonical_ingredients": [
+    {
+      "canonical_id": "INGREDIENT_009",
+      "canonical_name_en": "red wine",
+      "reason": "Excluded because alcohol is age-restricted and prohibited for this pilot."
+    }
+  ],
+  "selected_products": [
+    {
+      "pilot_product_id": "MAXI_PRODUCT_001",
+      "canonical_id": "INGREDIENT_001",
+      "canonical_name_en": "olive oil",
+      "retailer_product_name": "Huile d’olive extra-vierge",
+      "brand": "Gallo",
+      "source_url": "https://www.maxi.ca/fr/search?search-bar=huile+d%27olive",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_002",
+      "canonical_id": "INGREDIENT_002",
+      "canonical_name_en": "garlic",
+      "retailer_product_name": "Bulbes d’ail",
+      "brand": "Rooster",
+      "source_url": "https://www.maxi.ca/fr/search?search-bar=ail",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_003",
+      "canonical_id": "INGREDIENT_003",
+      "canonical_name_en": "bell pepper",
+      "retailer_product_name": "Naturellement imparfaits poivrons doux mélangés, sac de 2,5 lbs",
+      "brand": "Sans Nom",
+      "source_url": "https://www.maxi.ca/fr/search?search-bar=poivron",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_004",
+      "canonical_id": "INGREDIENT_004",
+      "canonical_name_en": "curry powder",
+      "retailer_product_name": "Poudre de cari",
+      "brand": "Sans Nom",
+      "source_url": "https://www.maxi.ca/fr/fr/alimentation/garde-manger/pices-et-assaisonnements/c/28188",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_005",
+      "canonical_id": "INGREDIENT_005",
+      "canonical_name_en": "onion",
+      "retailer_product_name": "Oignons jaunes, sac de 3 lb",
+      "brand": "Délices du Marché",
+      "source_url": "https://www.maxi.ca/fr/alimentation/fruits-et-l-gumes/l-gumes-frais/pommes-de-terre-et-oignons/oignons/c/34509",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_006",
+      "canonical_id": "INGREDIENT_006",
+      "canonical_name_en": "tomato paste",
+      "retailer_product_name": "Pâte de tomate pure",
+      "brand": "Sans Nom",
+      "source_url": "https://www.maxi.ca/fr/search?search-bar=tomate+pastene",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_007",
+      "canonical_id": "INGREDIENT_007",
+      "canonical_name_en": "cornstarch",
+      "retailer_product_name": "Fécule de maïs pure à 100%",
+      "brand": "Sans Nom",
+      "source_url": "https://www.maxi.ca/fr/search?search-bar=f%C3%A9cule+de+mais",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_008",
+      "canonical_id": "INGREDIENT_008",
+      "canonical_name_en": "bay leaf",
+      "retailer_product_name": "Feuilles de laurier",
+      "brand": "Suraj",
+      "source_url": "https://www.maxi.ca/fr/search?search-bar=herbs",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_009",
+      "canonical_id": "INGREDIENT_010",
+      "canonical_name_en": "vegetable oil",
+      "retailer_product_name": "Huile végétale pure à 100 %",
+      "brand": "Sans Nom",
+      "source_url": "https://www.maxi.ca/fr/clpplp/food/pantry/oils-vinegar/vegetable-oils/c/29906",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_010",
+      "canonical_id": "INGREDIENT_011",
+      "canonical_name_en": "garam masala",
+      "retailer_product_name": "Garam Masala",
+      "brand": "Suraj",
+      "source_url": "https://www.maxi.ca/en/food/pantry/spices-seasonings/international-spices-seasonings/c/58494",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_011",
+      "canonical_id": "INGREDIENT_012",
+      "canonical_name_en": "butter",
+      "retailer_product_name": "Beurre non salé",
+      "brand": "Sans Nom",
+      "source_url": "https://www.maxi.ca/fr/food/dairy-eggs/butter-spreads/butter/c/29776",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_012",
+      "canonical_id": "INGREDIENT_013",
+      "canonical_name_en": "sugar",
+      "retailer_product_name": "Sucre granulé",
+      "brand": "Lantic",
+      "source_url": "https://www.maxi.ca/fr/search?search-bar=Sucre+2+kg",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_013",
+      "canonical_id": "INGREDIENT_014",
+      "canonical_name_en": "carrot",
+      "retailer_product_name": "Carottes, sac de 3 lb",
+      "brand": "Délices du Marché",
+      "source_url": "https://www.maxi.ca/fr/alimentation/fruits-et-l-gumes/l-gumes-frais/carottes-radis-et-l-gumes-racines/carottes/c/34511",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_014",
+      "canonical_id": "INGREDIENT_015",
+      "canonical_name_en": "cilantro",
+      "retailer_product_name": "Coriandre",
+      "brand": null,
+      "source_url": "https://www.maxi.ca/fr/search?search-bar=cilantro",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_015",
+      "canonical_id": "INGREDIENT_016",
+      "canonical_name_en": "all-purpose flour",
+      "retailer_product_name": "Farine tout usage",
+      "brand": "Sans Nom",
+      "source_url": "https://www.maxi.ca/fr/search?search-bar=farine",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_016",
+      "canonical_id": "INGREDIENT_017",
+      "canonical_name_en": "chicken broth",
+      "retailer_product_name": "Bouillon de poulet",
+      "brand": "Sans Nom",
+      "source_url": "https://www.maxi.ca/fr/search?search-bar=bouillon+de+poulet",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_017",
+      "canonical_id": "INGREDIENT_018",
+      "canonical_name_en": "egg",
+      "retailer_product_name": "Lot de 12 œufs de calibre gros",
+      "brand": "Sans Nom",
+      "source_url": "https://www.maxi.ca/fr/search?search-bar=oeufs",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_018",
+      "canonical_id": "INGREDIENT_019",
+      "canonical_name_en": "zucchini",
+      "retailer_product_name": "Courgette",
+      "brand": null,
+      "source_url": "https://www.maxi.ca/fr/fr/alimentation/fruits-et-l-gumes/l-gumes-frais/aubergines-et-courgettes/courgettes/c/34507",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_019",
+      "canonical_id": "INGREDIENT_020",
+      "canonical_name_en": "chicken",
+      "retailer_product_name": "Poitrines de poulet extra-maigres désossées sans peau Menu bleu",
+      "brand": "PC Menu Bleu",
+      "source_url": "https://www.maxi.ca/fr/fr/alimentation/viande/poulet-et-dinde/poitrines-de-poulet/c/29768",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    },
+    {
+      "pilot_product_id": "MAXI_PRODUCT_020",
+      "canonical_id": "INGREDIENT_018",
+      "canonical_name_en": "egg",
+      "retailer_product_name": "Œufs, calibre gros",
+      "brand": "Sans Nom",
+      "source_url": "https://www.maxi.ca/fr/search?search-bar=oeufs",
+      "selection_reason": "Exact or conservative canonical grocery identity with a visible public price and package information where fixed."
+    }
+  ],
+  "assumptions": [
+    "Official Maxi public search/category prices were associated with the configured pilot store for this manual pilot, but inventory availability was not asserted.",
+    "Search/category URLs are retained when no stable public product URL or retailer product ID was visibly exposed.",
+    "The approximate courgette observation is retained without package normalization or unit price; no weight was inferred.",
+    "All observations are point-in-time and may change."
+  ]
+}
