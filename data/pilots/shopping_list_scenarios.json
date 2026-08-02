@@ -1,0 +1,33 @@
+{
+  "scenario_version": "P0.21-1.0",
+  "scenario_count": 3,
+  "selection_method": "Fixed manual pilot scenarios chosen for varied recipe types and naturally occurring canonical overlap; no cost outcome was used to choose them.",
+  "scenarios": [
+    {
+      "scenario_id": "SCENARIO_001",
+      "name": "Braised and roasted shared staples",
+      "recipe_ids": ["RICARDO_0004", "RICARDO_0007", "RICARDO_0008"],
+      "selection_rationale": "Combines soup, beef, and chicken recipes with naturally shared onion, garlic, olive oil, carrot, and pantry ingredients.",
+      "expected_shared_ingredients": ["onion", "garlic", "olive oil", "carrot", "bay leaf"]
+    },
+    {
+      "scenario_id": "SCENARIO_002",
+      "name": "Vegetable and pantry variety",
+      "recipe_ids": ["RICARDO_0001", "RICARDO_0006", "RICARDO_0010"],
+      "selection_rationale": "Combines beef stew, tofu curry, and quinoa recipes to vary proteins, produce, spices, volumes, and counts without selecting for savings.",
+      "expected_shared_ingredients": ["bell pepper", "curry powder", "garlic", "garam masala"]
+    },
+    {
+      "scenario_id": "SCENARIO_003",
+      "name": "Rice pasta and dessert mix",
+      "recipe_ids": ["RICARDO_0002", "RICARDO_0005", "RICARDO_0009"],
+      "selection_rationale": "Combines chicken rice, sausage pasta, and dessert to cover protein, produce, pantry staples, optional ingredients, and count requirements.",
+      "expected_shared_ingredients": ["garlic", "egg", "butter", "all-purpose flour", "sugar"]
+    }
+  ],
+  "assumptions": [
+    "Scenario definitions are manually fixed and stable; recipes are not chosen automatically.",
+    "Expected overlap is descriptive and is not manufactured by modifying recipe data.",
+    "Each retailer is evaluated independently, with no cross-retailer ingredient splitting."
+  ]
+}

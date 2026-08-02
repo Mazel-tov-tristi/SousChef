@@ -1,0 +1,88 @@
+{
+  "audit_version": "P0.21-1.0",
+  "scenario_count": 3,
+  "retailer_count": 2,
+  "scenario_retailer_result_count": 6,
+  "source_requirement_count": 238,
+  "aggregated_requirement_count": 192,
+  "purchasable_count": 17,
+  "variable_weight_count": 9,
+  "no_product_count": 124,
+  "incompatible_unit_count": 38,
+  "missing_quantity_count": 4,
+  "missing_price_count": 0,
+  "optional_excluded_count": 16,
+  "complete_count": 0,
+  "partial_count": 6,
+  "blocked_count": 0,
+  "total_purchase_cost_by_retailer": {
+    "RETAILER_MAXI": "43.12",
+    "RETAILER_SUPER_C": "84.33"
+  },
+  "known_purchase_savings_by_retailer": {
+    "RETAILER_MAXI": "28.27",
+    "RETAILER_SUPER_C": "45.71"
+  },
+  "leftover_quantity_by_retailer_and_unit": {
+    "RETAILER_MAXI": {
+      "ml": "6333.5",
+      "unit": "11"
+    },
+    "RETAILER_SUPER_C": {
+      "ml": "5583.5",
+      "unit": "13"
+    }
+  },
+  "selected_product_frequency": {
+    "MAXI_PRODUCT_001": 3,
+    "MAXI_PRODUCT_006": 1,
+    "MAXI_PRODUCT_009": 1,
+    "MAXI_PRODUCT_016": 1,
+    "MAXI_PRODUCT_017": 1,
+    "SUPER_C_PRODUCT_001": 3,
+    "SUPER_C_PRODUCT_003": 3,
+    "SUPER_C_PRODUCT_006": 1,
+    "SUPER_C_PRODUCT_009": 1,
+    "SUPER_C_PRODUCT_016": 1,
+    "SUPER_C_PRODUCT_017": 1
+  },
+  "blocker_frequency": {
+    "INCOMPATIBLE_UNIT": 38,
+    "MISSING_QUANTITY": 4,
+    "NO_PRODUCT": 124,
+    "VARIABLE_WEIGHT": 9
+  },
+  "invariants": {
+    "exactly_3_scenarios": true,
+    "exactly_3_distinct_recipes_each": true,
+    "all_recipe_ids_exist": true,
+    "exactly_2_retailers": true,
+    "exactly_6_results": true,
+    "every_source_requirement_represented": true,
+    "source_lineage_preserved": true,
+    "source_sums_equal_aggregated": true,
+    "only_compatible_units_aggregated": true,
+    "every_selected_product_exists": true,
+    "every_selected_price_exists": true,
+    "selected_product_correct_retailer": true,
+    "selected_product_canonical_matches": true,
+    "current_prices_positive": true,
+    "fixed_package_quantities_positive": true,
+    "package_counts_positive_integers": true,
+    "purchased_quantity_multiplication": true,
+    "leftover_arithmetic": true,
+    "leftovers_nonnegative": true,
+    "purchase_cost_multiplication": true,
+    "optional_excluded_from_base": true,
+    "blocked_costs_not_zero": true,
+    "variable_weight_totals_not_invented": true,
+    "comparison_equivalent_requirements": true,
+    "known_savings_arithmetic": true,
+    "deterministic_ordering": true,
+    "regeneration_byte_identical": true,
+    "p020_costing_files_unchanged": true,
+    "retailer_products_and_prices_unchanged": true,
+    "parsed_and_canonical_sources_unchanged": true
+  },
+  "all_invariants_pass": true
+}

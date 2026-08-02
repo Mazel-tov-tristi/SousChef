@@ -73,7 +73,7 @@ P0.19 Match ingredients to products — DONE
 
 P0.20 Compute recipe cost — DONE
 
-P0.21 Merge shopping list — TODO
+P0.21 Merge shopping list — DONE
 
 P0.22 First OR-Tools prototype — TODO
 
