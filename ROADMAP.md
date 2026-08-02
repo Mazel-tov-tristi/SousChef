@@ -67,7 +67,7 @@ P0.16 Configure Super C pilot — DONE
 
 P0.17 Import 20 Maxi prices — DONE
 
-P0.18 Import 20 Super C prices — TODO
+P0.18 Import 20 Super C prices — DONE
 
 P0.19 Match ingredients to products — TODO
 

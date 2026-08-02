@@ -1,0 +1,347 @@
+{
+  "selection_version": "P0.18-1.0",
+  "store_id": "STORE_SUPER_C_001",
+  "retailer_id": "RETAILER_SUPER_C",
+  "selected_at": "2026-08-01T14:00:00-04:00",
+  "selection_method": "Manual review of official public Super C product/category pages, with one Metro-operated Selection catalog page; mirror Maxi canonical coverage without asserting product equivalence.",
+  "selected_product_count": 20,
+  "canonical_ingredients_covered": [
+    {
+      "canonical_id": "INGREDIENT_001",
+      "canonical_name_en": "olive oil"
+    },
+    {
+      "canonical_id": "INGREDIENT_002",
+      "canonical_name_en": "garlic"
+    },
+    {
+      "canonical_id": "INGREDIENT_003",
+      "canonical_name_en": "bell pepper"
+    },
+    {
+      "canonical_id": "INGREDIENT_004",
+      "canonical_name_en": "curry powder"
+    },
+    {
+      "canonical_id": "INGREDIENT_005",
+      "canonical_name_en": "onion"
+    },
+    {
+      "canonical_id": "INGREDIENT_006",
+      "canonical_name_en": "tomato paste"
+    },
+    {
+      "canonical_id": "INGREDIENT_007",
+      "canonical_name_en": "cornstarch"
+    },
+    {
+      "canonical_id": "INGREDIENT_008",
+      "canonical_name_en": "bay leaf"
+    },
+    {
+      "canonical_id": "INGREDIENT_010",
+      "canonical_name_en": "vegetable oil"
+    },
+    {
+      "canonical_id": "INGREDIENT_011",
+      "canonical_name_en": "garam masala"
+    },
+    {
+      "canonical_id": "INGREDIENT_012",
+      "canonical_name_en": "butter"
+    },
+    {
+      "canonical_id": "INGREDIENT_013",
+      "canonical_name_en": "sugar"
+    },
+    {
+      "canonical_id": "INGREDIENT_014",
+      "canonical_name_en": "carrot"
+    },
+    {
+      "canonical_id": "INGREDIENT_015",
+      "canonical_name_en": "cilantro"
+    },
+    {
+      "canonical_id": "INGREDIENT_016",
+      "canonical_name_en": "all-purpose flour"
+    },
+    {
+      "canonical_id": "INGREDIENT_017",
+      "canonical_name_en": "chicken broth"
+    },
+    {
+      "canonical_id": "INGREDIENT_018",
+      "canonical_name_en": "egg"
+    },
+    {
+      "canonical_id": "INGREDIENT_019",
+      "canonical_name_en": "zucchini"
+    },
+    {
+      "canonical_id": "INGREDIENT_020",
+      "canonical_name_en": "chicken"
+    }
+  ],
+  "excluded_canonical_ingredients": [
+    {
+      "canonical_id": "INGREDIENT_009",
+      "canonical_name_en": "red wine",
+      "reason": "Age-restricted alcohol is prohibited."
+    }
+  ],
+  "selected_products": [
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_001",
+      "canonical_id": "INGREDIENT_001",
+      "canonical_name_en": "olive oil",
+      "retailer_product_name": "Huile d'olive extra vierge",
+      "brand": "Aurora",
+      "source_url": "https://www.superc.ca/allees/garde-manger/huiles-et-vinaigres/huiles-d-olive/huile-d-olive-extra-vierge/p/061659000643",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_001",
+      "comparability": "SIMILAR_TYPE",
+      "comparability_notes": "Same extra-virgin oil type; different brand and package size."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_002",
+      "canonical_id": "INGREDIENT_002",
+      "canonical_name_en": "garlic",
+      "retailer_product_name": "Ail",
+      "brand": null,
+      "source_url": "https://www.superc.ca/allees/fruits-et-legumes/legumes/gingembre-ail-et-echalotes/ail/p/4608",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_002",
+      "comparability": "NOT_DIRECTLY_COMPARABLE",
+      "comparability_notes": "Fresh garlic identity matches, but Super C is variable-weight and Maxi is a fixed 90 g pack."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_003",
+      "canonical_id": "INGREDIENT_003",
+      "canonical_name_en": "bell pepper",
+      "retailer_product_name": "Poivrons doux assortis biologiques",
+      "brand": null,
+      "source_url": "https://www.superc.ca/allees/fruits-et-legumes/legumes/poivrons-zucchini-et-aubergines/poivrons-doux-assortis-biologiques/p/057836920934",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_003",
+      "comparability": "SIMILAR_TYPE",
+      "comparability_notes": "Both are mixed sweet peppers; count pack versus mass bag and organic status differ."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_004",
+      "canonical_id": "INGREDIENT_004",
+      "canonical_name_en": "curry powder",
+      "retailer_product_name": "Poudre de cari",
+      "brand": "Selection",
+      "source_url": "https://www.superc.ca/allees/garde-manger/fines-herbes-epices-et-sauces/melanges-de-fines-herbes-et-d-epices/poudre-de-cari/p/059749888998",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_004",
+      "comparability": "SIMILAR_TYPE",
+      "comparability_notes": "Same spice-blend identity; different store brand and package size."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_005",
+      "canonical_id": "INGREDIENT_005",
+      "canonical_name_en": "onion",
+      "retailer_product_name": "Oignons jaunes, Vidalia",
+      "brand": null,
+      "source_url": "https://www.superc.ca/allees/fruits-et-legumes/legumes/oignons-et-poireaux/oignons-jaunes/p/033383601526",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_005",
+      "comparability": "SIMILAR_TYPE",
+      "comparability_notes": "Same fixed 3 lb yellow-onion format; Vidalia variety and branding differ."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_006",
+      "canonical_id": "INGREDIENT_006",
+      "canonical_name_en": "tomato paste",
+      "retailer_product_name": "Pâte de tomates à faible teneur en sodium",
+      "brand": "Selection",
+      "source_url": "https://www.superc.ca/allees/garde-manger/ingredients-pour-cuisson-et-preparation/farines-et-essentiels-de-cuisson/pate-de-tomates-a-faible-teneur-en-sodium/p/059749875912",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_006",
+      "comparability": "SIMILAR_TYPE",
+      "comparability_notes": "Same concentrated tomato-paste format and size; sodium variant and brand differ."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_007",
+      "canonical_id": "INGREDIENT_007",
+      "canonical_name_en": "cornstarch",
+      "retailer_product_name": "Fécule de maïs",
+      "brand": "Selection",
+      "source_url": "https://www.superc.ca/allees/garde-manger/ingredients-pour-cuisson-et-preparation/farines-et-essentiels-de-cuisson/fecule-de-mais/p/059749887199",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_007",
+      "comparability": "EXACT_TYPE",
+      "comparability_notes": "Same plain cornstarch identity, store-brand tier, and 454 g package."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_008",
+      "canonical_id": "INGREDIENT_008",
+      "canonical_name_en": "bay leaf",
+      "retailer_product_name": "Feuilles de laurier",
+      "brand": "Dion",
+      "source_url": "https://www.superc.ca/allees/garde-manger/fines-herbes-epices-et-sauces/epices/feuilles-de-laurier/p/620383012096",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_008",
+      "comparability": "SIMILAR_TYPE",
+      "comparability_notes": "Same dried herb identity; brand and package size differ."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_009",
+      "canonical_id": "INGREDIENT_010",
+      "canonical_name_en": "vegetable oil",
+      "retailer_product_name": "Huile végétale, Format économique",
+      "brand": "Selection",
+      "source_url": "https://www.superc.ca/allees/garde-manger/huiles-et-vinaigres/huiles-vegetales/huile-vegetale/p/059749888806",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_009",
+      "comparability": "EXACT_TYPE",
+      "comparability_notes": "Same generic vegetable-oil type, store-brand tier, and 3 L package."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_010",
+      "canonical_id": "INGREDIENT_011",
+      "canonical_name_en": "garam masala",
+      "retailer_product_name": "Mélange d'épices garam masala",
+      "brand": "Selection",
+      "source_url": "https://www.metro.ca/epicerie-en-ligne/allees/garde-manger/fines-herbes-epices-et-sauces/epices/melange-d-epices-garam-masala/p/059749990370",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_010",
+      "comparability": "SIMILAR_TYPE",
+      "comparability_notes": "Metro-operated public catalog evidence for a Selection product; package and brand differ from Maxi."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_011",
+      "canonical_id": "INGREDIENT_012",
+      "canonical_name_en": "butter",
+      "retailer_product_name": "Beurre non salé",
+      "brand": "Selection",
+      "source_url": "https://www.superc.ca/allees/produits-laitiers-et-oeufs/laits-cremes-et-beurres/beurres-et-margarines/beurre-non-sale/p/059749894777",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_011",
+      "comparability": "EXACT_TYPE",
+      "comparability_notes": "Same unsalted-butter type, store-brand tier, and 454 g package."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_012",
+      "canonical_id": "INGREDIENT_013",
+      "canonical_name_en": "sugar",
+      "retailer_product_name": "Sucre granulé spécial fin",
+      "brand": "Redpath",
+      "source_url": "https://www.superc.ca/allees/garde-manger/ingredients-pour-cuisson-et-preparation/sucres-et-edulcorants/sucre-granule-special-fin/p/062847210233",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_012",
+      "comparability": "SIMILAR_TYPE",
+      "comparability_notes": "Same white granulated sugar identity and size; brand and granulation description differ."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_013",
+      "canonical_id": "INGREDIENT_014",
+      "canonical_name_en": "carrot",
+      "retailer_product_name": "Carottes",
+      "brand": null,
+      "source_url": "https://www.superc.ca/allees/fruits-et-legumes/legumes/pommes-de-terre-carottes-et-celeris/carottes/p/059749860383",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_013",
+      "comparability": "EXACT_TYPE",
+      "comparability_notes": "Same ordinary carrots and fixed 3 lb package."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_014",
+      "canonical_id": "INGREDIENT_015",
+      "canonical_name_en": "cilantro",
+      "retailer_product_name": "Coriandre",
+      "brand": null,
+      "source_url": "https://www.superc.ca/allees/fruits-et-legumes/fines-herbes-fraiches/coriandre/p/4889",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_014",
+      "comparability": "SIMILAR_TYPE",
+      "comparability_notes": "Same fresh herb identity; Super C explicitly describes one bunch."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_015",
+      "canonical_id": "INGREDIENT_016",
+      "canonical_name_en": "all-purpose flour",
+      "retailer_product_name": "Farine tout usage, Format économique",
+      "brand": "Selection",
+      "source_url": "https://www.superc.ca/allees/garde-manger/ingredients-pour-cuisson-et-preparation/farines-et-essentiels-de-cuisson/farine-tout-usage/p/059749892605",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_015",
+      "comparability": "SIMILAR_TYPE",
+      "comparability_notes": "Same all-purpose flour identity; Super C package is substantially larger."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_016",
+      "canonical_id": "INGREDIENT_017",
+      "canonical_name_en": "chicken broth",
+      "retailer_product_name": "Bouillon de poulet prêt à utiliser",
+      "brand": "Campbell's",
+      "source_url": "https://www.superc.ca/allees/garde-manger/fines-herbes-epices-et-sauces/sauces-et-bouillons/bouillon-de-poulet-pret-a-utiliser/p/063211121148",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_016",
+      "comparability": "SIMILAR_TYPE",
+      "comparability_notes": "Same ready-to-use chicken broth type and size; brand differs."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_017",
+      "canonical_id": "INGREDIENT_018",
+      "canonical_name_en": "egg",
+      "retailer_product_name": "Gros œufs",
+      "brand": "Selection",
+      "source_url": "https://www.superc.ca/allees/produits-laitiers-et-oeufs/oeufs",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_017",
+      "comparability": "EXACT_TYPE",
+      "comparability_notes": "Same large shell-egg type, store-brand tier, and 12-count package; page did not expose a product ID."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_018",
+      "canonical_id": "INGREDIENT_019",
+      "canonical_name_en": "zucchini",
+      "retailer_product_name": "Courgette",
+      "brand": null,
+      "source_url": "https://www.superc.ca/allees/fruits-et-legumes/legumes/poivrons-zucchini-et-aubergines",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_018",
+      "comparability": "SIMILAR_TYPE",
+      "comparability_notes": "Both observations are variable-weight zucchini with approximate item prices; no package equivalence is asserted."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_019",
+      "canonical_id": "INGREDIENT_020",
+      "canonical_name_en": "chicken",
+      "retailer_product_name": "Poitrines de poulet désossées et sans peau",
+      "brand": null,
+      "source_url": "https://www.superc.ca/allees/viandes-et-volailles/poulet-et-dinde/poitrines/poitrines-de-poulet-desossees-et-sans-peau/p/206528",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_019",
+      "comparability": "SIMILAR_TYPE",
+      "comparability_notes": "Same boneless skinless chicken-breast type; Super C package is variable-weight and not normalized."
+    },
+    {
+      "pilot_product_id": "SUPER_C_PRODUCT_020",
+      "canonical_id": "INGREDIENT_018",
+      "canonical_name_en": "egg",
+      "retailer_product_name": "Gros œufs",
+      "brand": "Selection",
+      "source_url": "https://www.superc.ca/allees/produits-laitiers-et-oeufs/oeufs",
+      "selection_reason": "Visible positive price on an official public Super C or Metro-operated catalog page with conservative package handling.",
+      "maxi_comparison_product_id": "MAXI_PRODUCT_020",
+      "comparability": "SIMILAR_TYPE",
+      "comparability_notes": "Same large shell-egg type; 18-count versus 30-count package and different store brands."
+    }
+  ],
+  "maxi_comparability_summary": {
+    "exact_type_count": 5,
+    "similar_type_count": 14,
+    "not_directly_comparable_count": 1,
+    "warning": "Classification describes structural comparison candidates, not automatic equivalence or a price winner."
+  },
+  "assumptions": [
+    "Public pages were associated with the configured Super C pilot-store collection context without asserting inventory.",
+    "The Metro-operated page for Selection garam masala supports public catalog evidence but is treated with medium confidence.",
+    "Approximate weights for garlic, zucchini, and chicken were preserved only in package descriptions and not normalized.",
+    "Prices are point-in-time observations and may change."
+  ]
+}

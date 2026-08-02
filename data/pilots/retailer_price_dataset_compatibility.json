@@ -1,0 +1,111 @@
+{
+  "report_version": "P0.18-1.0",
+  "maxi_store_id": "STORE_MAXI_001",
+  "super_c_store_id": "STORE_SUPER_C_001",
+  "maxi_product_count": 20,
+  "super_c_product_count": 20,
+  "shared_canonical_ingredients": [
+    "INGREDIENT_001",
+    "INGREDIENT_002",
+    "INGREDIENT_003",
+    "INGREDIENT_004",
+    "INGREDIENT_005",
+    "INGREDIENT_006",
+    "INGREDIENT_007",
+    "INGREDIENT_008",
+    "INGREDIENT_010",
+    "INGREDIENT_011",
+    "INGREDIENT_012",
+    "INGREDIENT_013",
+    "INGREDIENT_014",
+    "INGREDIENT_015",
+    "INGREDIENT_016",
+    "INGREDIENT_017",
+    "INGREDIENT_018",
+    "INGREDIENT_019",
+    "INGREDIENT_020"
+  ],
+  "maxi_only_canonical_ingredients": [],
+  "super_c_only_canonical_ingredients": [],
+  "direct_comparison_pair_count": 5,
+  "similar_comparison_pair_count": 14,
+  "non_comparable_pair_count": 1,
+  "schema_compatibility": {
+    "compatible": true,
+    "product_fields": [
+      "active",
+      "brand",
+      "canonical_id",
+      "image_url",
+      "normalized_package_quantity",
+      "normalized_package_unit",
+      "notes",
+      "package_description",
+      "package_quantity",
+      "package_unit",
+      "pilot_product_id",
+      "retailer_id",
+      "retailer_product_id",
+      "retailer_product_name",
+      "source_url",
+      "store_id"
+    ],
+    "price_fields": [
+      "collection_method",
+      "confidence",
+      "currency",
+      "current_price",
+      "member_price",
+      "normalized_package_quantity",
+      "normalized_package_unit",
+      "notes",
+      "observed_at",
+      "pilot_product_id",
+      "price_observation_id",
+      "promotion_active",
+      "promotion_description",
+      "regular_price",
+      "retailer_id",
+      "source_type",
+      "source_url",
+      "store_id",
+      "unit_price",
+      "unit_price_basis",
+      "valid_from",
+      "valid_until"
+    ]
+  },
+  "currency_compatibility": {
+    "compatible": true,
+    "currency": "CAD"
+  },
+  "unit_basis_compatibility": {
+    "compatible": true,
+    "shared_bases": [
+      "price per 100 g",
+      "price per 100 ml",
+      "price per unit"
+    ]
+  },
+  "observation_time_difference": {
+    "iso_8601_duration": "PT2H",
+    "seconds": 7200,
+    "maxi_observed_at": "2026-08-01T12:00:00-04:00",
+    "super_c_observed_at": "2026-08-01T14:00:00-04:00"
+  },
+  "comparison_warnings": [
+    "This report validates structure only and does not declare a cheaper retailer.",
+    "Canonical identity and EXACT_TYPE classification do not establish automatic product equivalence.",
+    "Package sizes, brands, formulations, variable weights, store context, and observation times can differ.",
+    "The garam masala evidence comes from a Metro-operated public catalog page and is medium confidence."
+  ],
+  "invariants": {
+    "product_schemas_compatible": true,
+    "price_schemas_compatible": true,
+    "currencies_compatible": true,
+    "unit_bases_compatible": true,
+    "pairing_preserves_both_product_ids": true,
+    "no_false_product_equivalence": true,
+    "no_retailer_winner_declared": true
+  }
+}
