@@ -1,0 +1,90 @@
+{
+  "summary_version": "P0.22-1.0",
+  "solver_name": "OR-Tools CP-SAT",
+  "solver_version": "9.14.6206",
+  "candidate_recipe_count": 10,
+  "plan_request_count": 3,
+  "optimal_plan_count": 3,
+  "feasible_plan_count": 0,
+  "infeasible_plan_count": 0,
+  "selected_retailer_id": "RETAILER_SUPER_C",
+  "uncertainty_penalty_policy": {
+    "method": "penalty_per_blocked_required_ingredient",
+    "amount_cad": "10.00"
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN_CHEAPEST",
+      "objective_mode": "CHEAPEST",
+      "status": "OPTIMAL",
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0005",
+        "RICARDO_0009"
+      ],
+      "known_purchase_cost": "24.65",
+      "uncertainty_penalty": "240.00",
+      "optimization_cost": "264.65",
+      "blocked_ingredient_count": 24,
+      "objective_value": "26465"
+    },
+    {
+      "plan_id": "PLAN_LOWEST_UNCERTAINTY",
+      "objective_mode": "LOWEST_UNCERTAINTY",
+      "status": "OPTIMAL",
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0005",
+        "RICARDO_0008"
+      ],
+      "known_purchase_cost": "42.95",
+      "uncertainty_penalty": "230.00",
+      "optimization_cost": "272.95",
+      "blocked_ingredient_count": 23,
+      "objective_value": "17661817409"
+    },
+    {
+      "plan_id": "PLAN_BALANCED",
+      "objective_mode": "BALANCED",
+      "status": "OPTIMAL",
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0005",
+        "RICARDO_0009"
+      ],
+      "known_purchase_cost": "24.65",
+      "uncertainty_penalty": "240.00",
+      "optimization_cost": "264.65",
+      "blocked_ingredient_count": 24,
+      "objective_value": "76590"
+    }
+  ],
+  "recipe_selection_frequency": {
+    "RICARDO_0002": 3,
+    "RICARDO_0005": 3,
+    "RICARDO_0008": 1,
+    "RICARDO_0009": 2
+  },
+  "objective_comparison": {
+    "PLAN_CHEAPEST": {
+      "formula": "total_optimization_cost",
+      "objective_value": "26465"
+    },
+    "PLAN_LOWEST_UNCERTAINTY": {
+      "formula": "lexicographic_uncertainty_score",
+      "objective_value": "17661817409"
+    },
+    "PLAN_BALANCED": {
+      "formula": "balanced_weighted_score",
+      "objective_value": "76590"
+    }
+  },
+  "warnings": [
+    "Optimization costs include explicit uncertainty penalties and are not checkout totals."
+  ],
+  "assumptions": [
+    "Super C is used because 9 of 10 recipes have usable known purchase cost, versus 8 of 10 at Maxi.",
+    "A recipe with no known purchase cost retains a known component of 0.00 but receives a penalty for every blocked required line; its optimization cost is never zero.",
+    "Recipe category is copied only from imported recipe_category metadata."
+  ]
+}

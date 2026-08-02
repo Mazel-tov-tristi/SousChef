@@ -1,0 +1,43 @@
+{
+  "request_version": "P0.22-1.0",
+  "candidate_source": "data/pilots/super_c_recipe_costs.json",
+  "retailer_selection_reason": "Super C is selected because 9 of 10 recipes have usable known purchase cost, versus 8 of 10 at Maxi; it also has 110 blocked required lines versus 115 at Maxi.",
+  "requests": [
+    {
+      "plan_id": "PLAN_CHEAPEST",
+      "objective_mode": "CHEAPEST",
+      "retailer_id": "RETAILER_SUPER_C",
+      "store_id": "STORE_SUPER_C_001",
+      "recipe_count": 3,
+      "maximum_optimization_budget": "400.00",
+      "maximum_blocked_ingredient_count": 40,
+      "minimum_costed_recipe_count": 2,
+      "excluded_recipe_ids": [],
+      "uncertainty_penalty_per_blocker": "10.00"
+    },
+    {
+      "plan_id": "PLAN_LOWEST_UNCERTAINTY",
+      "objective_mode": "LOWEST_UNCERTAINTY",
+      "retailer_id": "RETAILER_SUPER_C",
+      "store_id": "STORE_SUPER_C_001",
+      "recipe_count": 3,
+      "maximum_optimization_budget": "400.00",
+      "maximum_blocked_ingredient_count": 40,
+      "minimum_costed_recipe_count": 2,
+      "excluded_recipe_ids": [],
+      "uncertainty_penalty_per_blocker": "10.00"
+    },
+    {
+      "plan_id": "PLAN_BALANCED",
+      "objective_mode": "BALANCED",
+      "retailer_id": "RETAILER_SUPER_C",
+      "store_id": "STORE_SUPER_C_001",
+      "recipe_count": 3,
+      "maximum_optimization_budget": "400.00",
+      "maximum_blocked_ingredient_count": 40,
+      "minimum_costed_recipe_count": 2,
+      "excluded_recipe_ids": [],
+      "uncertainty_penalty_per_blocker": "10.00"
+    }
+  ]
+}

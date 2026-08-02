@@ -1,0 +1,303 @@
+{
+  "plan_version": "P0.22-1.0",
+  "candidate_recipe_count": 10,
+  "plans": [
+    {
+      "plan_id": "PLAN_CHEAPEST",
+      "objective_mode": "CHEAPEST",
+      "status": "OPTIMAL",
+      "retailer_id": "RETAILER_SUPER_C",
+      "store_id": "STORE_SUPER_C_001",
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0005",
+        "RICARDO_0009"
+      ],
+      "known_purchase_cost": "24.65",
+      "uncertainty_penalty": "240.00",
+      "optimization_cost": "264.65",
+      "blocked_ingredient_count": 24,
+      "costed_recipe_count": 3,
+      "cost_completeness_ratio": "0.1111",
+      "objective_value": "26465",
+      "objective_formula": "total_optimization_cost",
+      "constraint_results": {
+        "request_valid": true,
+        "exact_recipe_count": true,
+        "unique_recipe_ids": true,
+        "retailer_scope": true,
+        "excluded_recipes_absent": true,
+        "budget_satisfied": true,
+        "blocker_cap_satisfied": true,
+        "minimum_costed_recipes_satisfied": true
+      },
+      "selection_explanations": [
+        {
+          "recipe_id": "RICARDO_0002",
+          "known_purchase_cost": "5.99",
+          "blocked_ingredient_count": 6,
+          "uncertainty_penalty": "60.00",
+          "optimization_cost": "65.99",
+          "cost_completeness_ratio": "0.1429",
+          "category": "Main Dishes",
+          "objective_contribution": "lower optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0005",
+          "known_purchase_cost": "14.49",
+          "blocked_ingredient_count": 8,
+          "uncertainty_penalty": "80.00",
+          "optimization_cost": "94.49",
+          "cost_completeness_ratio": "0.1111",
+          "category": "Main Dishes",
+          "objective_contribution": "lower optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0009",
+          "known_purchase_cost": "4.17",
+          "blocked_ingredient_count": 10,
+          "uncertainty_penalty": "100.00",
+          "optimization_cost": "104.17",
+          "cost_completeness_ratio": "0.0909",
+          "category": "Desserts",
+          "objective_contribution": "lower optimization cost"
+        }
+      ],
+      "unselected_recipe_reasons": [
+        {
+          "recipe_id": "RICARDO_0001",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0003",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0004",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0006",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0007",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0008",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0010",
+          "reason": "higher optimization cost"
+        }
+      ],
+      "warnings": [
+        "Optimization cost includes an uncertainty penalty and is not a checkout total."
+      ],
+      "solver_configuration": {
+        "random_seed": 220,
+        "num_search_workers": 1
+      }
+    },
+    {
+      "plan_id": "PLAN_LOWEST_UNCERTAINTY",
+      "objective_mode": "LOWEST_UNCERTAINTY",
+      "status": "OPTIMAL",
+      "retailer_id": "RETAILER_SUPER_C",
+      "store_id": "STORE_SUPER_C_001",
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0005",
+        "RICARDO_0008"
+      ],
+      "known_purchase_cost": "42.95",
+      "uncertainty_penalty": "230.00",
+      "optimization_cost": "272.95",
+      "blocked_ingredient_count": 23,
+      "costed_recipe_count": 3,
+      "cost_completeness_ratio": "0.1786",
+      "objective_value": "17661817409",
+      "objective_formula": "lexicographic_uncertainty_score",
+      "constraint_results": {
+        "request_valid": true,
+        "exact_recipe_count": true,
+        "unique_recipe_ids": true,
+        "retailer_scope": true,
+        "excluded_recipes_absent": true,
+        "budget_satisfied": true,
+        "blocker_cap_satisfied": true,
+        "minimum_costed_recipes_satisfied": true
+      },
+      "selection_explanations": [
+        {
+          "recipe_id": "RICARDO_0002",
+          "known_purchase_cost": "5.99",
+          "blocked_ingredient_count": 6,
+          "uncertainty_penalty": "60.00",
+          "optimization_cost": "65.99",
+          "cost_completeness_ratio": "0.1429",
+          "category": "Main Dishes",
+          "objective_contribution": "lower blocked ingredient count, then penalty and known cost"
+        },
+        {
+          "recipe_id": "RICARDO_0005",
+          "known_purchase_cost": "14.49",
+          "blocked_ingredient_count": 8,
+          "uncertainty_penalty": "80.00",
+          "optimization_cost": "94.49",
+          "cost_completeness_ratio": "0.1111",
+          "category": "Main Dishes",
+          "objective_contribution": "lower blocked ingredient count, then penalty and known cost"
+        },
+        {
+          "recipe_id": "RICARDO_0008",
+          "known_purchase_cost": "22.47",
+          "blocked_ingredient_count": 9,
+          "uncertainty_penalty": "90.00",
+          "optimization_cost": "112.47",
+          "cost_completeness_ratio": "0.2500",
+          "category": "Main Dishes",
+          "objective_contribution": "lower blocked ingredient count, then penalty and known cost"
+        }
+      ],
+      "unselected_recipe_reasons": [
+        {
+          "recipe_id": "RICARDO_0001",
+          "reason": "higher uncertainty"
+        },
+        {
+          "recipe_id": "RICARDO_0003",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0004",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0006",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0007",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0009",
+          "reason": "higher uncertainty"
+        },
+        {
+          "recipe_id": "RICARDO_0010",
+          "reason": "higher optimization cost"
+        }
+      ],
+      "warnings": [
+        "Optimization cost includes an uncertainty penalty and is not a checkout total."
+      ],
+      "solver_configuration": {
+        "random_seed": 220,
+        "num_search_workers": 1
+      }
+    },
+    {
+      "plan_id": "PLAN_BALANCED",
+      "objective_mode": "BALANCED",
+      "status": "OPTIMAL",
+      "retailer_id": "RETAILER_SUPER_C",
+      "store_id": "STORE_SUPER_C_001",
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0005",
+        "RICARDO_0009"
+      ],
+      "known_purchase_cost": "24.65",
+      "uncertainty_penalty": "240.00",
+      "optimization_cost": "264.65",
+      "blocked_ingredient_count": 24,
+      "costed_recipe_count": 3,
+      "cost_completeness_ratio": "0.1111",
+      "objective_value": "76590",
+      "objective_formula": "balanced_weighted_score",
+      "constraint_results": {
+        "request_valid": true,
+        "exact_recipe_count": true,
+        "unique_recipe_ids": true,
+        "retailer_scope": true,
+        "excluded_recipes_absent": true,
+        "budget_satisfied": true,
+        "blocker_cap_satisfied": true,
+        "minimum_costed_recipes_satisfied": true
+      },
+      "selection_explanations": [
+        {
+          "recipe_id": "RICARDO_0002",
+          "known_purchase_cost": "5.99",
+          "blocked_ingredient_count": 6,
+          "uncertainty_penalty": "60.00",
+          "optimization_cost": "65.99",
+          "cost_completeness_ratio": "0.1429",
+          "category": "Main Dishes",
+          "objective_contribution": "weighted cost, blockers, and category concentration"
+        },
+        {
+          "recipe_id": "RICARDO_0005",
+          "known_purchase_cost": "14.49",
+          "blocked_ingredient_count": 8,
+          "uncertainty_penalty": "80.00",
+          "optimization_cost": "94.49",
+          "cost_completeness_ratio": "0.1111",
+          "category": "Main Dishes",
+          "objective_contribution": "weighted cost, blockers, and category concentration"
+        },
+        {
+          "recipe_id": "RICARDO_0009",
+          "known_purchase_cost": "4.17",
+          "blocked_ingredient_count": 10,
+          "uncertainty_penalty": "100.00",
+          "optimization_cost": "104.17",
+          "cost_completeness_ratio": "0.0909",
+          "category": "Desserts",
+          "objective_contribution": "weighted cost, blockers, and category concentration"
+        }
+      ],
+      "unselected_recipe_reasons": [
+        {
+          "recipe_id": "RICARDO_0001",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0003",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0004",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0006",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0007",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0008",
+          "reason": "higher optimization cost"
+        },
+        {
+          "recipe_id": "RICARDO_0010",
+          "reason": "higher optimization cost"
+        }
+      ],
+      "warnings": [
+        "Optimization cost includes an uncertainty penalty and is not a checkout total."
+      ],
+      "solver_configuration": {
+        "random_seed": 220,
+        "num_search_workers": 1
+      }
+    }
+  ]
+}

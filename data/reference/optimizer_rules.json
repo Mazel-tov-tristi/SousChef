@@ -1,0 +1,47 @@
+{
+  "rules_version": "P0.22-1.0",
+  "solver": {
+    "name": "OR-Tools CP-SAT",
+    "random_seed": 220,
+    "num_search_workers": 1
+  },
+  "money_scale": 100,
+  "uncertainty_penalty": {
+    "method": "penalty_per_blocked_required_ingredient",
+    "amount_cad": "10.00"
+  },
+  "objective_modes": {
+    "CHEAPEST": "minimize total optimization cost, then stable recipe-ID rank",
+    "LOWEST_UNCERTAINTY": "lexicographically minimize blocked ingredient count, uncertainty penalty, known purchase cost, then recipe ID",
+    "BALANCED": "minimize 50 * normalized optimization cost + 30 * blocked ingredient count + 20 * category concentration, then recipe ID"
+  },
+  "balanced": {
+    "optimization_cost_weight": 50,
+    "blocked_ingredient_weight": 30,
+    "category_concentration_weight": 20,
+    "normalized_cost_scale": 1000,
+    "category_concentration_definition": "sum(max(selected_count_in_category - 1, 0))"
+  },
+  "controlled_unselected_reasons": [
+    "higher optimization cost",
+    "higher uncertainty",
+    "category concentration",
+    "budget constraint",
+    "tie-breaker",
+    "excluded"
+  ],
+  "protected_source_sha256": {
+    "data/pilots/maxi_recipe_costs.json": "3915bf986787811971b9caaffb894b898101a230896d9e2dbc7501fa30fd772f",
+    "data/pilots/super_c_recipe_costs.json": "e221219d7b0a5b8af57ed568a78603293fb743670d0b6f6d9a7bba96cef33209",
+    "data/pilots/recipe_cost_summary.json": "f51aedf5525435fd1b5458a1f9f9dd8aed683bd14ef9a0a6398441296410fc50",
+    "data/pilots/recipe_cost_audit.json": "ebfa8e40d2f04fb8af4b0b2bc1d334867d0160019d2ee420296cdff8c4618615",
+    "data/pilots/maxi_merged_shopping_lists.json": "ba72f75052527b48e103815e61275ceaa7deafd45ac268fa64118cc04a3ade46",
+    "data/pilots/super_c_merged_shopping_lists.json": "457605fdf19f81214ad4cc6409e6b7500547f5ceac17bad4e1a558c4c6135982",
+    "data/pilots/merged_shopping_list_summary.json": "fa4a389dd5a3b9ca54f7edb824031958d7da21a2804020ec7b48cb0006f7c78d",
+    "data/pilots/merged_shopping_list_audit.json": "07ec193baa58cfc0e12e4e8eee67bc51eefd67e58ea11000244e1ca0cac9f98c",
+    "data/products/maxi_pilot_products.json": "f8eba53b656c248aedf16980fdffc35f4eba11f4df47fa5fb20c523d8bc8462e",
+    "data/products/super_c_pilot_products.json": "5d3acd9969d9344d87cb022425479c1eb1c825d3d171f345fe97d45cb0b3398a",
+    "data/prices/maxi_pilot_prices.json": "b3b599d5d2d86c1d0ba502f362ede537cef0ad28ab7eb762702c5bcb9c46beb9",
+    "data/prices/super_c_pilot_prices.json": "4859429310c8caa7bf41a179349ef513c9d905f9d67b76d20e639bda001d1c54"
+  }
+}

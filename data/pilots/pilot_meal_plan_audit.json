@@ -1,0 +1,179 @@
+{
+  "audit_version": "P0.22-1.0",
+  "solver_name": "OR-Tools CP-SAT",
+  "solver_version": "9.14.6206",
+  "candidate_recipe_count": 10,
+  "plan_count": 3,
+  "optimal_count": 3,
+  "feasible_count": 0,
+  "infeasible_count": 0,
+  "recipes_per_plan": {
+    "PLAN_CHEAPEST": 3,
+    "PLAN_LOWEST_UNCERTAINTY": 3,
+    "PLAN_BALANCED": 3
+  },
+  "distinct_recipe_count_per_plan": {
+    "PLAN_CHEAPEST": 3,
+    "PLAN_LOWEST_UNCERTAINTY": 3,
+    "PLAN_BALANCED": 3
+  },
+  "known_purchase_cost_by_plan": {
+    "PLAN_CHEAPEST": "24.65",
+    "PLAN_LOWEST_UNCERTAINTY": "42.95",
+    "PLAN_BALANCED": "24.65"
+  },
+  "uncertainty_penalty_by_plan": {
+    "PLAN_CHEAPEST": "240.00",
+    "PLAN_LOWEST_UNCERTAINTY": "230.00",
+    "PLAN_BALANCED": "240.00"
+  },
+  "optimization_cost_by_plan": {
+    "PLAN_CHEAPEST": "264.65",
+    "PLAN_LOWEST_UNCERTAINTY": "272.95",
+    "PLAN_BALANCED": "264.65"
+  },
+  "blocked_ingredient_count_by_plan": {
+    "PLAN_CHEAPEST": 24,
+    "PLAN_LOWEST_UNCERTAINTY": 23,
+    "PLAN_BALANCED": 24
+  },
+  "cost_completeness_by_plan": {
+    "PLAN_CHEAPEST": "0.1111",
+    "PLAN_LOWEST_UNCERTAINTY": "0.1786",
+    "PLAN_BALANCED": "0.1111"
+  },
+  "selected_recipe_frequency": {
+    "RICARDO_0002": 3,
+    "RICARDO_0005": 3,
+    "RICARDO_0008": 1,
+    "RICARDO_0009": 2
+  },
+  "objective_mode_differences": {
+    "CHEAPEST": {
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0005",
+        "RICARDO_0009"
+      ],
+      "objective_formula": "total_optimization_cost"
+    },
+    "LOWEST_UNCERTAINTY": {
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0005",
+        "RICARDO_0008"
+      ],
+      "objective_formula": "lexicographic_uncertainty_score"
+    },
+    "BALANCED": {
+      "selected_recipe_ids": [
+        "RICARDO_0002",
+        "RICARDO_0005",
+        "RICARDO_0009"
+      ],
+      "objective_formula": "balanced_weighted_score"
+    }
+  },
+  "constraint_validation": {
+    "PLAN_CHEAPEST": {
+      "request_valid": true,
+      "exact_recipe_count": true,
+      "unique_recipe_ids": true,
+      "retailer_scope": true,
+      "excluded_recipes_absent": true,
+      "budget_satisfied": true,
+      "blocker_cap_satisfied": true,
+      "minimum_costed_recipes_satisfied": true
+    },
+    "PLAN_LOWEST_UNCERTAINTY": {
+      "request_valid": true,
+      "exact_recipe_count": true,
+      "unique_recipe_ids": true,
+      "retailer_scope": true,
+      "excluded_recipes_absent": true,
+      "budget_satisfied": true,
+      "blocker_cap_satisfied": true,
+      "minimum_costed_recipes_satisfied": true
+    },
+    "PLAN_BALANCED": {
+      "request_valid": true,
+      "exact_recipe_count": true,
+      "unique_recipe_ids": true,
+      "retailer_scope": true,
+      "excluded_recipes_absent": true,
+      "budget_satisfied": true,
+      "blocker_cap_satisfied": true,
+      "minimum_costed_recipes_satisfied": true
+    }
+  },
+  "test_only_infeasible_result": {
+    "plan_id": "AUDIT_INFEASIBLE",
+    "objective_mode": "CHEAPEST",
+    "status": "INFEASIBLE",
+    "retailer_id": "RETAILER_SUPER_C",
+    "store_id": "STORE_SUPER_C_001",
+    "selected_recipe_ids": [],
+    "known_purchase_cost": null,
+    "uncertainty_penalty": null,
+    "optimization_cost": null,
+    "blocked_ingredient_count": null,
+    "costed_recipe_count": null,
+    "cost_completeness_ratio": null,
+    "objective_value": null,
+    "constraint_results": {
+      "request_valid": true,
+      "exact_recipe_count": false,
+      "unique_recipe_ids": false,
+      "retailer_scope": false,
+      "excluded_recipes_absent": false,
+      "budget_satisfied": false,
+      "blocker_cap_satisfied": false,
+      "minimum_costed_recipes_satisfied": false
+    },
+    "selection_explanations": [],
+    "unselected_recipe_reasons": [],
+    "warnings": [
+      "maximum optimization budget is below the minimum possible selection cost",
+      "maximum blocked ingredient count is below the minimum possible selection"
+    ]
+  },
+  "protected_file_sha256": {
+    "data/pilots/maxi_recipe_costs.json": "3915bf986787811971b9caaffb894b898101a230896d9e2dbc7501fa30fd772f",
+    "data/pilots/super_c_recipe_costs.json": "e221219d7b0a5b8af57ed568a78603293fb743670d0b6f6d9a7bba96cef33209",
+    "data/pilots/recipe_cost_summary.json": "f51aedf5525435fd1b5458a1f9f9dd8aed683bd14ef9a0a6398441296410fc50",
+    "data/pilots/recipe_cost_audit.json": "ebfa8e40d2f04fb8af4b0b2bc1d334867d0160019d2ee420296cdff8c4618615",
+    "data/pilots/maxi_merged_shopping_lists.json": "ba72f75052527b48e103815e61275ceaa7deafd45ac268fa64118cc04a3ade46",
+    "data/pilots/super_c_merged_shopping_lists.json": "457605fdf19f81214ad4cc6409e6b7500547f5ceac17bad4e1a558c4c6135982",
+    "data/pilots/merged_shopping_list_summary.json": "fa4a389dd5a3b9ca54f7edb824031958d7da21a2804020ec7b48cb0006f7c78d",
+    "data/pilots/merged_shopping_list_audit.json": "07ec193baa58cfc0e12e4e8eee67bc51eefd67e58ea11000244e1ca0cac9f98c",
+    "data/products/maxi_pilot_products.json": "f8eba53b656c248aedf16980fdffc35f4eba11f4df47fa5fb20c523d8bc8462e",
+    "data/products/super_c_pilot_products.json": "5d3acd9969d9344d87cb022425479c1eb1c825d3d171f345fe97d45cb0b3398a",
+    "data/prices/maxi_pilot_prices.json": "b3b599d5d2d86c1d0ba502f362ede537cef0ad28ab7eb762702c5bcb9c46beb9",
+    "data/prices/super_c_pilot_prices.json": "4859429310c8caa7bf41a179349ef513c9d905f9d67b76d20e639bda001d1c54"
+  },
+  "invariants": {
+    "exactly_10_candidate_recipes": true,
+    "exactly_3_production_requests": true,
+    "exactly_3_plan_results": true,
+    "successful_plans_select_exactly_3": true,
+    "selected_ids_unique_within_plan": true,
+    "every_selected_recipe_exists": true,
+    "selected_recipes_belong_to_candidate_set": true,
+    "known_cost_sums_match": true,
+    "penalties_match_blocked_counts": true,
+    "optimization_cost_equals_known_plus_penalty": true,
+    "no_unknown_cost_treated_as_zero": true,
+    "maximum_budgets_satisfied": true,
+    "maximum_blockers_satisfied": true,
+    "minimum_costed_recipes_satisfied": true,
+    "objective_modes_use_documented_formulas": true,
+    "solver_statuses_valid": true,
+    "infeasible_requests_remain_infeasible": true,
+    "stable_recipe_id_tie_breaking_applied": true,
+    "repeated_solving_identical": true,
+    "generated_json_byte_identical": true,
+    "p020_and_p021_outputs_unchanged": true,
+    "product_and_price_datasets_unchanged": true
+  },
+  "all_invariants_pass": true
+}
