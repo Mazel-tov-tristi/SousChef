@@ -50,6 +50,20 @@ $env:SOUSCHEF_TEST_DATABASE_URL = "postgresql+psycopg://souschef_test:souschef_t
 
 Without `SOUSCHEF_TEST_DATABASE_URL`, the marked test skips with an explicit reason. CI supplies a PostgreSQL 18 service with test-only credentials, runs the marked test explicitly so a skip cannot appear green, and then runs the complete suite. The integration test opens a real async connection, executes `SELECT 1` through both a connection and session, checks readiness, and disposes resources without creating tables.
 
+### Completed real-database verification
+
+P1.2 was verified locally on 2026-08-02 against PostgreSQL 18.4 using EDB's certified Windows binary archive, an isolated loopback-only temporary cluster, and a test-only database. The credential-bearing URL had the redacted form `postgresql+psycopg://souschef_test:***@127.0.0.1:55432/souschef_test`.
+
+The exact marked-test command was:
+
+```powershell
+& $python -m pytest scripts/tests/test_postgresql_foundation.py -m postgresql -rs -vv
+```
+
+Pytest collected one marked test and reported one passed, zero skipped. The complete suite then reported 404 passed with the same real database URL configured, proving the integration test also executed during the full run. Independent checks returned scalar `1` through both an async connection and async session, database health `ok`, HTTP 200 readiness with application/database `ok`, and sanitized HTTP 503 readiness against a deliberately unavailable port.
+
+The temporary server was stopped after verification, and its archive, binaries, logs, and data directory were removed. No local PostgreSQL service remains installed; future local integration runs still require an explicitly supplied test instance or the configured CI service.
+
 The repository still cannot use `pip install ".[test]"` because of its existing flat-layout package-discovery limitation. CI installs the declared specifications directly.
 
 ## Deferred work and limitations

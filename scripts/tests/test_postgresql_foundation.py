@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import sys
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
@@ -284,4 +285,5 @@ def test_real_postgresql_connection_session_and_readiness() -> None:
         finally:
             await engine.dispose()
 
-    asyncio.run(exercise())
+    loop_factory = asyncio.SelectorEventLoop if sys.platform == "win32" else None
+    asyncio.run(exercise(), loop_factory=loop_factory)

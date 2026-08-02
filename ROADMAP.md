@@ -93,9 +93,9 @@ Go / No-Go Review: **CONDITIONAL_GO** — the complete Epic 0 pipeline is demons
 
 ------------------------------------------------------------------------
 
-# Epic 1 --- Infrastructure
+# Epic 1 --- Minimal Backend Foundation
 
-Goal: Production-ready foundation.
+Goal: Establish the smallest backend foundation needed for acquisition work.
 
 Tasks
 
@@ -104,25 +104,19 @@ P1.1 FastAPI — DONE
 Foundation note: P1.1 provides the versioned FastAPI application, typed settings,
 and dependency-free health endpoints. Database and domain APIs remain TODO.
 
-P1.2 PostgreSQL
+P1.2 PostgreSQL — DONE
 
-P1.3 Alembic
+Verification note: Real PostgreSQL 18.4 connectivity, async connection and
+session execution, readiness, failure handling, and resource disposal passed.
 
-P1.4 Docker
+P1.3 Alembic — TODO
 
-P1.5 Next.js
+P1.4 Minimal Docker environment — TODO
 
-P1.6 TypeScript
+P1.5 Structured logging — TODO
 
-P1.7 Tailwind
-
-P1.8 Authentication
-
-P1.9 Logging
-
-P1.10 GitHub Actions
-
-Milestone: Local development environment fully operational.
+Milestone: Minimal backend capable of running data acquisition jobs and storing
+results.
 
 ------------------------------------------------------------------------
 
