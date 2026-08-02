@@ -1,5 +1,5 @@
 {
-  "reference_version": "P0.15-1.0",
+  "reference_version": "P0.16-1.0",
   "retailers": [
     {
       "retailer_id": "RETAILER_MAXI",
@@ -8,6 +8,15 @@
       "default_currency": "CAD",
       "default_language": "fr-CA",
       "website_domain": "maxi.ca",
+      "enabled": true
+    },
+    {
+      "retailer_id": "RETAILER_SUPER_C",
+      "retailer_name": "Super C",
+      "country": "CA",
+      "default_currency": "CAD",
+      "default_language": "fr-CA",
+      "website_domain": "superc.ca",
       "enabled": true
     }
   ]

@@ -63,7 +63,7 @@ P0.14 Create canonical ingredient dictionary — DONE
 
 P0.15 Configure Maxi pilot — DONE
 
-P0.16 Configure Super C pilot — TODO
+P0.16 Configure Super C pilot — DONE
 
 P0.17 Import 20 Maxi prices — TODO
 

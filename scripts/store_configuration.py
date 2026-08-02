@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RETAILERS_PATH = ROOT / "data" / "reference" / "stores.json"
 PILOT_STORE_PATH = ROOT / "data" / "pilots" / "maxi_pilot_store.json"
+SUPER_C_PILOT_STORE_PATH = ROOT / "data" / "pilots" / "super_c_pilot_store.json"
+PILOT_STORE_PATHS = (PILOT_STORE_PATH, SUPER_C_PILOT_STORE_PATH)
 
 VALID_COUNTRY_CODES = {"CA"}
 VALID_CANADIAN_PROVINCES = {
@@ -174,4 +176,41 @@ def load_pilot_store(
     known_retailers = retailers if retailers is not None else load_retailers()
     for store in stores:
         validate_store(store, known_retailers)
+    return stores
+
+
+def validate_all_pilot_stores(
+    stores: tuple[Store, ...], retailers: tuple[Retailer, ...]
+) -> None:
+    ids = tuple(store.store_id for store in stores)
+    if len(ids) != len(set(ids)):
+        raise ValueError("duplicate store IDs across pilot files")
+    if ids != tuple(sorted(ids)):
+        raise ValueError("store ordering must be deterministic")
+    if len(stores) != 2:
+        raise ValueError("exactly two pilot stores are required")
+    expected_retailers = ("RETAILER_MAXI", "RETAILER_SUPER_C")
+    if tuple(store.retailer_id for store in stores) != expected_retailers:
+        raise ValueError("exactly one Maxi and one Super C pilot store are required")
+    for store in stores:
+        validate_store(store, retailers)
+        if store.currency != "CAD" or store.language != "fr-CA":
+            raise ValueError("pilot stores must use CAD and fr-CA")
+        if store.timezone != "America/Montreal" or store.address.province != "QC":
+            raise ValueError("pilot stores must use the Quebec pilot locale")
+        if store.external_store_id is not None:
+            raise ValueError("pilot external store IDs must remain null")
+
+
+def load_all_pilot_stores(
+    paths: tuple[Path, ...] = PILOT_STORE_PATHS,
+    retailers: tuple[Retailer, ...] | None = None,
+) -> tuple[Store, ...]:
+    known_retailers = retailers if retailers is not None else load_retailers()
+    stores = tuple(
+        store
+        for path in paths
+        for store in load_pilot_store(path=path, retailers=known_retailers)
+    )
+    validate_all_pilot_stores(stores, known_retailers)
     return stores

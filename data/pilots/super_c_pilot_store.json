@@ -1,0 +1,28 @@
+{
+  "pilot_version": "P0.16-1.0",
+  "stores": [
+    {
+      "store_id": "STORE_SUPER_C_001",
+      "retailer_id": "RETAILER_SUPER_C",
+      "retailer_name": "Super C",
+      "store_name": "Super C - Marché St-Jacques",
+      "address": {
+        "street": "2035, rue Atateken",
+        "city": "Montréal",
+        "province": "QC",
+        "postal_code": "H2L 3L9",
+        "country": "CA"
+      },
+      "timezone": "America/Montreal",
+      "currency": "CAD",
+      "language": "fr-CA",
+      "enabled": true,
+      "pilot": true,
+      "data_source": "manual",
+      "external_store_id": null,
+      "notes": [
+        "Selected as a central Montréal comparison location reasonably near the Maxi Montréal Masson pilot."
+      ]
+    }
+  ]
+}
