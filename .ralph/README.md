@@ -1,6 +1,6 @@
-# Ralph for Epic 2
+# Ralph Autonomous Prototype Queue
 
-This is a bounded Codex-only workflow for the single task named in `.ralph/epic2-state.md`. The iteration cap is a retry budget, not permission to advance roadmap tasks.
+The active workflow reads `.ralph/prototype-state.md` and executes the queue back-to-back. One fresh Codex iteration may complete at most one official task. Successful tasks advance state and do not create `stop.md`; the next iteration continues automatically. Epic 2 state and logs remain historical evidence.
 
 ## Verified tooling
 
@@ -16,13 +16,13 @@ Get-Command codex
 
 ```powershell
 Set-Location "C:\Users\trist\OneDrive\Documents\VibeCoding\souschef"
-ralph-loop.ps1 3 prompt-epic2.md
+ralph-loop.ps1 15 prompt-prototype-queue.md
 ```
 
 When PATH discovery fails:
 
 ```powershell
-& "$HOME\.local\bin\ralph-loop.ps1" 3 prompt-epic2.md
+& "$HOME\.local\bin\ralph-loop.ps1" 15 prompt-prototype-queue.md
 ```
 
 ## Inspect logs
@@ -31,17 +31,15 @@ When PATH discovery fails:
 Get-ChildItem .ralph\logs
 ```
 
-## Stop manually
+## Stop behavior
 
-```powershell
-New-Item stop.md -ItemType File
-```
+Ralph creates `stop.md` only for a real blocker, failed verification, unavailable approval, unsafe ambiguity, or an empty queue. `LIVE_NETWORK_ACQUISITION = NOT_APPROVED` forbids public HTTP and fixture refresh.
 
 ## Resume after review
 
 ```powershell
 Remove-Item stop.md
-ralph-loop.ps1 3 prompt-epic2.md
+ralph-loop.ps1 15 prompt-prototype-queue.md
 ```
 
 ## Inspect final state
@@ -49,6 +47,6 @@ ralph-loop.ps1 3 prompt-epic2.md
 ```powershell
 git status
 git log -3 --oneline
-Get-Content .ralph\epic2-state.md
+Get-Content .ralph\prototype-state.md
 Get-Content ROADMAP.md
 ```

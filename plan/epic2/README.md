@@ -1,5 +1,7 @@
 # Epic 2 Ralph Execution Rules
 
+Historical note: this directory and `.ralph/epic2-state.md` preserve the completed Epic 2 Ralph runs through P2.4. New work is selected only by `.ralph/prototype-state.md` and `plan/prototype/PT*.md`; do not delete or rewrite these historical specifications or logs.
+
 1. Execute one official roadmap task per Ralph run.
 2. Use one reviewed specification file per task.
 3. Treat `ROADMAP.md` as the source of task ordering and status.
