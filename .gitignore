@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -23,3 +23,6 @@ Thumbs.db
 .ralph/logs/
 stop.md
 plan/**/stop.md
+
+.ralph/console-output-*
+
