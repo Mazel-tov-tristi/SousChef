@@ -79,14 +79,14 @@ Maintenance note: P0.20 and P0.21 generated outputs were revised to apply the pa
 
 P0.22 First OR-Tools prototype — DONE
 
-P0.23 Manual validation — TODO
+P0.23 Manual validation — DONE
 
 Reconciliation note: Earlier implementation prompts used temporary task
 numbers. The statuses above map completed repository work to the official
 ROADMAP_v3 numbering; historical commits and implementation filenames remain
 unchanged.
 
-Go / No-Go Review
+Go / No-Go Review: **CONDITIONAL_GO** — the complete Epic 0 pipeline is demonstrated, but low canonical coverage and unresolved normal-purchase blockers mean pilot costs remain partial and must not be presented as complete checkout totals.
 
 ------------------------------------------------------------------------
 

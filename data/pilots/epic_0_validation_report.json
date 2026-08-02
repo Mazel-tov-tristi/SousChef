@@ -1,0 +1,130 @@
+{
+  "validation_version": "P0.23-1.0",
+  "validated_at": "2026-08-01T22:33:39-04:00",
+  "validated_commit": "ea0c3b967b157f198937810a661f65eb1acdbc74",
+  "pipeline_stages": [
+    {"stage": "recipes", "status": "PASS", "evidence": "10 imported recipes; source URLs and nonempty ingredient arrays preserved; no image files or persisted instructions"},
+    {"stage": "parsed_ingredients", "status": "PASS", "evidence": "134 lines: 114 PARSED, 1 PARTIAL, 8 AMBIGUOUS, 11 UNSUPPORTED, 0 INVALID"},
+    {"stage": "canonical_ingredients", "status": "PASS", "evidence": "20 stable bilingual canonical records; 55 matched and 79 unmatched lines; collision-free aliases"},
+    {"stage": "retail_products_prices", "status": "PASS", "evidence": "one store, 20 products, and 20 CAD price observations per retailer; source and timestamp lineage retained"},
+    {"stage": "ingredient_product_mappings", "status": "PASS", "evidence": "40 of 40 products evaluated exactly once; four explicit variable-weight blockers; red wine unmapped"},
+    {"stage": "recipe_costs", "status": "PASS", "evidence": "268 line evaluations; all 34 audit invariants pass"},
+    {"stage": "merged_shopping_lists", "status": "PASS", "evidence": "three scenarios for both retailers; all 42 audit invariants pass"},
+    {"stage": "or_tools_plans", "status": "PASS", "evidence": "three optimal deterministic Super C plans; all 30 optimizer audit invariants pass"}
+  ],
+  "manual_checks": {
+    "recipe_ingestion": {"status": "PASS", "recipe_count": 10, "source_urls_preserved": true, "images_downloaded": false, "full_instructions_stored": false, "ingredient_arrays_nonempty": true, "deterministic": true},
+    "ingredient_parsing": {"status": "PASS", "original_line_count": 134, "original_text_preserved": true, "status_sum": 134, "quantities_or_units_invented": false, "ambiguity_visible": true},
+    "canonical_ingredients": {"status": "PASS", "count": 20, "stable_ids": true, "bilingual_names": true, "aliases_collision_free": true, "exact_deterministic_matching": true, "unmatched_visible": true, "matched_lines": 55, "unmatched_lines": 79, "coverage_percent": 41.04},
+    "retail_data": {"status": "PASS", "maxi_store_count": 1, "super_c_store_count": 1, "products_per_retailer": 20, "prices_per_retailer": 20, "currency": "CAD", "source_urls_and_timestamps": true, "restricted_products_fabricated": false, "inventory_claimed": false, "deterministic": true},
+    "mappings": {"status": "PASS", "products_evaluated": 40, "single_mapping_per_product": true, "variable_weight_explicit": true, "costing_readiness_correct": true, "red_wine_unmapped": true},
+    "pantry_policy": {"status": "PASS", "exactly_one_policy_per_canonical": true, "pantry_costs_null": true, "unknown_not_available": true, "checks_visible": true, "checks_are_normal_blockers": false, "red_wine_normal_purchase": true, "red_wine_age_restricted": true, "garlic_cloves_remain_garlic": true}
+  },
+  "calculation_checks": [
+    {"check_id": "CALC-01", "scope": "Super C RICARDO_0002 bell pepper", "required": "1 unit", "package": "2 units", "price_cad": "5.99", "consumed_formula": "1 / 2 * 5.99", "consumed_cost_cad": "3.00", "purchase_formula": "ceil(1 / 2) * 5.99", "purchase_cost_cad": "5.99", "status": "PASS"},
+    {"check_id": "CALC-02", "scope": "Maxi RICARDO_0009 egg", "required": "1 unit", "package": "12 units", "price_cad": "4.17", "consumed_formula": "1 / 12 * 4.17", "consumed_cost_cad": "0.35", "purchase_formula": "ceil(1 / 12) * 4.17", "purchase_cost_cad": "4.17", "status": "PASS"},
+    {"check_id": "CALC-03", "scope": "Super C RICARDO_0008 bell peppers", "required": "2 units", "package": "2 units", "price_cad": "5.99", "consumed_cost_cad": "5.99", "purchase_cost_cad": "5.99", "status": "PASS"},
+    {"check_id": "SHOP-01", "scope": "Super C SCENARIO_002 bell peppers", "source_sum": "1 + 1 + 1 = 3 units", "package_count": 2, "purchased": "4 units", "leftover": "1 unit", "purchase_cost_cad": "11.98", "known_savings_cad": "5.99", "status": "PASS"},
+    {"check_id": "SHOP-02", "scope": "Super C SCENARIO_001 bell peppers", "source_sum": "2 units", "package_count": 1, "purchased": "2 units", "leftover": "0 units", "purchase_cost_cad": "5.99", "status": "PASS"},
+    {"check_id": "SHOP-03", "scope": "Maxi SCENARIO_003 eggs", "source_sum": "1 unit", "package_count": 1, "purchased": "12 units", "leftover": "11 units", "purchase_cost_cad": "4.17", "status": "PASS"}
+  ],
+  "optimizer_checks": {
+    "status": "PASS",
+    "plan_ids": ["PLAN_CHEAPEST", "PLAN_LOWEST_UNCERTAINTY", "PLAN_BALANCED"],
+    "selected_recipe_ids": ["RICARDO_0002", "RICARDO_0006", "RICARDO_0009"],
+    "recipes_per_plan": 3,
+    "retailer_id": "RETAILER_SUPER_C",
+    "store_id": "STORE_SUPER_C_001",
+    "known_purchase_cost_cad": "16.15",
+    "normal_purchase_blocker_count": 19,
+    "blocker_penalty_cad_each": "10.00",
+    "uncertainty_penalty_cad": "190.00",
+    "optimization_cost_cad": "206.15",
+    "automatic_pantry_check_count": 7,
+    "conditional_pantry_check_count": 2,
+    "all_constraints_pass": true,
+    "hard_constraints_relaxed": false,
+    "solver_proved_optimal": true,
+    "repeated_solving_identical": true,
+    "same_plan_classification": "VALID_DATA_RESULT",
+    "same_plan_rationale": "Sparse blocker-heavy inputs make one feasible set dominate all configured modes; synthetic tests prove LOWEST_UNCERTAINTY and BALANCED have distinct behavior."
+  },
+  "counterfactual_checks": [
+    {"check_id": "CF-01", "description": "exclude selected RICARDO_0002", "status": "PASS", "result": "OPTIMAL", "selected_recipe_ids": ["RICARDO_0005", "RICARDO_0006", "RICARDO_0009"]},
+    {"check_id": "CF-02", "description": "maximum normal-purchase blockers 18", "status": "PASS", "result": "INFEASIBLE", "hard_constraints_relaxed": false},
+    {"check_id": "CF-03", "description": "maximum optimization budget CAD 1.00", "status": "PASS", "result": "INFEASIBLE", "hard_constraints_relaxed": false},
+    {"check_id": "CF-04", "description": "force red-wine recipe RICARDO_0005", "status": "PASS", "result": "OPTIMAL", "wine_status": "NO_PRODUCT_MATCH", "wine_purchase_cost": null, "wine_age_restricted": true},
+    {"check_id": "CF-05", "description": "pantry-heavy recipe penalty", "status": "PASS", "result": "penalty uses only normal-purchase blocker count; pantry checks add no penalty"},
+    {"check_id": "CF-06", "description": "equal candidates in forward and reverse order", "status": "PASS", "result": "R1, R2, R3 selected both times"}
+  ],
+  "defects_found": [],
+  "limitations": [
+    "Only 20 canonical ingredients and 41.04% canonical line coverage",
+    "Many unresolved normal-purchase blockers; all basket totals are partial",
+    "Strict unit incompatibilities remain blocked",
+    "Variable-weight package totals are unavailable and not inferred",
+    "Prices are point-in-time observations",
+    "Retail store context is an assumption and does not assert inventory",
+    "No compliant wine product or price",
+    "Conditional pantry state is not interactive",
+    "All three current objective modes select the same plan",
+    "No nutrition, carbon, guests, leftovers, pantry quantities, or calendar scheduling",
+    "No CI configuration",
+    "Isolated and partial known costs are not full checkout totals"
+  ],
+  "risks": [
+    "Users could misread partial diagnostic costs as complete grocery totals",
+    "Point-in-time retailer evidence can become stale",
+    "Blocker-heavy inputs can obscure meaningful objective trade-offs",
+    "Unknown pantry quantities can require additional purchases"
+  ],
+  "success_criteria": [
+    {"criterion": "recipe data imports deterministically", "met": true},
+    {"criterion": "ingredient quantities parse conservatively", "met": true},
+    {"criterion": "canonical matching is deterministic", "met": true},
+    {"criterion": "real retailer products and prices are represented", "met": true},
+    {"criterion": "ingredient-product mapping works", "met": true},
+    {"criterion": "safe recipe costs can be calculated", "met": true},
+    {"criterion": "multi-recipe needs can be merged", "met": true},
+    {"criterion": "pantry policy works", "met": true},
+    {"criterion": "OR-Tools selects plans under constraints", "met": true},
+    {"criterion": "uncertainty remains explicit", "met": true},
+    {"criterion": "outputs are explainable", "met": true},
+    {"criterion": "tests and audits are reproducible", "met": true}
+  ],
+  "go_no_go_decision": "CONDITIONAL_GO",
+  "decision_rationale": "The complete architecture and pipeline work deterministically with passing invariants, but low ingredient coverage and unresolved normal purchases prevent known costs from being presented as complete checkout totals.",
+  "required_follow_up": [
+    "Expand evidence-reviewed canonical and normal-purchase retail coverage before claiming complete costs",
+    "Add explicit variable-weight and compatible-unit policies without inventing quantities",
+    "Add interactive pantry state and quantity handling",
+    "Define retailer refresh and inventory-evidence behavior",
+    "Create a compliant regulated-product workflow before costing wine",
+    "Reassess objective differentiation after coverage improves",
+    "Configure CI in its own approved roadmap task"
+  ],
+  "invariants": {
+    "completed_epic_0_stages_have_passing_tests": true,
+    "all_current_audit_invariants_pass": true,
+    "source_lineage_intact": true,
+    "unknown_monetary_value_never_zero": true,
+    "pantry_costs_null": true,
+    "variable_weight_quantities_not_invented": true,
+    "red_wine_has_no_fabricated_product_or_price": true,
+    "or_tools_hard_constraints_not_relaxed": true,
+    "generated_results_deterministic": true,
+    "git_status_clean_before_validation_changes": true,
+    "p0_1_through_p0_23_done_after_success": true,
+    "epic_1_untouched": true
+  },
+  "findings": [
+    {"finding_id": "P0.23-F01", "severity": "MEDIUM", "area": "canonical coverage", "description": "Only 55 of 134 lines match the 20 canonical ingredients.", "evidence": "canonical_ingredient_coverage.json reports 41.04% coverage and 79 unmatched lines.", "impact": "Most normal-purchase requirements cannot be safely costed.", "recommendation": "Expand reviewed canonical coverage without weakening exact matching.", "blocking": false},
+    {"finding_id": "P0.23-F02", "severity": "MEDIUM", "area": "cost completeness", "description": "All generated baskets contain unresolved normal purchases.", "evidence": "Merged shopping outputs have no COMPLETE scenario; audits label totals partial.", "impact": "Known costs are not full checkout totals.", "recommendation": "Label costs partial until coverage materially improves.", "blocking": false},
+    {"finding_id": "P0.23-F03", "severity": "MEDIUM", "area": "retail evidence", "description": "Prices are point-in-time and store context does not prove inventory.", "evidence": "Retail pilot documentation and records preserve observation timestamps and explicitly disclaim availability.", "impact": "Displayed evidence can become stale and cannot promise purchasability.", "recommendation": "Add scoped refresh and availability workflows later.", "blocking": false},
+    {"finding_id": "P0.23-F04", "severity": "LOW", "area": "package costing", "description": "Strict unit incompatibilities and four variable-weight products block deterministic costs.", "evidence": "Costing and mapping audits preserve incompatible and variable-weight statuses with null totals.", "impact": "Some matched ingredients still cannot be costed.", "recommendation": "Add evidence-backed conversions or variable-weight handling; never infer quantities.", "blocking": false},
+    {"finding_id": "P0.23-F05", "severity": "LOW", "area": "pantry interaction", "description": "Conditional pantry state and quantities are not interactive.", "evidence": "All conditional checks remain PANTRY_STATE_UNKNOWN.", "impact": "Base totals may omit purchases the household needs.", "recommendation": "Collect explicit pantry state and quantity in future scoped work.", "blocking": false},
+    {"finding_id": "P0.23-F06", "severity": "LOW", "area": "optimizer objectives", "description": "All three current objectives select the same plan.", "evidence": "All production results select RICARDO_0002, RICARDO_0006, and RICARDO_0009; synthetic tests demonstrate distinct objective behavior.", "impact": "The pilot does not demonstrate useful alternative production plans.", "recommendation": "Re-evaluate after data coverage improves; do not force divergence.", "blocking": false},
+    {"finding_id": "P0.23-F07", "severity": "OBSERVATION", "area": "pilot scope", "description": "Nutrition, carbon, guests, leftovers, pantry quantities, calendar scheduling, and CI are absent.", "evidence": "Roadmap and optimizer documentation list these capabilities as future work.", "impact": "Epic 0 validates architecture, not the full product.", "recommendation": "Address only in separately approved roadmap tasks.", "blocking": false},
+    {"finding_id": "P0.23-F08", "severity": "OBSERVATION", "area": "regulated product", "description": "No compliant wine product or price exists.", "evidence": "Wine is an explicit age-restricted NO_PRODUCT_MATCH blocker with null cost.", "impact": "Wine recipes cannot have complete costs.", "recommendation": "Retain the blocker until lawful evidence and controls exist.", "blocking": false}
+  ]
+}
