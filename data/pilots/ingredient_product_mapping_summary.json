@@ -1,0 +1,160 @@
+{
+  "summary_version": "P0.19-1.0",
+  "canonical_ingredient_count": 20,
+  "retailer_count": 2,
+  "total_product_count": 40,
+  "total_mapping_count": 40,
+  "matched_mapping_count": 40,
+  "rejected_mapping_count": 0,
+  "costing_ready_mapping_count": 36,
+  "variable_weight_mapping_count": 4,
+  "missing_price_mapping_count": 0,
+  "canonical_coverage_by_retailer": {
+    "RETAILER_MAXI": {
+      "count": 19,
+      "canonical_ids": [
+        "INGREDIENT_001",
+        "INGREDIENT_002",
+        "INGREDIENT_003",
+        "INGREDIENT_004",
+        "INGREDIENT_005",
+        "INGREDIENT_006",
+        "INGREDIENT_007",
+        "INGREDIENT_008",
+        "INGREDIENT_010",
+        "INGREDIENT_011",
+        "INGREDIENT_012",
+        "INGREDIENT_013",
+        "INGREDIENT_014",
+        "INGREDIENT_015",
+        "INGREDIENT_016",
+        "INGREDIENT_017",
+        "INGREDIENT_018",
+        "INGREDIENT_019",
+        "INGREDIENT_020"
+      ]
+    },
+    "RETAILER_SUPER_C": {
+      "count": 19,
+      "canonical_ids": [
+        "INGREDIENT_001",
+        "INGREDIENT_002",
+        "INGREDIENT_003",
+        "INGREDIENT_004",
+        "INGREDIENT_005",
+        "INGREDIENT_006",
+        "INGREDIENT_007",
+        "INGREDIENT_008",
+        "INGREDIENT_010",
+        "INGREDIENT_011",
+        "INGREDIENT_012",
+        "INGREDIENT_013",
+        "INGREDIENT_014",
+        "INGREDIENT_015",
+        "INGREDIENT_016",
+        "INGREDIENT_017",
+        "INGREDIENT_018",
+        "INGREDIENT_019",
+        "INGREDIENT_020"
+      ]
+    }
+  },
+  "products_per_canonical_ingredient": [
+    {
+      "canonical_id": "INGREDIENT_001",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_002",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_003",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_004",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_005",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_006",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_007",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_008",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_009",
+      "product_count": 0
+    },
+    {
+      "canonical_id": "INGREDIENT_010",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_011",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_012",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_013",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_014",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_015",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_016",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_017",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_018",
+      "product_count": 4
+    },
+    {
+      "canonical_id": "INGREDIENT_019",
+      "product_count": 2
+    },
+    {
+      "canonical_id": "INGREDIENT_020",
+      "product_count": 2
+    }
+  ],
+  "unmapped_canonical_ingredients": [
+    {
+      "canonical_id": "INGREDIENT_009",
+      "canonical_name_en": "red wine"
+    }
+  ],
+  "duplicate_product_assignments": [],
+  "warnings": [
+    "Variable-weight products remain matched but are not eligible for deterministic package costing."
+  ],
+  "invariants": {
+    "all_products_evaluated_once": true,
+    "no_product_assigned_multiple_times": true,
+    "red_wine_unmapped": true,
+    "deterministic_ordering": true
+  }
+}
