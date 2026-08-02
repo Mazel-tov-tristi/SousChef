@@ -10,6 +10,8 @@ CI installs Python 3.12 with the official `actions/setup-python` action and enab
 ortools==9.14.6206
 fastapi>=0.139,<0.140
 pydantic-settings>=2.14,<3
+psycopg[binary]>=3.3,<4
+sqlalchemy>=2.0.51,<2.1
 uvicorn>=0.52,<0.53
 pytest>=8,<9
 httpx>=0.28,<1
@@ -23,6 +25,7 @@ The workflow shows the installed Python and OR-Tools versions, then runs:
 
 ```bash
 python -m compileall -q app scripts
+python -m pytest scripts/tests/test_postgresql_foundation.py -m postgresql -rs
 python -m pytest
 python scripts/audit_parsed_ingredients.py
 python scripts/audit_canonical_ingredient_coverage.py
@@ -45,7 +48,7 @@ The final shell check fails on tracked differences or unexpected untracked files
 
 Tests and audits use committed local inputs. CI does not run recipe importers, retailer requests, or any live recipe or retail data collection. It also does not run standalone generators: although current generated outputs are documented as deterministic, the required audits already exercise the relevant committed outputs and the final worktree check guards byte stability. Adding all generators would duplicate work and could broaden CI beyond offline verification.
 
-Dependency and action downloads are the only network activity expected. CI uses only official GitHub actions and requires no secrets, services, write permissions, artifact publishing, containers, or deployment access.
+Dependency and action downloads plus the job-local PostgreSQL integration connection are the only network activity expected. CI uses only official GitHub actions, a PostgreSQL 18 service container with test-only credentials, and requires no secrets, write permissions, artifact publishing, or deployment access.
 
 ## Local equivalent
 
@@ -55,7 +58,7 @@ From the repository root on the current Windows development machine:
 $python = "$env:LocalAppData\Programs\Python\Python312\python.exe"
 $git = "C:\Program Files\Git\cmd\git.exe"
 
-& $python -m pip install "fastapi>=0.139,<0.140" "httpx>=0.28,<1" "ortools==9.14.6206" "pydantic-settings>=2.14,<3" "pytest>=8,<9" "uvicorn>=0.52,<0.53"
+& $python -m pip install "fastapi>=0.139,<0.140" "httpx>=0.28,<1" "ortools==9.14.6206" "pydantic-settings>=2.14,<3" "psycopg[binary]>=3.3,<4" "pytest>=8,<9" "sqlalchemy>=2.0.51,<2.1" "uvicorn>=0.52,<0.53"
 & $python --version
 & $python -c "import ortools; print(""OR-Tools "" + ortools.__version__)"
 & $python -m compileall -q app scripts

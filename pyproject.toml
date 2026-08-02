@@ -7,8 +7,15 @@ dependencies = [
     "fastapi>=0.139,<0.140",
     "ortools==9.14.6206",
     "pydantic-settings>=2.14,<3",
+    "psycopg[binary]>=3.3,<4",
+    "sqlalchemy>=2.0.51,<2.1",
     "uvicorn>=0.52,<0.53",
 ]
 
 [project.optional-dependencies]
 test = ["httpx>=0.28,<1", "pytest>=8,<9"]
+
+[tool.pytest.ini_options]
+markers = [
+    "postgresql: requires the explicitly configured real PostgreSQL test service",
+]

@@ -38,9 +38,9 @@ The single API prefix is `/api/v1`, and the project API version is `1`. Interact
 ## Health endpoints
 
 - `GET /api/v1/health` is application liveness and returns `{"status":"ok","service":"SousChef API","version":"1"}`.
-- `GET /api/v1/health/ready` is readiness and returns only the current application check: `{"status":"ready","checks":{"application":"ok"}}`.
+- `GET /api/v1/health/ready` is readiness. P1.2 extended it with a controlled PostgreSQL check and HTTP 503 behavior when the database is unavailable.
 
-Both endpoints use explicit Pydantic response models and deterministic responses without timestamps, paths, environment details, or dependency versions. Readiness intentionally makes no database, retailer, price, or optimizer claim.
+Both endpoints use explicit Pydantic response models and deterministic responses without timestamps, paths, environment details, or dependency versions. Readiness makes no retailer, price, or optimizer claim.
 
 ## Local operation
 
@@ -62,4 +62,4 @@ The repository still cannot be installed with `pip install ".[test]"` because se
 
 ## Current limitations and deferred work
 
-This task supplies only the HTTP application foundation. It exposes no recipes, ingredients, products, prices, shopping lists, pantry state, optimizer behavior, database access, authentication, CORS, frontend integration, deployment, logging platform, or background jobs. PostgreSQL and every later Epic 1 capability remain separate TODO tasks. Production workflow expansion remains P1.10; P1.1 only extends the existing minimal CI dependency and compilation coverage.
+P1.1 supplies only the HTTP application foundation. It exposes no recipes, ingredients, products, prices, shopping lists, pantry state, optimizer behavior, authentication, CORS, frontend integration, deployment, logging platform, or background jobs. P1.2 subsequently adds PostgreSQL connectivity without domain APIs or schema. Production workflow expansion remains P1.10.

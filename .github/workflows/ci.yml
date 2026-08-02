@@ -14,6 +14,24 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      SOUSCHEF_DATABASE_URL: postgresql+psycopg://souschef_test:souschef_test@localhost:5432/souschef_test
+      SOUSCHEF_TEST_DATABASE_URL: postgresql+psycopg://souschef_test:souschef_test@localhost:5432/souschef_test
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: souschef_test
+          POSTGRES_USER: souschef_test
+          POSTGRES_PASSWORD: souschef_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U souschef_test -d souschef_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Check out repository
@@ -33,7 +51,9 @@ jobs:
           "httpx>=0.28,<1"
           "ortools==9.14.6206"
           "pydantic-settings>=2.14,<3"
+          "psycopg[binary]>=3.3,<4"
           "pytest>=8,<9"
+          "sqlalchemy>=2.0.51,<2.1"
           "uvicorn>=0.52,<0.53"
 
       - name: Show installed versions
@@ -43,6 +63,9 @@ jobs:
 
       - name: Compile Python modules
         run: python -m compileall -q app scripts
+
+      - name: Verify real PostgreSQL integration
+        run: python -m pytest scripts/tests/test_postgresql_foundation.py -m postgresql -rs
 
       - name: Run complete test suite
         run: python -m pytest

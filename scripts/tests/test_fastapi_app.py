@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-from pydantic import ValidationError
+from pydantic import SecretStr, ValidationError
 
 from app.config import Settings
 from app.main import app, create_app
@@ -23,7 +23,10 @@ PROTECTED_PATHS = (
     ROOT / "data/reference/pantry_policy.json",
 )
 EXPECTED_HEALTH = {"status": "ok", "service": "SousChef API", "version": "1"}
-EXPECTED_READY = {"status": "ready", "checks": {"application": "ok"}}
+EXPECTED_NOT_READY = {
+    "status": "not_ready",
+    "checks": {"application": "ok", "database": "unavailable"},
+}
 
 
 def protected_hashes() -> dict[Path, str]:
@@ -58,6 +61,14 @@ def test_settings_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
         "debug": False,
         "api_prefix": "/api/v1",
         "api_version": "1",
+        "database_url": SecretStr(
+            "postgresql+psycopg://souschef:souschef@localhost:5432/souschef"
+        ),
+        "database_echo": False,
+        "database_pool_size": 5,
+        "database_max_overflow": 10,
+        "database_pool_timeout_seconds": 30.0,
+        "database_connect_timeout_seconds": 5,
     }
 
 
@@ -87,11 +98,13 @@ def test_api_prefix_and_health_response(client: TestClient) -> None:
     assert client.get("/health").status_code == 404
 
 
-def test_readiness_reports_only_application(client: TestClient) -> None:
+def test_readiness_reports_database_unavailable_without_postgresql(
+    client: TestClient,
+) -> None:
     response = client.get("/api/v1/health/ready")
-    assert response.status_code == 200
+    assert response.status_code == 503
     assert response.headers["content-type"] == "application/json"
-    assert response.json() == EXPECTED_READY
+    assert response.json() == EXPECTED_NOT_READY
 
 
 def test_unknown_route_uses_standard_404(client: TestClient) -> None:
