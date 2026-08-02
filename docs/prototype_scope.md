@@ -25,7 +25,7 @@ Docker cannot block the local prototype. Structured logging is required before r
 
 ## Offline demo scenario
 
-Using committed Ricardo and Maxi evidence, the demo loads a bounded recipe set and retailer catalogue, selects recipes, applies explicit pantry availability, matches purchasable ingredients to products, computes package-aware prices, generates one plan and retailer-grouped shopping list, and renders totals and unresolved blockers. It performs no network requests and never represents fixture data as fresh live data.
+Using committed Ricardo, Maxi, and Super C evidence, the demo loads a bounded recipe set and retailer catalogue, selects recipes, applies explicit pantry availability, matches purchasable ingredients to products, computes package-aware prices, generates one plan and retailer-grouped shopping list, and renders totals and unresolved blockers. It performs no network requests and never represents fixture data as fresh live data.
 
 ## Completion definition
 
@@ -42,3 +42,7 @@ Ralph reads the durable current task, performs one official task per fresh itera
 ## Network approval gate
 
 `LIVE_NETWORK_ACQUISITION = NOT_APPROVED`. Ralph may run fixture-only work but may not make public HTTP requests, refresh fixtures, scrape sources, use authentication/cookies, or bypass controls. A genuine need for live evidence is recorded exactly; the task remains TODO or BLOCKED, `stop.md` is created, and the queue stops.
+
+## PT3 retailer comparison decision
+
+PT3 keeps Super C in the minimum offline comparison because PT2 did not prove Maxi alone credible. Maxi has 1 recipe with any costed normal-purchase line and 98 normal-purchase blockers; Super C has 6 recipes with costed lines and 93 normal-purchase blockers. Both retailers still have zero complete recipe costs, so PT3 declares no cheaper retailer and makes no application behavior change. Broader retailer comparison remains POST_PROTOTYPE.

@@ -1,0 +1,25 @@
+{
+  "audit_version": "PT3-1.0",
+  "decision": "BUILD_MINIMUM_SUPER_C_COMPARISON",
+  "retailers_in_minimum_offline_comparison": [
+    "RETAILER_MAXI",
+    "RETAILER_SUPER_C"
+  ],
+  "maxi_recipes_with_costed_lines": 1,
+  "super_c_recipes_with_costed_lines": 6,
+  "maxi_normal_purchase_blockers": 98,
+  "super_c_normal_purchase_blockers": 93,
+  "invariants": {
+    "pt2_gate_prevents_skip": true,
+    "decision_builds_minimum_super_c_comparison": true,
+    "fixture_only_no_live_acquisition": true,
+    "reuses_p0_super_c_twenty_price_pilot": true,
+    "maxi_and_super_c_share_canonical_coverage": true,
+    "super_c_adds_recipe_cost_coverage": true,
+    "missing_data_exposed_honestly": true,
+    "no_retailer_winner_declared": true,
+    "no_application_behavior_changed": true,
+    "broader_comparison_deferred": true
+  },
+  "all_invariants_pass": true
+}

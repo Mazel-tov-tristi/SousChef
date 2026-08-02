@@ -1,0 +1,131 @@
+{
+  "comparison_version": "PT3-1.0",
+  "network_policy": "LIVE_NETWORK_ACQUISITION_NOT_APPROVED_FIXTURE_ONLY",
+  "decision": "BUILD_MINIMUM_SUPER_C_COMPARISON",
+  "decision_rationale": {
+    "pt2_maxi_alone_credible_for_skip": false,
+    "pt2_credibility_decision": "Maxi alone is not credible enough to skip PT3; keep the Super C comparison decision eligible.",
+    "measurable_reason": "PT2 found zero complete Maxi recipe costs, one recipe with any costed normal-purchase line, and explicit blockers in the prototype subset; PT3 therefore keeps a fixture-backed Super C comparison."
+  },
+  "retailer_product_price_coverage": {
+    "maxi_product_count": 20,
+    "super_c_product_count": 20,
+    "shared_canonical_ingredient_count": 19,
+    "maxi_only_canonical_ingredients": [],
+    "super_c_only_canonical_ingredients": [],
+    "direct_comparison_pair_count": 5,
+    "similar_comparison_pair_count": 14,
+    "non_comparable_pair_count": 1,
+    "super_c_price_observation_count": 20,
+    "comparison_warnings": [
+      "This report validates structure only and does not declare a cheaper retailer.",
+      "Canonical identity and EXACT_TYPE classification do not establish automatic product equivalence.",
+      "Package sizes, brands, formulations, variable weights, store context, and observation times can differ.",
+      "The garam masala evidence comes from a Metro-operated public catalog page and is medium confidence."
+    ]
+  },
+  "recipe_cost_coverage": {
+    "maxi": {
+      "retailer_id": "RETAILER_MAXI",
+      "recipe_count": 10,
+      "complete_recipe_count": 0,
+      "partial_recipe_count": 1,
+      "blocked_recipe_count": 9,
+      "recipes_with_costed_lines_count": 1,
+      "costed_normal_purchase_line_count": 1,
+      "normal_purchase_blocker_count": 98,
+      "purchase_cost_total_cents": 417,
+      "recipes_with_costed_lines": [
+        {
+          "recipe_id": "RICARDO_0009",
+          "status": "PARTIAL",
+          "costed_normal_purchase_line_count": 1,
+          "normal_purchase_blocker_count": 6,
+          "purchase_cost_cents": 417
+        }
+      ],
+      "blocker_frequency": {
+        "INCOMPATIBLE_UNIT": 19,
+        "MISSING_QUANTITY": 2,
+        "NO_CANONICAL_MATCH": 73,
+        "NO_PRODUCT_MATCH": 2,
+        "VARIABLE_WEIGHT": 2
+      }
+    },
+    "super_c": {
+      "retailer_id": "RETAILER_SUPER_C",
+      "recipe_count": 10,
+      "complete_recipe_count": 0,
+      "partial_recipe_count": 6,
+      "blocked_recipe_count": 4,
+      "recipes_with_costed_lines_count": 6,
+      "costed_normal_purchase_line_count": 6,
+      "normal_purchase_blocker_count": 93,
+      "purchase_cost_total_cents": 3412,
+      "recipes_with_costed_lines": [
+        {
+          "recipe_id": "RICARDO_0001",
+          "status": "PARTIAL",
+          "costed_normal_purchase_line_count": 1,
+          "normal_purchase_blocker_count": 9,
+          "purchase_cost_cents": 599
+        },
+        {
+          "recipe_id": "RICARDO_0002",
+          "status": "PARTIAL",
+          "costed_normal_purchase_line_count": 1,
+          "normal_purchase_blocker_count": 6,
+          "purchase_cost_cents": 599
+        },
+        {
+          "recipe_id": "RICARDO_0006",
+          "status": "PARTIAL",
+          "costed_normal_purchase_line_count": 1,
+          "normal_purchase_blocker_count": 7,
+          "purchase_cost_cents": 599
+        },
+        {
+          "recipe_id": "RICARDO_0008",
+          "status": "PARTIAL",
+          "costed_normal_purchase_line_count": 1,
+          "normal_purchase_blocker_count": 8,
+          "purchase_cost_cents": 599
+        },
+        {
+          "recipe_id": "RICARDO_0009",
+          "status": "PARTIAL",
+          "costed_normal_purchase_line_count": 1,
+          "normal_purchase_blocker_count": 6,
+          "purchase_cost_cents": 417
+        },
+        {
+          "recipe_id": "RICARDO_0010",
+          "status": "PARTIAL",
+          "costed_normal_purchase_line_count": 1,
+          "normal_purchase_blocker_count": 11,
+          "purchase_cost_cents": 599
+        }
+      ],
+      "blocker_frequency": {
+        "INCOMPATIBLE_UNIT": 8,
+        "MISSING_QUANTITY": 2,
+        "NO_CANONICAL_MATCH": 73,
+        "NO_PRODUCT_MATCH": 2,
+        "VARIABLE_WEIGHT": 8
+      }
+    },
+    "complete_recipe_count_across_retailers": 0,
+    "partial_recipe_count_across_retailers": 7,
+    "diagnostic_totals_warning": "Partial coverage and non-equivalent products make retailer totals unsuitable for declaring a winner."
+  },
+  "prototype_scope_decision": {
+    "retailers_in_minimum_offline_comparison": [
+      "RETAILER_MAXI",
+      "RETAILER_SUPER_C"
+    ],
+    "application_behavior_changed": false,
+    "broader_retailer_comparison_scope": "POST_PROTOTYPE",
+    "winner_declared": false,
+    "fresh_live_evidence_required": false
+  }
+}

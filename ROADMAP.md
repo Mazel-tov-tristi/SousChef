@@ -12,8 +12,8 @@ Critical path: **minimum acquisition → minimal persistence → matching and pr
   - Reuses DONE P2.1–P2.4: contracts, generic extractor, Ricardo adapter, and reviewed offline fixture corpus. PT1 completed the remaining offline orchestration proof without duplicating that work; live freshness evidence remains deferred because `LIVE_NETWORK_ACQUISITION = NOT_APPROVED`.
 - PT2 Build minimum viable Maxi catalogue and prices — DONE
   - Reuses DONE Epic 0 Maxi configuration, 20-price pilot, matching, costing, and shopping-list evidence. PT2 projects the existing Maxi pilot into an offline prototype catalogue with integer-cent prices, package/provenance context, explicit recipe blockers, and a deterministic credibility audit. Maxi alone is not credible enough to skip PT3 because there are no complete Maxi recipe costs.
-- PT3 Decide whether optional Super C comparison is needed — TODO — PROTOTYPE_REQUIRED
-  - May record `SKIPPED_POST_PROTOTYPE` when Maxi alone meets the documented credibility test; otherwise builds only a fixture-backed comparison. Reuses DONE Epic 0 Super C evidence.
+- PT3 Decide whether optional Super C comparison is needed — DONE
+  - PT2 did not meet the deterministic Maxi-alone credibility test, so PT3 keeps a minimum fixture-backed Super C comparison. It reuses DONE P0.16/P0.18 evidence, declares no cheaper retailer because both retailers still have zero complete recipe costs, and defers broader retailer comparison to POST_PROTOTYPE.
 - PT4 Add shared bounded HTTP policy and structured logging — TODO — PROTOTYPE_REQUIRED
   - Absorbs P1.5 and the bounded subset of P2.12. Required before repeated or production-like live acquisition; fixture-only tasks may proceed first.
 - PT5 Build offline end-to-end acquisition command — TODO — PROTOTYPE_REQUIRED
