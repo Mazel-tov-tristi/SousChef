@@ -8,7 +8,11 @@ CI installs Python 3.12 with the official `actions/setup-python` action and enab
 
 ```text
 ortools==9.14.6206
+fastapi>=0.139,<0.140
+pydantic-settings>=2.14,<3
+uvicorn>=0.52,<0.53
 pytest>=8,<9
+httpx>=0.28,<1
 ```
 
 The repository cannot currently be installed with `pip install ".[test]"`: setuptools rejects the flat layout because `data`, `backend`, and `frontend` are discovered as multiple top-level packages. P0.8 does not restructure the repository solely to enable editable or wheel installation. CI therefore uses the supported fallback of installing the requirement specifications directly from `pyproject.toml`.
@@ -18,7 +22,7 @@ The repository cannot currently be installed with `pip install ".[test]"`: setup
 The workflow shows the installed Python and OR-Tools versions, then runs:
 
 ```bash
-python -m compileall -q scripts
+python -m compileall -q app scripts
 python -m pytest
 python scripts/audit_parsed_ingredients.py
 python scripts/audit_canonical_ingredient_coverage.py
@@ -51,10 +55,10 @@ From the repository root on the current Windows development machine:
 $python = "$env:LocalAppData\Programs\Python\Python312\python.exe"
 $git = "C:\Program Files\Git\cmd\git.exe"
 
-& $python -m pip install "ortools==9.14.6206" "pytest>=8,<9"
+& $python -m pip install "fastapi>=0.139,<0.140" "httpx>=0.28,<1" "ortools==9.14.6206" "pydantic-settings>=2.14,<3" "pytest>=8,<9" "uvicorn>=0.52,<0.53"
 & $python --version
 & $python -c "import ortools; print(""OR-Tools "" + ortools.__version__)"
-& $python -m compileall -q scripts
+& $python -m compileall -q app scripts
 & $python -m pytest
 & $python scripts/audit_parsed_ingredients.py
 & $python scripts/audit_canonical_ingredient_coverage.py
@@ -69,6 +73,6 @@ $git = "C:\Program Files\Git\cmd\git.exe"
 & $git status --porcelain
 ```
 
-The current limitation is that this baseline verifies only the Python pilot on one Linux runner and one Python version. P0.8 does not validate future services or production packaging.
+The current limitation is that this baseline verifies the Python pilot and P1.1 FastAPI foundation on one Linux runner and one Python version. It does not validate future services or production packaging.
 
 P0.8 provides minimal repository verification for the pilot foundation. Future P1.10 GitHub Actions work remains TODO and may expand production workflows for the infrastructure and application stack; this baseline does not start or complete P1.10.

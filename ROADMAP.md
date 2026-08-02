@@ -99,7 +99,10 @@ Goal: Production-ready foundation.
 
 Tasks
 
-P1.1 FastAPI
+P1.1 FastAPI — DONE
+
+Foundation note: P1.1 provides the versioned FastAPI application, typed settings,
+and dependency-free health endpoints. Database and domain APIs remain TODO.
 
 P1.2 PostgreSQL
 
