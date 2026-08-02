@@ -1,0 +1,151 @@
+{
+  "audit_version": "P0.20-1.0",
+  "recipe_count": 10,
+  "retailer_count": 2,
+  "retailer_recipe_result_count": 20,
+  "complete_count": 0,
+  "partial_count": 17,
+  "blocked_count": 3,
+  "total_ingredient_lines": 268,
+  "costed_line_count": 27,
+  "no_canonical_match_count": 158,
+  "no_product_match_count": 4,
+  "variable_weight_count": 10,
+  "incompatible_unit_count": 61,
+  "missing_quantity_count": 6,
+  "missing_price_count": 0,
+  "optional_excluded_count": 2,
+  "ambiguous_source_count": 0,
+  "consumed_cost_total_by_retailer": {
+    "RETAILER_MAXI": "3.73",
+    "RETAILER_SUPER_C": "23.69"
+  },
+  "purchase_cost_total_by_retailer": {
+    "RETAILER_MAXI": "71.39",
+    "RETAILER_SUPER_C": "130.04"
+  },
+  "recipes_with_cost_per_serving": 17,
+  "selected_product_frequency": {
+    "MAXI_PRODUCT_001": 5,
+    "MAXI_PRODUCT_006": 2,
+    "MAXI_PRODUCT_009": 2,
+    "MAXI_PRODUCT_016": 1,
+    "MAXI_PRODUCT_017": 2,
+    "SUPER_C_PRODUCT_001": 5,
+    "SUPER_C_PRODUCT_003": 5,
+    "SUPER_C_PRODUCT_006": 2,
+    "SUPER_C_PRODUCT_009": 2,
+    "SUPER_C_PRODUCT_016": 1,
+    "SUPER_C_PRODUCT_017": 2
+  },
+  "blocker_frequency": {
+    "INCOMPATIBLE_UNIT": 61,
+    "MISSING_QUANTITY": 6,
+    "NO_CANONICAL_MATCH": 158,
+    "NO_PRODUCT_MATCH": 4,
+    "VARIABLE_WEIGHT": 10
+  },
+  "source_dataset_checks": [
+    {
+      "path": "data/pilots/parsed_ingredients/RICARDO_0001.json",
+      "sha256": "38071ded80915b907019c9f2d1c019b8b518434553095045de2db0b3facfb883"
+    },
+    {
+      "path": "data/pilots/parsed_ingredients/RICARDO_0002.json",
+      "sha256": "10388ff7e7225d0280bcf45c2ba75cbf8a89e16971357d1ccbba810cd9a86c31"
+    },
+    {
+      "path": "data/pilots/parsed_ingredients/RICARDO_0003.json",
+      "sha256": "b37b6362634f8c1335fd7daefefbad9fc5fea54072a732a3f001d29be7c57317"
+    },
+    {
+      "path": "data/pilots/parsed_ingredients/RICARDO_0004.json",
+      "sha256": "a8475d4fe948ff26278c489772b06353c38b0b075662d0ebff4bac20519da6cf"
+    },
+    {
+      "path": "data/pilots/parsed_ingredients/RICARDO_0005.json",
+      "sha256": "31b295699508484f472d0c53dee647a88230a334e871ceecf5b4944c143f48f3"
+    },
+    {
+      "path": "data/pilots/parsed_ingredients/RICARDO_0006.json",
+      "sha256": "3094ff80de3b5666fec62c0fa4601dcb80589b1525d270ef83f7988b69000ac3"
+    },
+    {
+      "path": "data/pilots/parsed_ingredients/RICARDO_0007.json",
+      "sha256": "018457f093e8e6bdb912223783423eba13ce74d2fe1ca14eaf0721666c440f6e"
+    },
+    {
+      "path": "data/pilots/parsed_ingredients/RICARDO_0008.json",
+      "sha256": "a363518574b784c877f34209011426ec00cd379bcd0db4fa433c39f7e18ef653"
+    },
+    {
+      "path": "data/pilots/parsed_ingredients/RICARDO_0009.json",
+      "sha256": "29d67ed3740c8cb760753d953318ed2c0eb864ff201f4da34455f48a1aaf2706"
+    },
+    {
+      "path": "data/pilots/parsed_ingredients/RICARDO_0010.json",
+      "sha256": "b5478808a9780406915227fe0f9b571cb9fd360982caab1a29fcaf607a30880b"
+    },
+    {
+      "path": "data/pilots/canonical_ingredient_mappings.json",
+      "sha256": "c243281d4c26452344e5cd2b76a4d42bd77d8a9cfe2ff2e2719c67a86bfe3467"
+    },
+    {
+      "path": "data/pilots/maxi_ingredient_product_mappings.json",
+      "sha256": "30c5a7723687fc88984ebf41d07b2060c812c8e6e79fae6a52b9a8571861803f"
+    },
+    {
+      "path": "data/pilots/super_c_ingredient_product_mappings.json",
+      "sha256": "26bff69ef23bd3e63c3060bdc48cb559744368ac07007ca314336f2e507066ab"
+    },
+    {
+      "path": "data/products/maxi_pilot_products.json",
+      "sha256": "f8eba53b656c248aedf16980fdffc35f4eba11f4df47fa5fb20c523d8bc8462e"
+    },
+    {
+      "path": "data/products/super_c_pilot_products.json",
+      "sha256": "5d3acd9969d9344d87cb022425479c1eb1c825d3d171f345fe97d45cb0b3398a"
+    },
+    {
+      "path": "data/prices/maxi_pilot_prices.json",
+      "sha256": "b3b599d5d2d86c1d0ba502f362ede537cef0ad28ab7eb762702c5bcb9c46beb9"
+    },
+    {
+      "path": "data/prices/super_c_pilot_prices.json",
+      "sha256": "4859429310c8caa7bf41a179349ef513c9d905f9d67b76d20e639bda001d1c54"
+    },
+    {
+      "path": "data/reference/canonical_ingredients.json",
+      "sha256": "bee4b22a7f853ad2045f36b609eb572b5af0fa9396c4c99741d1b74701ba81cd"
+    }
+  ],
+  "invariants": {
+    "exactly_10_recipes": true,
+    "exactly_2_retailers": true,
+    "exactly_20_retailer_recipe_results": true,
+    "all_134_lines_evaluated_per_retailer": true,
+    "exactly_268_ingredient_records": true,
+    "every_recipe_id_exists": true,
+    "every_selected_product_exists": true,
+    "every_selected_price_exists": true,
+    "selected_product_correct_retailer": true,
+    "selected_product_canonical_matches": true,
+    "costed_units_compatible": true,
+    "costed_required_quantity_positive": true,
+    "costed_package_quantity_positive": true,
+    "costed_price_positive": true,
+    "consumed_not_above_purchase": true,
+    "packages_required_positive_integer": true,
+    "purchase_multiplication_exact": true,
+    "variable_weight_totals_not_invented": true,
+    "optional_excluded_from_base": true,
+    "non_costed_not_zero": true,
+    "recipe_totals_equal_costed_sums": true,
+    "monetary_values_two_places": true,
+    "generated_ordering_deterministic": true,
+    "regeneration_byte_identical": true,
+    "source_files_unchanged_during_audit": true
+  },
+  "all_invariants_pass": true,
+  "diagnostic_totals_warning": "Partial coverage and non-equivalent products make retailer totals unsuitable for declaring a winner."
+}

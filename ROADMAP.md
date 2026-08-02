@@ -71,7 +71,7 @@ P0.18 Import 20 Super C prices — DONE
 
 P0.19 Match ingredients to products — DONE
 
-P0.20 Compute recipe cost — TODO
+P0.20 Compute recipe cost — DONE
 
 P0.21 Merge shopping list — TODO
 

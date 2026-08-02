@@ -1,0 +1,17 @@
+{
+  "rules_version": "P0.20-1.0",
+  "currency": "CAD",
+  "cost_concepts": {
+    "CONSUMED_COST": "required_quantity / package_quantity * current_package_price",
+    "PURCHASE_COST": "ceiling(required_quantity / package_quantity) * current_package_price"
+  },
+  "recipe_statuses": ["COMPLETE", "PARTIAL", "BLOCKED", "NOT_APPLICABLE", "INVALID"],
+  "ingredient_statuses": ["COSTED", "NO_CANONICAL_MATCH", "NO_PRODUCT_MATCH", "VARIABLE_WEIGHT", "INCOMPATIBLE_UNIT", "MISSING_QUANTITY", "MISSING_PRICE", "OPTIONAL_EXCLUDED", "AMBIGUOUS_SOURCE", "INVALID"],
+  "retailer_statuses": ["COMPLETE", "PARTIAL", "BLOCKED"],
+  "compatible_units": [["gram", "g"], ["millilitre", "ml"], ["unit", "unit"]],
+  "selection_priority": ["costing_ready", "compatible_normalized_package_unit", "lowest_required_purchase_cost", "lowest_consumed_cost", "pilot_product_id_lexical"],
+  "rounding": {"mode": "ROUND_HALF_UP", "monetary_places": 2, "diagnostic_ratio_places": 6},
+  "optional_policy": "Exclude from base totals; retain and cost separately when safe.",
+  "variable_weight_policy": "Never infer a fixed package total or deterministic purchase cost.",
+  "leftover_policy": "No reuse between isolated recipes."
+}
