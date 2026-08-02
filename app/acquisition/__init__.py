@@ -26,6 +26,10 @@ from app.acquisition.protocols import (
     RetailerSourceAdapter,
     SnapshotStore,
 )
+from app.acquisition.recipe_structured_data import (
+    extract_recipe_structured_data,
+    extract_recipe_structured_data_from_file,
+)
 from app.acquisition.serialization import (
     canonical_json,
     canonical_payload_hash,
@@ -57,6 +61,8 @@ __all__ = [
     "StorePayload",
     "canonical_json",
     "canonical_payload_hash",
+    "extract_recipe_structured_data",
+    "extract_recipe_structured_data_from_file",
     "json_structure_hash",
     "raw_content_hash",
 ]

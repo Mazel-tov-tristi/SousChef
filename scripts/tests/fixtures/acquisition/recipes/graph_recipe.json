@@ -1,0 +1,11 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "WebPage", "name": "Fixture page"},
+    {
+      "@type": "Recipe",
+      "name": "Graph Fixture Salad",
+      "recipeIngredient": ["1 cucumber", "1 tbsp vinegar"]
+    }
+  ]
+}

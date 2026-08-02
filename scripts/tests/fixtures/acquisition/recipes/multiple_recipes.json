@@ -1,0 +1,16 @@
+[
+  {
+    "@type": "Recipe",
+    "url": "https://example.com/recipes/first-fixture",
+    "name": "First Fixture",
+    "recipeIngredient": ["1 cup beans"]
+  },
+  {
+    "@type": "Recipe",
+    "url": "https://example.com/recipes/second-fixture",
+    "name": "Second Fixture",
+    "recipeIngredient": ["1 cup beans"],
+    "recipeYield": "4 servings",
+    "prepTime": "PT5M"
+  }
+]

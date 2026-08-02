@@ -140,7 +140,11 @@ Architecture note: Typed contracts, fixture/live boundaries, provenance,
 deterministic hashing, snapshot metadata, and compliance rules now define the
 foundation for later source adapters.
 
-P2.2 Build generic recipe structured-data extractor — TODO
+P2.2 Build generic recipe structured-data extractor — DONE
+
+Extractor note: Generic fixture-only schema.org Recipe JSON-LD extraction now
+supports HTML, raw JSON-LD objects and arrays, @graph containers, deterministic
+candidate selection, stable IDs, controlled statuses, and no-network execution.
 
 P2.3 Build Ricardo recipe adapter — TODO
 

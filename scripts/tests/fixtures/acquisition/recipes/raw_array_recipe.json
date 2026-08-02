@@ -1,0 +1,4 @@
+[
+  {"@type": "WebSite", "name": "Example"},
+  {"@type": "Recipe", "name": "Raw Array Fixture", "recipeIngredient": ["1 cup peas"]}
+]

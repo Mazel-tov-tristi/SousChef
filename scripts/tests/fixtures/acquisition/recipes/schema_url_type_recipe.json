@@ -1,0 +1,5 @@
+{
+  "@type": "https://schema.org/Recipe",
+  "name": "Schema URL Fixture",
+  "recipeIngredient": ["1 cup rice"]
+}
