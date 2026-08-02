@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install test dependencies
+        run: python -m pip install "ortools==9.14.6206" "pytest>=8,<9"
+
+      - name: Show installed versions
+        run: |
+          python --version
+          python -c "import ortools; print(f'OR-Tools {ortools.__version__}')"
+
+      - name: Compile Python modules
+        run: python -m compileall -q scripts
+
+      - name: Run complete test suite
+        run: python -m pytest
+
+      - name: Run pilot audits
+        run: |
+          python scripts/audit_parsed_ingredients.py
+          python scripts/audit_canonical_ingredient_coverage.py
+          python scripts/audit_maxi_pilot_prices.py
+          python scripts/audit_super_c_pilot_prices.py
+          python scripts/audit_ingredient_product_mappings.py
+          python scripts/audit_pilot_recipe_costs.py
+          python scripts/audit_pilot_shopping_lists.py
+          python scripts/audit_pilot_meal_plans.py
+
+      - name: Confirm worktree integrity
+        run: |
+          git diff --check
+          git diff --exit-code
+          status="$(git status --porcelain)"
+          if [ -n "$status" ]; then
+            printf '%s\n' "$status"
+            echo "Verification created unexpected files or worktree changes."
+            exit 1
+          fi

@@ -47,7 +47,10 @@ P0.6 Add DECISIONS.md — DONE
 
 P0.7 Configure Git — DONE
 
-P0.8 Configure CI — TODO
+P0.8 Configure CI — DONE
+
+CI note: P0.8 provides the minimal pilot verification baseline. Production
+workflow expansion remains TODO under P1.10 GitHub Actions.
 
 P0.9 Select 10 Ricardo recipes — DONE
 
