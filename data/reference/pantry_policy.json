@@ -1,0 +1,42 @@
+{
+  "policy_version": "1.0",
+  "automatic_pantry_check": {
+    "canonical_categories": ["SEASONING"],
+    "canonical_ids": [
+      "INGREDIENT_001",
+      "INGREDIENT_004",
+      "INGREDIENT_007",
+      "INGREDIENT_008",
+      "INGREDIENT_010",
+      "INGREDIENT_011",
+      "INGREDIENT_013",
+      "INGREDIENT_016"
+    ]
+  },
+  "conditional_pantry_check": {
+    "canonical_categories": [],
+    "canonical_ids": ["INGREDIENT_006", "INGREDIENT_012", "INGREDIENT_017"]
+  },
+  "normal_purchase": {
+    "canonical_ids": [
+      "INGREDIENT_002",
+      "INGREDIENT_003",
+      "INGREDIENT_005",
+      "INGREDIENT_009",
+      "INGREDIENT_014",
+      "INGREDIENT_015",
+      "INGREDIENT_018",
+      "INGREDIENT_019",
+      "INGREDIENT_020"
+    ]
+  },
+  "age_restricted": {
+    "canonical_ids": ["INGREDIENT_009"]
+  },
+  "rules": {
+    "excluded_cost_is_null": true,
+    "unknown_cost_is_zero": false,
+    "preserve_required_quantity": true,
+    "preserve_source_lineage": true
+  }
+}

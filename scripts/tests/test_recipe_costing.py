@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+from types import SimpleNamespace
 from decimal import Decimal
 from pathlib import Path
 
@@ -14,6 +15,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from audit_pilot_recipe_costs import SOURCE_PATHS, audit, source_files
 from calculate_pilot_recipe_costs import generate
 from recipe_costing import calculate_costs, cost_ingredient, cost_recipe, money, units_compatible
+
+
+def policy(value, restricted=False):
+    return {"I": SimpleNamespace(purchasing_policy=value, age_restricted=restricted)}
 
 
 def line(**changes):
@@ -56,6 +61,30 @@ def test_incompatible_units(a, b): assert not units_compatible(a, b)
 def test_missing_quantity_blocked(): assert cost_ingredient(line(normalized_quantity_min=None), "I", [product()], "RET", "STORE")["ingredient_cost_status"] == "MISSING_QUANTITY"
 def test_missing_price_blocked(): assert cost_ingredient(line(), "I", [product(current_price=None, package_costing_status="MISSING_PRICE")], "RET", "STORE")["ingredient_cost_status"] == "MISSING_PRICE"
 def test_variable_weight_blocked(): assert cost_ingredient(line(), "I", [product(normalized_package_quantity=None, normalized_package_unit=None, package_costing_status="VARIABLE_WEIGHT")], "RET", "STORE")["ingredient_cost_status"] == "VARIABLE_WEIGHT"
+
+
+@pytest.mark.parametrize(("value", "status"), [("AUTOMATIC_PANTRY_CHECK", "PANTRY_CHECK"), ("CONDITIONAL_PANTRY_CHECK", "PANTRY_STATE_UNKNOWN")])
+def test_pantry_cost_null_excluded_and_not_blocked(value, status):
+    result = cost_recipe("R", [line()], {("R", 0): "I"}, [product()], "RET", "STORE", policy_by_id=policy(value))
+    item = result["ingredient_costs"][0]
+    assert item["ingredient_cost_status"] == status
+    assert item["consumed_cost"] is item["purchase_cost"] is None
+    assert item["pantry_check_required"] and not item["included_in_base_cost"]
+    assert result["blocked_ingredient_count"] == 0 and result["status"] == "COMPLETE"
+
+
+def test_pantry_quantity_preserved_and_quantity_free_visible():
+    known = cost_ingredient(line(normalized_quantity_min="12"), "I", [], "RET", "STORE", policy("AUTOMATIC_PANTRY_CHECK"))
+    unknown = cost_ingredient(line(normalized_quantity_min=None), "I", [], "RET", "STORE", policy("AUTOMATIC_PANTRY_CHECK"))
+    assert known["required_quantity"] == "12"
+    assert unknown["ingredient_cost_status"] == "PANTRY_CHECK" and unknown["required_quantity"] is None
+    assert "pantry_quantity_unknown" in unknown["warnings"]
+
+
+def test_red_wine_normal_restricted_missing_product_blocker():
+    result = cost_ingredient(line(), "I", [], "RET", "STORE", policy("NORMAL_PURCHASE", True))
+    assert result["purchasing_policy"] == "NORMAL_PURCHASE" and result["age_restricted"]
+    assert result["ingredient_cost_status"] == "NO_PRODUCT_MATCH" and result["purchase_cost"] is None
 
 
 def test_optional_excluded_and_stored_separately():

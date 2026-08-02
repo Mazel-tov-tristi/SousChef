@@ -1,44 +1,41 @@
 {
-  "summary_version": "P0.20-1.0",
+  "summary_version": "P0.20-1.1",
   "recipe_count": 10,
   "retailer_count": 2,
   "retailer_recipe_result_count": 20,
   "complete_result_count": 0,
-  "partial_result_count": 17,
-  "blocked_result_count": 3,
-  "costed_ingredient_count": 27,
-  "blocked_ingredient_count": 225,
+  "partial_result_count": 7,
+  "blocked_result_count": 13,
+  "costed_ingredient_count": 7,
+  "blocked_ingredient_count": 191,
+  "automatic_pantry_check_count": 42,
+  "conditional_pantry_check_count": 12,
+  "age_restricted_ingredient_count": 4,
   "optional_ingredient_count": 16,
-  "consumed_cost_available_count": 17,
-  "purchase_cost_available_count": 17,
+  "consumed_cost_available_count": 7,
+  "purchase_cost_available_count": 7,
   "recipe_results_by_retailer": {
     "RETAILER_MAXI": 10,
     "RETAILER_SUPER_C": 10
   },
   "blocker_frequency": {
-    "INCOMPATIBLE_UNIT": 61,
+    "INCOMPATIBLE_UNIT": 27,
     "MISSING_QUANTITY": 6,
     "NO_CANONICAL_MATCH": 158,
     "NO_PRODUCT_MATCH": 4,
     "VARIABLE_WEIGHT": 10
   },
   "selected_product_frequency": {
-    "MAXI_PRODUCT_001": 5,
-    "MAXI_PRODUCT_006": 2,
-    "MAXI_PRODUCT_009": 2,
-    "MAXI_PRODUCT_016": 1,
     "MAXI_PRODUCT_017": 2,
-    "SUPER_C_PRODUCT_001": 5,
     "SUPER_C_PRODUCT_003": 5,
-    "SUPER_C_PRODUCT_006": 2,
-    "SUPER_C_PRODUCT_009": 2,
-    "SUPER_C_PRODUCT_016": 1,
     "SUPER_C_PRODUCT_017": 2
   },
   "assumptions": [
     "normalized_quantity_min is the required quantity; ranges are not expanded or averaged.",
     "Partial totals are sums of safely costed lines only and are not complete recipe prices.",
     "A strict '<number> serving(s)' yield is treated as a safe serving count.",
-    "Optional lines are evaluated separately and excluded from base totals."
+    "Optional lines are evaluated separately and excluded from base totals.",
+    "Pantry-check lines remain visible with null cost and are excluded from base totals while pantry state is unknown.",
+    "Red wine remains a normal-purchase blocker because no compliant pilot product price is available."
   ]
 }

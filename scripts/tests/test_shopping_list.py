@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+from types import SimpleNamespace
 from decimal import Decimal
 from pathlib import Path
 
@@ -37,6 +38,10 @@ def requirement(quantity="5", unit="g", canonical="I"):
     return {"scenario_id": "S", "retailer_id": "RET", "canonical_id": canonical, "canonical_name_en": "ingredient",
             "required_quantity": quantity, "required_unit": unit,
             "source_requirements": [{"recipe_id": "R1", "line_index": 0, "original_text": "line", "canonical_id": canonical, "quantity": quantity, "unit": unit}], "warnings": []}
+
+
+def policies(value):
+    return {"I": SimpleNamespace(purchasing_policy=value, age_restricted=False)}
 
 
 @pytest.mark.parametrize(("unit", "expected"), [("gram", "g"), ("millilitre", "ml"), ("unit", "unit")])
@@ -74,6 +79,30 @@ def test_unknown_canonical_lines_remain_individual_and_visible():
 def test_missing_quantity_visible():
     rows, _ = aggregate_requirements("S", "RET", [line(quantity=None)], cmap())
     assert rows[0]["required_quantity"] is None and select_purchase(rows[0], [product()], "STORE")["purchase_status"] == "MISSING_QUANTITY"
+
+
+@pytest.mark.parametrize(("value", "status"), [("AUTOMATIC_PANTRY_CHECK", "PANTRY_CHECK"), ("CONDITIONAL_PANTRY_CHECK", "PANTRY_STATE_UNKNOWN")])
+def test_pantry_requirements_have_null_cost_and_no_packages(value, status):
+    rows, _ = aggregate_requirements("S", "RET", [line()], cmap(), policies(value))
+    result = select_purchase(rows[0], [product()], "STORE")
+    assert result["purchase_status"] == status and result["purchase_cost"] is None
+    assert result["package_count"] is result["leftover_quantity"] is None
+    assert result["source_requirements"][0]["quantity"] == "5"
+
+
+def test_pantry_compatible_quantities_aggregate_and_incompatible_do_not():
+    maps = {**cmap(index=0), **cmap(index=1)}
+    combined, _ = aggregate_requirements("S", "RET", [line(index=0, quantity="2"), line(index=1, quantity="3")], maps, policies("AUTOMATIC_PANTRY_CHECK"))
+    split, _ = aggregate_requirements("S", "RET", [line(index=0, unit="gram"), line(index=1, unit="unit")], maps, policies("AUTOMATIC_PANTRY_CHECK"))
+    assert combined[0]["required_quantity"] == "5" and len(combined[0]["source_requirements"]) == 2
+    assert len(split) == 2
+
+
+def test_pantry_items_do_not_affect_known_savings():
+    rows, _ = aggregate_requirements("S", "RET", [line()], cmap(), policies("AUTOMATIC_PANTRY_CHECK"))
+    pantry = select_purchase(rows[0], [product()], "STORE")
+    result = compare_isolated([pantry], {("R1", 0): {"ingredient_cost_status": "PANTRY_CHECK", "purchase_cost": None}})
+    assert result["known_purchase_savings"] is None and result["comparison_status"] == "NOT_COMPARABLE"
 
 
 @pytest.mark.parametrize(("required", "expected_count", "expected_purchased", "expected_leftover", "expected_cost"), [

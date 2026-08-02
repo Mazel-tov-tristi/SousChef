@@ -1,45 +1,40 @@
 {
-  "audit_version": "P0.20-1.0",
+  "audit_version": "P0.20-1.1",
   "recipe_count": 10,
   "retailer_count": 2,
   "retailer_recipe_result_count": 20,
   "complete_count": 0,
-  "partial_count": 17,
-  "blocked_count": 3,
+  "partial_count": 7,
+  "blocked_count": 13,
   "total_ingredient_lines": 268,
-  "costed_line_count": 27,
+  "costed_line_count": 7,
   "no_canonical_match_count": 158,
   "no_product_match_count": 4,
   "variable_weight_count": 10,
-  "incompatible_unit_count": 61,
+  "incompatible_unit_count": 27,
   "missing_quantity_count": 6,
   "missing_price_count": 0,
   "optional_excluded_count": 2,
   "ambiguous_source_count": 0,
+  "automatic_pantry_check_count": 42,
+  "conditional_pantry_check_count": 12,
+  "age_restricted_ingredient_count": 4,
   "consumed_cost_total_by_retailer": {
-    "RETAILER_MAXI": "3.73",
-    "RETAILER_SUPER_C": "23.69"
+    "RETAILER_MAXI": "0.35",
+    "RETAILER_SUPER_C": "18.34"
   },
   "purchase_cost_total_by_retailer": {
-    "RETAILER_MAXI": "71.39",
-    "RETAILER_SUPER_C": "130.04"
+    "RETAILER_MAXI": "4.17",
+    "RETAILER_SUPER_C": "34.12"
   },
-  "recipes_with_cost_per_serving": 17,
+  "recipes_with_cost_per_serving": 7,
   "selected_product_frequency": {
-    "MAXI_PRODUCT_001": 5,
-    "MAXI_PRODUCT_006": 2,
-    "MAXI_PRODUCT_009": 2,
-    "MAXI_PRODUCT_016": 1,
     "MAXI_PRODUCT_017": 2,
-    "SUPER_C_PRODUCT_001": 5,
     "SUPER_C_PRODUCT_003": 5,
-    "SUPER_C_PRODUCT_006": 2,
-    "SUPER_C_PRODUCT_009": 2,
-    "SUPER_C_PRODUCT_016": 1,
     "SUPER_C_PRODUCT_017": 2
   },
   "blocker_frequency": {
-    "INCOMPATIBLE_UNIT": 61,
+    "INCOMPATIBLE_UNIT": 27,
     "MISSING_QUANTITY": 6,
     "NO_CANONICAL_MATCH": 158,
     "NO_PRODUCT_MATCH": 4,
@@ -117,6 +112,10 @@
     {
       "path": "data/reference/canonical_ingredients.json",
       "sha256": "bee4b22a7f853ad2045f36b609eb572b5af0fa9396c4c99741d1b74701ba81cd"
+    },
+    {
+      "path": "data/reference/pantry_policy.json",
+      "sha256": "c8616a0e74c49ab88f5f08b436bfdbad5c5ceae1150e97c9099c6afbe90b8925"
     }
   ],
   "invariants": {
@@ -140,6 +139,15 @@
     "variable_weight_totals_not_invented": true,
     "optional_excluded_from_base": true,
     "non_costed_not_zero": true,
+    "every_canonical_has_one_purchasing_policy": true,
+    "automatic_pantry_excluded_from_base": true,
+    "conditional_pantry_state_unknown": true,
+    "pantry_monetary_fields_null_never_zero": true,
+    "pantry_not_ordinary_blocker": true,
+    "normal_purchases_not_excluded": true,
+    "garlic_normal_not_clove_spice": true,
+    "red_wine_normal_and_age_restricted": true,
+    "missing_wine_price_explicit": true,
     "recipe_totals_equal_costed_sums": true,
     "monetary_values_two_places": true,
     "generated_ordering_deterministic": true,

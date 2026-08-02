@@ -1,39 +1,34 @@
 {
-  "summary_version": "P0.21-1.0",
+  "summary_version": "P0.21-1.1",
   "scenario_count": 3,
   "retailer_count": 2,
   "scenario_retailer_result_count": 6,
   "complete_result_count": 0,
-  "partial_result_count": 6,
-  "blocked_result_count": 0,
+  "partial_result_count": 4,
+  "blocked_result_count": 2,
   "total_source_requirement_count": 222,
   "aggregated_requirement_count": 192,
-  "purchasable_requirement_count": 17,
-  "blocked_requirement_count": 175,
+  "purchasable_requirement_count": 5,
+  "blocked_requirement_count": 155,
   "optional_excluded_count": 16,
+  "automatic_pantry_check_count": 24,
+  "conditional_pantry_check_count": 8,
+  "age_restricted_item_count": 4,
   "known_purchase_cost_by_retailer": {
-    "RETAILER_MAXI": "43.12",
-    "RETAILER_SUPER_C": "84.33"
+    "RETAILER_MAXI": "4.17",
+    "RETAILER_SUPER_C": "28.13"
   },
   "known_savings_by_retailer": {
-    "RETAILER_MAXI": "28.27",
-    "RETAILER_SUPER_C": "45.71"
+    "RETAILER_MAXI": "0.00",
+    "RETAILER_SUPER_C": "5.99"
   },
   "selected_product_frequency": {
-    "MAXI_PRODUCT_001": 3,
-    "MAXI_PRODUCT_006": 1,
-    "MAXI_PRODUCT_009": 1,
-    "MAXI_PRODUCT_016": 1,
     "MAXI_PRODUCT_017": 1,
-    "SUPER_C_PRODUCT_001": 3,
     "SUPER_C_PRODUCT_003": 3,
-    "SUPER_C_PRODUCT_006": 1,
-    "SUPER_C_PRODUCT_009": 1,
-    "SUPER_C_PRODUCT_016": 1,
     "SUPER_C_PRODUCT_017": 1
   },
   "blocker_frequency": {
-    "INCOMPATIBLE_UNIT": 38,
+    "INCOMPATIBLE_UNIT": 18,
     "MISSING_QUANTITY": 4,
     "NO_PRODUCT": 124,
     "VARIABLE_WEIGHT": 9
@@ -47,18 +42,16 @@
         "RICARDO_0008"
       ],
       "retailer_id": "RETAILER_MAXI",
-      "status": "PARTIAL",
+      "status": "BLOCKED",
       "aggregated_requirement_count": 36,
-      "purchasable_requirement_count": 2,
-      "blocked_requirement_count": 34,
-      "total_purchase_cost": "10.68",
-      "comparison_status": "PARTIAL",
-      "isolated_recipe_purchase_cost_sum": "28.66",
-      "merged_shopping_purchase_cost": "10.68",
-      "known_purchase_savings": "17.98",
-      "total_leftover_quantity_by_unit": {
-        "ml": "1435"
-      }
+      "purchasable_requirement_count": 0,
+      "blocked_requirement_count": 30,
+      "total_purchase_cost": null,
+      "comparison_status": "NOT_COMPARABLE",
+      "isolated_recipe_purchase_cost_sum": null,
+      "merged_shopping_purchase_cost": null,
+      "known_purchase_savings": null,
+      "total_leftover_quantity_by_unit": {}
     },
     {
       "scenario_id": "SCENARIO_002",
@@ -68,18 +61,16 @@
         "RICARDO_0010"
       ],
       "retailer_id": "RETAILER_MAXI",
-      "status": "PARTIAL",
+      "status": "BLOCKED",
       "aggregated_requirement_count": 34,
-      "purchasable_requirement_count": 3,
-      "blocked_requirement_count": 31,
-      "total_purchase_cost": "19.28",
-      "comparison_status": "PARTIAL",
-      "isolated_recipe_purchase_cost_sum": "29.57",
-      "merged_shopping_purchase_cost": "19.28",
-      "known_purchase_savings": "10.29",
-      "total_leftover_quantity_by_unit": {
-        "ml": "3943.5"
-      }
+      "purchasable_requirement_count": 0,
+      "blocked_requirement_count": 28,
+      "total_purchase_cost": null,
+      "comparison_status": "NOT_COMPARABLE",
+      "isolated_recipe_purchase_cost_sum": null,
+      "merged_shopping_purchase_cost": null,
+      "known_purchase_savings": null,
+      "total_leftover_quantity_by_unit": {}
     },
     {
       "scenario_id": "SCENARIO_003",
@@ -91,15 +82,14 @@
       "retailer_id": "RETAILER_MAXI",
       "status": "PARTIAL",
       "aggregated_requirement_count": 26,
-      "purchasable_requirement_count": 2,
-      "blocked_requirement_count": 24,
-      "total_purchase_cost": "13.16",
+      "purchasable_requirement_count": 1,
+      "blocked_requirement_count": 21,
+      "total_purchase_cost": "4.17",
       "comparison_status": "PARTIAL",
-      "isolated_recipe_purchase_cost_sum": "13.16",
-      "merged_shopping_purchase_cost": "13.16",
+      "isolated_recipe_purchase_cost_sum": "4.17",
+      "merged_shopping_purchase_cost": "4.17",
       "known_purchase_savings": "0.00",
       "total_leftover_quantity_by_unit": {
-        "ml": "955",
         "unit": "11"
       }
     },
@@ -113,15 +103,14 @@
       "retailer_id": "RETAILER_SUPER_C",
       "status": "PARTIAL",
       "aggregated_requirement_count": 36,
-      "purchasable_requirement_count": 3,
-      "blocked_requirement_count": 33,
-      "total_purchase_cost": "22.47",
+      "purchasable_requirement_count": 1,
+      "blocked_requirement_count": 29,
+      "total_purchase_cost": "5.99",
       "comparison_status": "PARTIAL",
-      "isolated_recipe_purchase_cost_sum": "51.45",
-      "merged_shopping_purchase_cost": "22.47",
-      "known_purchase_savings": "28.98",
+      "isolated_recipe_purchase_cost_sum": "5.99",
+      "merged_shopping_purchase_cost": "5.99",
+      "known_purchase_savings": "0.00",
       "total_leftover_quantity_by_unit": {
-        "ml": "1185",
         "unit": "0"
       }
     },
@@ -135,15 +124,14 @@
       "retailer_id": "RETAILER_SUPER_C",
       "status": "PARTIAL",
       "aggregated_requirement_count": 34,
-      "purchasable_requirement_count": 4,
-      "blocked_requirement_count": 30,
-      "total_purchase_cost": "37.21",
+      "purchasable_requirement_count": 1,
+      "blocked_requirement_count": 27,
+      "total_purchase_cost": "11.98",
       "comparison_status": "PARTIAL",
-      "isolated_recipe_purchase_cost_sum": "53.94",
-      "merged_shopping_purchase_cost": "37.21",
-      "known_purchase_savings": "16.73",
+      "isolated_recipe_purchase_cost_sum": "17.97",
+      "merged_shopping_purchase_cost": "11.98",
+      "known_purchase_savings": "5.99",
       "total_leftover_quantity_by_unit": {
-        "ml": "3693.5",
         "unit": "1"
       }
     },
@@ -157,15 +145,14 @@
       "retailer_id": "RETAILER_SUPER_C",
       "status": "PARTIAL",
       "aggregated_requirement_count": 26,
-      "purchasable_requirement_count": 3,
-      "blocked_requirement_count": 23,
-      "total_purchase_cost": "24.65",
+      "purchasable_requirement_count": 2,
+      "blocked_requirement_count": 20,
+      "total_purchase_cost": "10.16",
       "comparison_status": "PARTIAL",
-      "isolated_recipe_purchase_cost_sum": "24.65",
-      "merged_shopping_purchase_cost": "24.65",
+      "isolated_recipe_purchase_cost_sum": "10.16",
+      "merged_shopping_purchase_cost": "10.16",
       "known_purchase_savings": "0.00",
       "total_leftover_quantity_by_unit": {
-        "ml": "705",
         "unit": "12"
       }
     }
@@ -173,7 +160,9 @@
   "assumptions": [
     "Parsed normalized_quantity_min is the required quantity.",
     "Unknown canonical lines remain separate.",
+    "Pantry checks remain visible with null costs and are excluded from purchase and savings totals while state is unknown.",
     "Partial known totals exclude blockers and are not complete basket prices.",
-    "Comparison includes only equivalent safely costed source requirements."
+    "Comparison includes only equivalent safely costed normal-purchase requirements.",
+    "Red wine remains an age-restricted normal-purchase blocker because no compliant pilot price is available."
   ]
 }

@@ -11,10 +11,12 @@ MONEY = Decimal("0.01")
 RATIO = Decimal("0.000001")
 UNIT_MAP = {"gram": "g", "millilitre": "ml", "unit": "unit", "g": "g", "ml": "ml"}
 INGREDIENT_STATUSES = {
-    "COSTED", "NO_CANONICAL_MATCH", "NO_PRODUCT_MATCH", "VARIABLE_WEIGHT",
+    "PANTRY_CHECK", "PANTRY_STATE_UNKNOWN", "COSTED", "NO_CANONICAL_MATCH", "NO_PRODUCT_MATCH", "VARIABLE_WEIGHT",
     "INCOMPATIBLE_UNIT", "MISSING_QUANTITY", "MISSING_PRICE", "OPTIONAL_EXCLUDED",
     "AMBIGUOUS_SOURCE", "INVALID",
 }
+
+PANTRY_STATUSES = {"PANTRY_CHECK", "PANTRY_STATE_UNKNOWN"}
 
 
 def decimal_value(value: object) -> Decimal | None:
@@ -103,13 +105,22 @@ def _candidate(candidate: dict[str, object], required: Decimal, recipe_unit: str
 
 def cost_ingredient(parsed: dict[str, object], canonical_id: str | None,
                     candidates: Iterable[dict[str, object]], retailer_id: str,
-                    store_id: str) -> dict[str, object]:
+                    store_id: str, policy_by_id: dict[str, object] | None = None) -> dict[str, object]:
     """Cost one parsed line while retaining every considered product."""
     required = decimal_value(parsed.get("normalized_quantity_min"))
     recipe_unit = str(parsed.get("canonical_unit") or "")
+    policy = (policy_by_id or {}).get(str(canonical_id))
+    purchasing_policy = getattr(policy, "purchasing_policy", "NORMAL_PURCHASE")
+    age_restricted = bool(getattr(policy, "age_restricted", False))
+    canonical_name_en = getattr(policy, "canonical_name_en", None)
+    canonical_name_fr = getattr(policy, "canonical_name_fr", None)
+    canonical_category = getattr(policy, "canonical_category", None)
+    pantry = purchasing_policy in {"AUTOMATIC_PANTRY_CHECK", "CONDITIONAL_PANTRY_CHECK"}
     result: dict[str, object] = {
         "recipe_id": parsed.get("recipe_id"), "line_index": parsed.get("line_index"),
         "original_text": parsed.get("original_text"), "canonical_id": canonical_id,
+        "canonical_name_en": canonical_name_en, "canonical_name_fr": canonical_name_fr,
+        "canonical_category": canonical_category,
         "retailer_id": retailer_id, "store_id": store_id,
         "required_quantity": format(required, "f") if required is not None else None,
         "required_unit": UNIT_MAP.get(recipe_unit), "selected_product_id": None,
@@ -118,9 +129,23 @@ def cost_ingredient(parsed: dict[str, object], canonical_id: str | None,
         "consumed_cost": None, "purchase_cost": None,
         "ingredient_cost_status": "INVALID", "candidate_products": [],
         "warnings": list(parsed.get("warnings") or []), "optional": bool(parsed.get("optional")),
+        "purchasing_policy": purchasing_policy,
+        "pantry_state": "PANTRY_STATE_UNKNOWN" if pantry else "NOT_APPLICABLE",
+        "pantry_check_required": pantry, "included_in_base_cost": not pantry,
+        "age_restricted": age_restricted,
+        "message": ("Verify that enough of this pantry staple is available." if purchasing_policy == "AUTOMATIC_PANTRY_CHECK" else
+                    "Verify the available quantity. Add this item to the purchase list if stock is insufficient." if purchasing_policy == "CONDITIONAL_PANTRY_CHECK" else None),
     }
     if canonical_id is None:
         result["ingredient_cost_status"] = "NO_CANONICAL_MATCH"
+        return result
+    if pantry:
+        result["ingredient_cost_status"] = ("PANTRY_CHECK" if purchasing_policy == "AUTOMATIC_PANTRY_CHECK"
+                                            else "PANTRY_STATE_UNKNOWN")
+        if purchasing_policy == "CONDITIONAL_PANTRY_CHECK":
+            result["warnings"].append("pantry_state_unknown_cost_may_need_to_be_added")  # type: ignore[union-attr]
+        if required is None:
+            result["warnings"].append("pantry_quantity_unknown")  # type: ignore[union-attr]
         return result
     if parsed.get("status") in {"AMBIGUOUS", "INVALID"}:
         result["ingredient_cost_status"] = "MISSING_QUANTITY" if required is None else "AMBIGUOUS_SOURCE"
@@ -171,17 +196,21 @@ def cost_ingredient(parsed: dict[str, object], canonical_id: str | None,
 def cost_recipe(recipe_id: str, ingredients: list[dict[str, object]],
                 canonical_by_line: dict[tuple[str, int], str | None],
                 product_mappings: list[dict[str, object]], retailer_id: str,
-                store_id: str, serving_count: Decimal | None = None) -> dict[str, object]:
+                store_id: str, serving_count: Decimal | None = None,
+                policy_by_id: dict[str, object] | None = None) -> dict[str, object]:
     by_canonical: dict[str, list[dict[str, object]]] = defaultdict(list)
     for mapping in product_mappings:
         by_canonical[str(mapping.get("canonical_id"))].append(mapping)
     costs = [cost_ingredient(line, canonical_by_line.get((recipe_id, int(line["line_index"]))),
                              by_canonical.get(str(canonical_by_line.get((recipe_id, int(line["line_index"])))), []),
-                             retailer_id, store_id) for line in ingredients]
+                             retailer_id, store_id, policy_by_id) for line in ingredients]
     required = [c for c in costs if not c["optional"]]
     optional = [c for c in costs if c["optional"]]
     costed = [c for c in required if c["ingredient_cost_status"] == "COSTED"]
-    blockers = [c for c in required if c["ingredient_cost_status"] != "COSTED"]
+    blockers = [c for c in required if c["ingredient_cost_status"] not in {"COSTED", *PANTRY_STATUSES}]
+    automatic = [c for c in required if c["purchasing_policy"] == "AUTOMATIC_PANTRY_CHECK"]
+    conditional = [c for c in required if c["purchasing_policy"] == "CONDITIONAL_PANTRY_CHECK"]
+    restricted = [c for c in required if c["age_restricted"]]
     optional_costed = [c for c in optional if c["ingredient_cost_status"] == "OPTIONAL_EXCLUDED"]
     consumed = sum((Decimal(str(c["consumed_cost"])) for c in costed), Decimal(0))
     purchase = sum((Decimal(str(c["purchase_cost"])) for c in costed), Decimal(0))
@@ -195,6 +224,12 @@ def cost_recipe(recipe_id: str, ingredients: list[dict[str, object]],
         "status": status, "required_ingredient_count": len(required),
         "costed_ingredient_count": len(costed), "blocked_ingredient_count": len(blockers),
         "optional_ingredient_count": len(optional),
+        "automatic_pantry_check_count": len(automatic),
+        "automatic_pantry_check_items": automatic,
+        "conditional_pantry_check_count": len(conditional),
+        "conditional_pantry_check_items": conditional,
+        "age_restricted_ingredient_count": len(restricted),
+        "age_restricted_items": restricted,
         "consumed_cost": money(consumed) if costed else None,
         "purchase_cost": money(purchase) if costed else None,
         "optional_consumed_cost": money(optional_consumed) if optional_costed else None,

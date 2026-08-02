@@ -1,53 +1,46 @@
 {
-  "audit_version": "P0.21-1.0",
+  "audit_version": "P0.21-1.1",
   "scenario_count": 3,
   "retailer_count": 2,
   "scenario_retailer_result_count": 6,
   "source_requirement_count": 238,
   "aggregated_requirement_count": 192,
-  "purchasable_count": 17,
+  "purchasable_count": 5,
   "variable_weight_count": 9,
   "no_product_count": 124,
-  "incompatible_unit_count": 38,
+  "incompatible_unit_count": 18,
   "missing_quantity_count": 4,
   "missing_price_count": 0,
   "optional_excluded_count": 16,
+  "automatic_pantry_check_count": 24,
+  "conditional_pantry_check_count": 8,
+  "age_restricted_item_count": 4,
   "complete_count": 0,
-  "partial_count": 6,
-  "blocked_count": 0,
+  "partial_count": 4,
+  "blocked_count": 2,
   "total_purchase_cost_by_retailer": {
-    "RETAILER_MAXI": "43.12",
-    "RETAILER_SUPER_C": "84.33"
+    "RETAILER_MAXI": "4.17",
+    "RETAILER_SUPER_C": "28.13"
   },
   "known_purchase_savings_by_retailer": {
-    "RETAILER_MAXI": "28.27",
-    "RETAILER_SUPER_C": "45.71"
+    "RETAILER_MAXI": "0.00",
+    "RETAILER_SUPER_C": "5.99"
   },
   "leftover_quantity_by_retailer_and_unit": {
     "RETAILER_MAXI": {
-      "ml": "6333.5",
       "unit": "11"
     },
     "RETAILER_SUPER_C": {
-      "ml": "5583.5",
       "unit": "13"
     }
   },
   "selected_product_frequency": {
-    "MAXI_PRODUCT_001": 3,
-    "MAXI_PRODUCT_006": 1,
-    "MAXI_PRODUCT_009": 1,
-    "MAXI_PRODUCT_016": 1,
     "MAXI_PRODUCT_017": 1,
-    "SUPER_C_PRODUCT_001": 3,
     "SUPER_C_PRODUCT_003": 3,
-    "SUPER_C_PRODUCT_006": 1,
-    "SUPER_C_PRODUCT_009": 1,
-    "SUPER_C_PRODUCT_016": 1,
     "SUPER_C_PRODUCT_017": 1
   },
   "blocker_frequency": {
-    "INCOMPATIBLE_UNIT": 38,
+    "INCOMPATIBLE_UNIT": 18,
     "MISSING_QUANTITY": 4,
     "NO_PRODUCT": 124,
     "VARIABLE_WEIGHT": 9
@@ -75,6 +68,18 @@
     "purchase_cost_multiplication": true,
     "optional_excluded_from_base": true,
     "blocked_costs_not_zero": true,
+    "every_canonical_has_one_purchasing_policy": true,
+    "automatic_pantry_excluded_from_base": true,
+    "conditional_pantry_state_unknown": true,
+    "pantry_costs_null_never_zero": true,
+    "pantry_creates_no_packages_or_leftovers": true,
+    "pantry_not_ordinary_blocked_purchase": true,
+    "pantry_source_sums_preserved": true,
+    "normal_purchase_not_excluded": true,
+    "garlic_remains_normal_purchase": true,
+    "red_wine_normal_age_restricted": true,
+    "missing_wine_product_explicit": true,
+    "savings_exclude_pantry_checks": true,
     "variable_weight_totals_not_invented": true,
     "comparison_equivalent_requirements": true,
     "known_savings_arithmetic": true,

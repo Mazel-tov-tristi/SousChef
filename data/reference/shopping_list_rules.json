@@ -1,9 +1,9 @@
 {
-  "rules_version": "P0.21-1.0",
+  "rules_version": "P0.21-1.1",
   "aggregation_key": ["canonical_id", "normalized_unit", "retailer_id"],
   "compatible_dimensions": [["g", "g"], ["ml", "ml"], ["unit", "unit"]],
   "aggregated_statuses": ["READY", "PARTIAL", "BLOCKED", "OPTIONAL_EXCLUDED", "INVALID"],
-  "purchase_statuses": ["PURCHASABLE", "VARIABLE_WEIGHT", "NO_PRODUCT", "INCOMPATIBLE_UNIT", "MISSING_PRICE", "MISSING_QUANTITY", "INVALID"],
+  "purchase_statuses": ["PANTRY_CHECK", "PANTRY_STATE_UNKNOWN", "PURCHASABLE", "VARIABLE_WEIGHT", "NO_PRODUCT", "INCOMPATIBLE_UNIT", "MISSING_PRICE", "MISSING_QUANTITY", "INVALID"],
   "scenario_statuses": ["COMPLETE", "PARTIAL", "BLOCKED"],
   "comparison_statuses": ["COMPLETE", "PARTIAL", "NOT_COMPARABLE"],
   "selection_priority": ["costing_ready", "compatible_normalized_package_unit", "lowest_purchase_cost", "lowest_leftover_quantity", "lowest_proportional_consumed_cost", "product_id_lexical"],
@@ -13,5 +13,7 @@
     "unknown": "Never aggregate unknown canonical ingredients; preserve each source line.",
     "variable_weight": "Retain the match but never infer package quantity or deterministic totals.",
     "comparison": "Compare only complete aggregated groups whose equivalent isolated source requirements were safely costed."
+    ,"pantry": "Aggregate compatible pantry quantities with lineage, but create no packages, leftovers, costs, or savings comparisons while pantry state is unknown."
+    ,"regulated": "Red wine remains an age-restricted normal purchase and an explicit blocker without a compliant public pilot price."
   }
 }

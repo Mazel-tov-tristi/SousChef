@@ -11,6 +11,7 @@ from pathlib import Path
 
 from calculate_pilot_recipe_costs import ROOT, RETAILERS, generate, load, write
 from recipe_costing import money, units_compatible
+from pantry_policy import AUTOMATIC, CONDITIONAL, NORMAL, validate_pantry_policy
 
 SOURCE_PATHS = [
     "data/pilots/parsed_ingredients", "data/pilots/canonical_ingredient_mappings.json",
@@ -18,6 +19,7 @@ SOURCE_PATHS = [
     "data/products/maxi_pilot_products.json", "data/products/super_c_pilot_products.json",
     "data/prices/maxi_pilot_prices.json", "data/prices/super_c_pilot_prices.json",
     "data/reference/canonical_ingredients.json",
+    "data/reference/pantry_policy.json",
 ]
 
 
@@ -42,6 +44,10 @@ def audit(root: Path = ROOT, *, write_files: bool = True) -> dict[str, object]:
     selected = [c for c in costs if c["selected_product_id"]]
     statuses = Counter(c["ingredient_cost_status"] for c in costs)
     recipe_statuses = Counter(r["status"] for r in results)
+    policies = validate_pantry_policy()
+    pantry = [c for c in costs if c["purchasing_policy"] in {AUTOMATIC, CONDITIONAL}]
+    normal = [c for c in costs if c["purchasing_policy"] == NORMAL]
+    wine = [c for c in costs if c["canonical_id"] == "INGREDIENT_009" and not c["optional"]]
     invariant: dict[str, bool] = {}
     invariant["exactly_10_recipes"] = len({r["recipe_id"] for r in results}) == 10
     invariant["exactly_2_retailers"] = len({r["retailer_id"] for r in results}) == 2
@@ -65,6 +71,15 @@ def audit(root: Path = ROOT, *, write_files: bool = True) -> dict[str, object]:
     invariant["variable_weight_totals_not_invented"] = all(c["selected_product_id"] is None and c["consumed_cost"] is None and c["purchase_cost"] is None for c in costs if c["ingredient_cost_status"] == "VARIABLE_WEIGHT")
     invariant["optional_excluded_from_base"] = all(Decimal(r["consumed_cost"] or 0) == sum((Decimal(c["consumed_cost"]) for c in r["ingredient_costs"] if c["ingredient_cost_status"] == "COSTED"), Decimal(0)) for r in results)
     invariant["non_costed_not_zero"] = all(c["consumed_cost"] is None and c["purchase_cost"] is None for c in costs if c["ingredient_cost_status"] not in {"COSTED", "OPTIONAL_EXCLUDED"})
+    invariant["every_canonical_has_one_purchasing_policy"] = len(policies) == 20
+    invariant["automatic_pantry_excluded_from_base"] = all(not c["included_in_base_cost"] and c["ingredient_cost_status"] == "PANTRY_CHECK" for c in pantry if c["purchasing_policy"] == AUTOMATIC)
+    invariant["conditional_pantry_state_unknown"] = all(not c["included_in_base_cost"] and c["pantry_state"] == "PANTRY_STATE_UNKNOWN" and c["ingredient_cost_status"] == "PANTRY_STATE_UNKNOWN" for c in pantry if c["purchasing_policy"] == CONDITIONAL)
+    invariant["pantry_monetary_fields_null_never_zero"] = all(c["consumed_cost"] is None and c["purchase_cost"] is None and c["current_package_price"] is None for c in pantry)
+    invariant["pantry_not_ordinary_blocker"] = all(c["ingredient_cost_status"] in {"PANTRY_CHECK", "PANTRY_STATE_UNKNOWN"} for c in pantry)
+    invariant["normal_purchases_not_excluded"] = all(c["included_in_base_cost"] for c in normal)
+    invariant["garlic_normal_not_clove_spice"] = policies["INGREDIENT_002"].purchasing_policy == NORMAL
+    invariant["red_wine_normal_and_age_restricted"] = policies["INGREDIENT_009"].purchasing_policy == NORMAL and policies["INGREDIENT_009"].age_restricted and all(c["age_restricted"] for c in wine)
+    invariant["missing_wine_price_explicit"] = bool(wine) and all(c["ingredient_cost_status"] == "NO_PRODUCT_MATCH" and c["purchase_cost"] is None for c in wine)
     invariant["recipe_totals_equal_costed_sums"] = invariant["optional_excluded_from_base"] and all(Decimal(r["purchase_cost"] or 0) == sum((Decimal(c["purchase_cost"]) for c in r["ingredient_costs"] if c["ingredient_cost_status"] == "COSTED"), Decimal(0)) for r in results)
     monetary = [v for c in costs for v in (c["current_package_price"], c["consumed_cost"], c["purchase_cost"]) if v is not None] + [v for r in results for v in (r["consumed_cost"], r["purchase_cost"], r["optional_consumed_cost"], r["optional_purchase_cost"], r["consumed_cost_per_serving"], r["purchase_cost_per_serving"]) if v is not None]
     invariant["monetary_values_two_places"] = all(isinstance(v, str) and len(v.rsplit(".", 1)[-1]) == 2 and "." in v for v in monetary)
@@ -76,7 +91,7 @@ def audit(root: Path = ROOT, *, write_files: bool = True) -> dict[str, object]:
     invariant["source_files_unchanged_during_audit"] = all(item["sha256"] == sha(root / item["path"]) for item in source_checks)
     totals = {retailer: {"consumed_cost": money(sum((Decimal(r["consumed_cost"] or 0) for r in results if r["retailer_id"] == retailer), Decimal(0))), "purchase_cost": money(sum((Decimal(r["purchase_cost"] or 0) for r in results if r["retailer_id"] == retailer), Decimal(0)))} for retailer in RETAILERS}
     payload = {
-        "audit_version": "P0.20-1.0", "recipe_count": len({r["recipe_id"] for r in results}),
+        "audit_version": "P0.20-1.1", "recipe_count": len({r["recipe_id"] for r in results}),
         "retailer_count": len(datasets), "retailer_recipe_result_count": len(results),
         "complete_count": recipe_statuses["COMPLETE"], "partial_count": recipe_statuses["PARTIAL"], "blocked_count": recipe_statuses["BLOCKED"],
         "total_ingredient_lines": len(costs), "costed_line_count": statuses["COSTED"],
@@ -84,18 +99,20 @@ def audit(root: Path = ROOT, *, write_files: bool = True) -> dict[str, object]:
         "variable_weight_count": statuses["VARIABLE_WEIGHT"], "incompatible_unit_count": statuses["INCOMPATIBLE_UNIT"],
         "missing_quantity_count": statuses["MISSING_QUANTITY"], "missing_price_count": statuses["MISSING_PRICE"],
         "optional_excluded_count": statuses["OPTIONAL_EXCLUDED"], "ambiguous_source_count": statuses["AMBIGUOUS_SOURCE"],
+        "automatic_pantry_check_count": statuses["PANTRY_CHECK"], "conditional_pantry_check_count": statuses["PANTRY_STATE_UNKNOWN"],
+        "age_restricted_ingredient_count": len(wine),
         "consumed_cost_total_by_retailer": {k: v["consumed_cost"] for k, v in totals.items()},
         "purchase_cost_total_by_retailer": {k: v["purchase_cost"] for k, v in totals.items()},
         "recipes_with_cost_per_serving": sum(r["consumed_cost_per_serving"] is not None for r in results),
         "selected_product_frequency": dict(sorted(Counter(c["selected_product_id"] for c in selected).items())),
-        "blocker_frequency": dict(sorted((k, v) for k, v in statuses.items() if k not in {"COSTED", "OPTIONAL_EXCLUDED"})),
+        "blocker_frequency": dict(sorted((k, v) for k, v in statuses.items() if k not in {"COSTED", "OPTIONAL_EXCLUDED", "PANTRY_CHECK", "PANTRY_STATE_UNKNOWN"})),
         "source_dataset_checks": source_checks, "invariants": invariant,
         "all_invariants_pass": all(invariant.values()),
         "diagnostic_totals_warning": "Partial coverage and non-equivalent products make retailer totals unsuitable for declaring a winner.",
     }
     if write_files:
         write(root / "data/pilots/recipe_cost_audit.json", payload)
-        doc = f"""# Pilot recipe costing (P0.20)\n\nThe pilot calculates proportional consumed cost and isolated whole-package purchase cost separately. It uses exact decimal arithmetic, `ROUND_HALF_UP` monetary rounding, strict mass/volume/count compatibility, and deterministic product ranking. Optional ingredients are retained and costed separately when safe. Leftovers are not shared.\n\n## Results\n\n- Retailer-recipe results: {len(results)} (complete {recipe_statuses['COMPLETE']}, partial {recipe_statuses['PARTIAL']}, blocked {recipe_statuses['BLOCKED']})\n- Evaluated ingredient records: {len(costs)}\n- Required costed records: {statuses['COSTED']}\n- Optional excluded records: {statuses['OPTIONAL_EXCLUDED']}\n- Variable-weight blockers: {statuses['VARIABLE_WEIGHT']}\n- All audit invariants pass: {str(all(invariant.values())).lower()}\n\nTotals are diagnostic partial sums only. No retailer winner is declared because coverage is incomplete and products are not necessarily equivalent.\n\n## Conservative assumptions\n\nThe parsed minimum normalized quantity is used. No densities, package totals, quantities, prices, substitutions, or serving counts are inferred. Only yields matching a positive numeric `serving(s)` form support per-serving costs.\n"""
+        doc = f"""# Pilot recipe costing (P0.20)\n\nThe pilot calculates proportional consumed cost and isolated whole-package purchase cost separately. It uses exact decimal arithmetic, `ROUND_HALF_UP` monetary rounding, strict mass/volume/count compatibility, and deterministic product ranking. Pantry checks remain visible with null costs outside base totals. Optional ingredients are retained separately. Leftovers are not shared.\n\n## Results\n\n- Retailer-recipe results: {len(results)} (complete {recipe_statuses['COMPLETE']}, partial {recipe_statuses['PARTIAL']}, blocked {recipe_statuses['BLOCKED']})\n- Evaluated ingredient records: {len(costs)}\n- Required costed records: {statuses['COSTED']}\n- Automatic pantry checks: {statuses['PANTRY_CHECK']}\n- Conditional pantry checks with unknown state: {statuses['PANTRY_STATE_UNKNOWN']}\n- Optional excluded records: {statuses['OPTIONAL_EXCLUDED']}\n- Variable-weight blockers: {statuses['VARIABLE_WEIGHT']}\n- All audit invariants pass: {str(all(invariant.values())).lower()}\n\nTotals are diagnostic partial sums only. No retailer winner is declared because coverage is incomplete and products are not necessarily equivalent.\n\n## Conservative assumptions\n\nThe parsed minimum normalized quantity is used. No densities, package totals, quantities, prices, substitutions, or serving counts are inferred. Red wine remains a required normal-purchase, age-restricted ingredient; no compliant pilot price exists, so it remains an explicit `NO_PRODUCT_MATCH` blocker.\n"""
         (root / "docs/recipe_costing_pilot.md").write_text(doc, encoding="utf-8")
     return payload
 

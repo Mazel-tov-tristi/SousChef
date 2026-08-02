@@ -19,7 +19,8 @@ def _quantity(value: object) -> str | None:
 
 def aggregate_requirements(scenario_id: str, retailer_id: str,
                            lines: Iterable[dict[str, object]],
-                           canonical_by_line: dict[tuple[str, int], dict[str, object] | None]
+                           canonical_by_line: dict[tuple[str, int], dict[str, object] | None],
+                           policy_by_id: dict[str, object] | None = None,
                            ) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
     """Aggregate compatible, known requirements and retain every source line."""
     groups: dict[tuple[str, str, str], list[dict[str, object]]] = defaultdict(list)
@@ -28,12 +29,19 @@ def aggregate_requirements(scenario_id: str, retailer_id: str,
         recipe_id, index = str(line.get("recipe_id")), int(line.get("line_index", -1))
         mapping = canonical_by_line.get((recipe_id, index)) or {}
         canonical_id = mapping.get("canonical_id")
+        policy = (policy_by_id or {}).get(str(canonical_id))
+        purchasing_policy = getattr(policy, "purchasing_policy", "NORMAL_PURCHASE")
+        age_restricted = bool(getattr(policy, "age_restricted", False))
+        pantry = purchasing_policy in {"AUTOMATIC_PANTRY_CHECK", "CONDITIONAL_PANTRY_CHECK"}
         unit = UNIT_MAP.get(str(line.get("canonical_unit") or ""))
         quantity = decimal_value(line.get("normalized_quantity_min"))
         source = {
             "recipe_id": recipe_id, "line_index": index,
             "original_text": line.get("original_text"), "canonical_id": canonical_id,
             "quantity": _quantity(line.get("normalized_quantity_min")), "unit": unit,
+            "purchasing_policy": purchasing_policy, "age_restricted": age_restricted,
+            "pantry_state": "PANTRY_STATE_UNKNOWN" if pantry else "NOT_APPLICABLE",
+            "pantry_check_required": pantry, "included_in_base_cost": not pantry,
         }
         if line.get("optional"):
             optional.append({**source, "status": "OPTIONAL_EXCLUDED", "warnings": list(line.get("warnings") or [])})
@@ -49,6 +57,10 @@ def aggregate_requirements(scenario_id: str, retailer_id: str,
         first, mapping = rows[0], rows[0]["mapping"]
         quantities = [row["quantity"] for row in rows]
         canonical_id = mapping.get("canonical_id")
+        policy = (policy_by_id or {}).get(str(canonical_id))
+        purchasing_policy = getattr(policy, "purchasing_policy", "NORMAL_PURCHASE")
+        age_restricted = bool(getattr(policy, "age_restricted", False))
+        pantry = purchasing_policy in {"AUTOMATIC_PANTRY_CHECK", "CONDITIONAL_PANTRY_CHECK"}
         valid = canonical_id is not None and all(q is not None and q > 0 for q in quantities) and first["unit"] is not None
         warnings = sorted({w for row in rows for w in (row["line"].get("warnings") or [])})
         if canonical_id is None:
@@ -64,8 +76,16 @@ def aggregate_requirements(scenario_id: str, retailer_id: str,
         aggregated.append({
             "scenario_id": scenario_id, "retailer_id": retailer_id,
             "canonical_id": canonical_id, "canonical_name_en": mapping.get("canonical_name_en"),
+            "canonical_name_fr": mapping.get("canonical_name_fr"),
+            "canonical_category": mapping.get("canonical_category"),
             "required_quantity": _quantity(total), "required_unit": first["unit"],
             "source_requirements": sources, "status": status,
+            "purchasing_policy": purchasing_policy,
+            "pantry_state": "PANTRY_STATE_UNKNOWN" if pantry else "NOT_APPLICABLE",
+            "pantry_check_required": pantry, "included_in_base_cost": not pantry,
+            "age_restricted": age_restricted,
+            "message": ("Verify that enough of this pantry staple is available." if purchasing_policy == "AUTOMATIC_PANTRY_CHECK" else
+                        "Verify the available quantity. Add this item to the purchase list if stock is insufficient." if purchasing_policy == "CONDITIONAL_PANTRY_CHECK" else None),
             "warnings": list(dict.fromkeys(warnings)),
         })
     return aggregated, optional
@@ -111,13 +131,23 @@ def select_purchase(requirement: dict[str, object], products: Iterable[dict[str,
         "scenario_id": requirement.get("scenario_id"), "retailer_id": requirement.get("retailer_id"),
         "store_id": store_id, "canonical_id": requirement.get("canonical_id"),
         "canonical_name_en": requirement.get("canonical_name_en"),
+        "canonical_name_fr": requirement.get("canonical_name_fr"),
         "required_quantity": requirement.get("required_quantity"), "required_unit": requirement.get("required_unit"),
         "selected_product_id": None, "price_observation_id": None,
         "package_quantity": None, "package_unit": None, "package_count": None,
         "purchased_quantity": None, "leftover_quantity": None, "package_price": None,
         "purchase_cost": None, "purchase_status": "INVALID", "candidate_products": [],
         "source_requirements": requirement.get("source_requirements", []), "warnings": list(requirement.get("warnings") or []),
+        "purchasing_policy": requirement.get("purchasing_policy", "NORMAL_PURCHASE"),
+        "pantry_state": requirement.get("pantry_state", "NOT_APPLICABLE"),
+        "pantry_check_required": requirement.get("pantry_check_required", False),
+        "included_in_base_cost": requirement.get("included_in_base_cost", True),
+        "age_restricted": requirement.get("age_restricted", False), "message": requirement.get("message"),
     }
+    if requirement.get("purchasing_policy") in {"AUTOMATIC_PANTRY_CHECK", "CONDITIONAL_PANTRY_CHECK"}:
+        base["purchase_status"] = ("PANTRY_CHECK" if requirement.get("purchasing_policy") == "AUTOMATIC_PANTRY_CHECK"
+                                   else "PANTRY_STATE_UNKNOWN")
+        return base
     required = decimal_value(requirement.get("required_quantity"))
     canonical_id = requirement.get("canonical_id")
     if canonical_id is None:
